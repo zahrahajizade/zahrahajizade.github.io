@@ -1,4 +1,3 @@
-
 import './globals.css';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
@@ -13,11 +12,15 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'Zahra Hajizadeh | Artificial Intelligence',
+  title: 'Zahra Hajizadeh',
+
   description:
     'Academic portfolio of Zahra Hajizadeh, M.Sc. Student in Artificial Intelligence at the University of Kashan.',
+
   icons: {
-    icon: '/favicon.ico',
+    icon: '/images/favicon.png',
+    shortcut: '/images/favicon.png',
+    apple: '/images/favicon.png',
   },
 };
 
