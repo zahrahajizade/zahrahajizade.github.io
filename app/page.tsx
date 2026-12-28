@@ -2,19 +2,11 @@
 'use client';
 
 import { HeroSection } from '@/components/home/hero-section';
-import { AboutPreview } from '@/components/home/about-preview';
-import { ProjectsPreview } from '@/components/home/projects-preview';
-import { SkillsPreview } from '@/components/home/skills-preview';
-import { ContactPreview } from '@/components/home/contact-preview';
 
 export default function Home() {
   return (
-    <>
+    <main className="min-h-screen bg-[#fafbff]">
       <HeroSection />
-      <AboutPreview />
-      <ProjectsPreview />
-      <SkillsPreview />
-      <ContactPreview />
-    </>
+    </main>
   );
 }
