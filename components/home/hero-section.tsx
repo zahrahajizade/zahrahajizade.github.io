@@ -41,19 +41,23 @@ export function HeroSection() {
     <section
       lang="en"
       dir="ltr"
-      className="relative isolate flex w-full min-h-0
-      items-center overflow-hidden bg-[#fafbff]
-      rounded-b-[24px]
-      shadow-[0_12px_30px_rgba(79,70,229,0.06)]
-      text-slate-800
-      md:min-h-[80svh]
-      md:rounded-b-[48px]"
+      className="relative isolate z-10 flex w-full
+      min-h-0 items-center overflow-hidden
+      bg-[#fafbff] text-slate-800
+      md:min-h-[calc(80svh_-_30px)]"
+      style={{
+        borderBottomLeftRadius: 'clamp(24px, 4vw, 64px)',
+        borderBottomRightRadius: 'clamp(24px, 4vw, 64px)',
+        boxShadow: '0 12px 25px rgba(79, 70, 229, 0.12)',
+        borderBottom: '1px solid rgba(99, 102, 241, 0.15)',
+      }}
     >
       {/* Soft background */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
+          borderRadius: 'inherit',
           background:
             'radial-gradient(ellipse at 85% 40%, #f0efff 0%, transparent 48%), radial-gradient(ellipse at 5% 90%, #edf1ff 0%, transparent 45%), linear-gradient(135deg, #ffffff 0%, #fafbff 60%, #f5f3ff 100%)',
         }}
@@ -106,7 +110,7 @@ export function HeroSection() {
       <div
         className="mx-auto w-full max-w-[1200px]
         px-6 pb-12 pt-28 sm:px-12
-        md:pb-[72px] md:pt-[88px] lg:px-16"
+        md:pb-[77px] md:pt-[83px] lg:px-16"
       >
         <div
           className="grid items-center gap-9
