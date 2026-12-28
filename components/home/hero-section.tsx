@@ -177,24 +177,19 @@ export function HeroSection() {
               leading-[1.9] text-slate-600
               sm:text-[17px]"
             >
-              How do AI models connect what they
-              see with what we say?
-            </p>
-
-            <p
-              className="mt-3 max-w-[530px]
-              text-[15px] leading-[1.9]
-              text-slate-600 sm:text-[16px]"
-            >
-              I explore this question through{' '}
+              My research interests lie at the intersection of{' '}
               <span className="font-medium text-indigo-700">
                 computer vision
               </span>
-              ,{' '}
+              {' '}and{' '}
               <span className="font-medium text-indigo-700">
-                language models
+                natural language processing
               </span>
-              , and{' '}
+              , with a particular focus on{' '}
+              <span className="font-medium text-indigo-700">
+                vision-language models
+              </span>
+              {' '}and{' '}
               <span className="font-medium text-indigo-700">
                 multimodal learning
               </span>
