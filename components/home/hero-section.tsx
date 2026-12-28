@@ -213,7 +213,8 @@ export function HeroSection() {
         <div
           className="grid items-center gap-9
           md:grid-cols-[1.4fr_1fr]
-          md:gap-10 lg:gap-20"
+          md:gap-10 lg:gap-20
+          md:-translate-y-[20px]"
         >
           {/* Introduction */}
 
