@@ -41,9 +41,13 @@ export function HeroSection() {
     <section
       lang="en"
       dir="ltr"
-      className="relative isolate flex min-h-0
+      className="relative isolate flex w-full min-h-0
       items-center overflow-hidden bg-[#fafbff]
-      text-slate-800 md:min-h-[80svh]"
+      rounded-b-[24px]
+      shadow-[0_12px_30px_rgba(79,70,229,0.06)]
+      text-slate-800
+      md:min-h-[80svh]
+      md:rounded-b-[48px]"
     >
       {/* Soft background */}
       <div
@@ -102,7 +106,7 @@ export function HeroSection() {
       <div
         className="mx-auto w-full max-w-[1200px]
         px-6 pb-12 pt-28 sm:px-12
-        md:pb-12 md:pt-28 lg:px-16"
+        md:pb-[72px] md:pt-[88px] lg:px-16"
       >
         <div
           className="grid items-center gap-9
@@ -204,7 +208,6 @@ export function HeroSection() {
               <span className="font-medium text-indigo-700">
                 multimodal learning
               </span>
-
               .
             </p>
 
