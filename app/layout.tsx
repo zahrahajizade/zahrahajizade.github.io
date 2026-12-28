@@ -1,3 +1,4 @@
+
 import './globals.css';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
@@ -38,7 +39,7 @@ export default function RootLayout({
 
             <Navbar />
 
-            <main className="flex-grow pt-16">
+            <main className="flex-grow">
               {children}
             </main>
 
