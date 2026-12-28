@@ -58,25 +58,25 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50
-      border-b transition-all duration-300
-      ${
-        isScrolled
-          ? 'border-indigo-100 bg-white/95 backdrop-blur-md shadow-sm'
-          : 'border-slate-200/60 bg-[#f8fafc]/95'
-      }`}
+      className="pointer-events-none fixed inset-x-0
+      top-0 z-50 px-4 pt-5 sm:pt-6"
     >
-      <div
-        className="relative mx-auto flex h-[72px]
-        max-w-7xl items-center justify-center
-        px-5 sm:px-8 lg:px-12"
-      >
+      <div className="mx-auto flex max-w-7xl justify-center">
 
         {/* Desktop navigation */}
         <nav
           aria-label="Main navigation"
-          className="hidden items-center
-          justify-center gap-9 md:flex lg:gap-12"
+          className={`pointer-events-auto hidden
+          items-center justify-center gap-2
+          rounded-full border border-indigo-100
+          bg-white px-3 py-2
+          backdrop-blur-xl md:flex lg:gap-3
+          transition-shadow duration-300
+          ${
+            isScrolled
+              ? 'shadow-lg shadow-indigo-200/30'
+              : 'shadow-md shadow-indigo-100/40'
+          }`}
         >
           {navItems.map((item) => {
             const active = isActive(item.href);
@@ -86,43 +86,31 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className={`group relative inline-flex
-                items-center whitespace-nowrap
-                py-3 text-[15px]
+                className={`relative inline-flex
+                items-center justify-center
+                whitespace-nowrap rounded-full
+                px-5 py-3 text-[14px]
                 transition-all duration-300 ease-out
-                motion-safe:hover:scale-110
-                hover:text-indigo-600
+                motion-safe:hover:scale-105
+                hover:bg-indigo-50
+                hover:text-indigo-700
+                lg:px-6
                 ${
                   active
-                    ? 'motion-safe:scale-105 font-semibold text-indigo-700'
+                    ? 'bg-indigo-50 font-semibold text-indigo-700 motion-safe:scale-105'
                     : 'font-medium text-slate-600'
                 }`}
               >
                 {item.title}
-
-                {/* Animated underline */}
-                <span
-                  aria-hidden="true"
-                  className={`absolute bottom-1
-                  left-0 right-0 h-[2px]
-                  origin-center rounded-full
-                  bg-gradient-to-r
-                  from-indigo-500 to-violet-500
-                  transition-transform duration-300
-                  ease-out
-                  ${
-                    active
-                      ? 'scale-x-100'
-                      : 'scale-x-0 group-hover:scale-x-100'
-                  }`}
-                />
               </Link>
             );
           })}
         </nav>
 
         {/* Mobile navigation */}
-        <div className="flex w-full justify-end md:hidden">
+        <div className="pointer-events-auto flex
+          w-full justify-end md:hidden">
+
           <Sheet
             open={mobileOpen}
             onOpenChange={setMobileOpen}
@@ -132,29 +120,36 @@ export function Navbar() {
                 variant="ghost"
                 size="icon"
                 aria-label="Open navigation"
-                className="rounded-lg text-indigo-600
-                transition-colors hover:bg-indigo-50"
+                className="h-12 w-12 rounded-full
+                border border-indigo-100
+                bg-white text-indigo-700
+                shadow-md shadow-indigo-100/50
+                transition-all duration-300
+                hover:bg-white
+                hover:text-indigo-800
+                motion-safe:hover:scale-105"
               >
-                <Menu size={24} strokeWidth={1.7} />
+                <Menu size={23} strokeWidth={1.7} />
               </Button>
             </SheetTrigger>
 
             <SheetContent
               side="right"
               className="w-[280px] max-w-full
-              bg-white p-6 text-slate-800"
+              border-indigo-100 bg-white
+              p-6 text-slate-800"
             >
               <div className="mb-8 mt-4">
                 <h2
                   className="text-xl font-semibold
-                  text-indigo-700"
+                  tracking-tight text-indigo-700"
                 >
                   Navigation
                 </h2>
 
                 <div
-                  className="mt-4 h-px w-full
-                  bg-slate-200"
+                  className="mt-4 h-[2px] w-10
+                  rounded-full bg-indigo-400"
                 />
               </div>
 
@@ -173,13 +168,14 @@ export function Navbar() {
                         active ? 'page' : undefined
                       }
                       onClick={() => setMobileOpen(false)}
-                      className={`rounded-lg px-4 py-3
+                      className={`rounded-xl px-5 py-3
                       text-[15px]
                       transition-all duration-300
+                      motion-safe:hover:translate-x-1
                       ${
                         active
                           ? 'bg-indigo-50 font-semibold text-indigo-700'
-                          : 'font-medium text-slate-600 hover:bg-indigo-50 hover:text-indigo-600'
+                          : 'font-medium text-slate-600 hover:bg-indigo-50 hover:text-indigo-700'
                       }`}
                     >
                       {item.title}
