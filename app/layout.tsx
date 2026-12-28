@@ -35,13 +35,15 @@ export default function RootLayout({
           enableSystem={false}
         >
           <div className="relative flex min-h-screen flex-col">
+
             <Navbar />
 
-            <div className="flex-grow">
+            <main className="flex-grow pt-16">
               {children}
-            </div>
+            </main>
 
             <Footer />
+
           </div>
         </ThemeProvider>
       </body>
