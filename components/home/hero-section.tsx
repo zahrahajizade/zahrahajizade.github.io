@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -119,7 +118,7 @@ export function HeroSection() {
       flex w-full min-h-0 items-center
       overflow-hidden bg-[#fafbff]
       text-slate-800
-      md:min-h-[calc(80svh_-_14px)]"
+      md:min-h-[calc(80svh_+_50px)]"
       style={{
         borderBottomLeftRadius: 'clamp(24px, 4vw, 64px)',
         borderBottomRightRadius: 'clamp(24px, 4vw, 64px)',
@@ -209,7 +208,7 @@ export function HeroSection() {
       <div
         className="mx-auto w-full max-w-[1200px]
         px-6 pb-12 pt-[120px] sm:px-12
-        md:pb-[77px] md:pt-[131px] lg:px-16"
+        md:pb-[77px] md:pt-[195px] lg:px-16"
       >
         <div
           className="grid items-center gap-9
@@ -483,8 +482,6 @@ export function HeroSection() {
                   className="zh-orbit
                   absolute inset-0"
                 >
-                  {/* Top-left dot */}
-
                   <span
                     className="absolute
                     left-[3%] top-[8%]
@@ -492,8 +489,6 @@ export function HeroSection() {
                     bg-indigo-600
                     ring-4 ring-white/80"
                   />
-
-                  {/* Top-right dot */}
 
                   <span
                     className="absolute
@@ -503,8 +498,6 @@ export function HeroSection() {
                     ring-4 ring-white/80"
                   />
 
-                  {/* Bottom-left dot */}
-
                   <span
                     className="absolute
                     -left-2 bottom-[12%]
@@ -512,8 +505,6 @@ export function HeroSection() {
                     bg-indigo-400
                     ring-4 ring-white/80"
                   />
-
-                  {/* Bottom-right dot */}
 
                   <span
                     className="absolute
@@ -578,8 +569,6 @@ export function HeroSection() {
       {/* Animation styles */}
 
       <style>{`
-        /* Glass background entrance */
-
         @keyframes zhGlassDown {
           0% {
             opacity: 0;
@@ -598,8 +587,6 @@ export function HeroSection() {
             cubic-bezier(0.22, 1, 0.36, 1)
             both;
         }
-
-        /* Soft moving glass reflection */
 
         @keyframes zhGlassReflection {
           0% {
@@ -632,7 +619,7 @@ export function HeroSection() {
             ease-out both;
         }
 
-        /* Fixed typewriter animation */
+        /* Typewriter animation */
 
         .zahra-name-character {
           position: relative;
@@ -655,7 +642,7 @@ export function HeroSection() {
           }
         }
 
-        /* Temporary typing cursor */
+        /* Typing cursor */
 
         .zh-cursor {
           position: absolute;
@@ -720,7 +707,7 @@ export function HeroSection() {
           transform: none;
         }
 
-        /* Line drawing */
+        /* Animated lines */
 
         @keyframes zhDrawLine {
           from {
@@ -791,7 +778,7 @@ export function HeroSection() {
             1.4s both;
         }
 
-        /* Drawing the orbital rings */
+        /* Animated profile rings */
 
         @keyframes zhDrawRing {
           from {
