@@ -44,10 +44,7 @@ export function HeroSection() {
       className="relative min-h-[100svh]
       bg-background text-foreground"
     >
-      <div
-        className="mx-auto max-w-6xl
-        px-6 md:px-12"
-      >
+      <div className="mx-auto max-w-6xl px-6 md:px-12">
 
         {/* Language switch */}
         <div className="flex justify-end pt-4">
@@ -55,10 +52,10 @@ export function HeroSection() {
             type="button"
             onClick={() => setIsFa(!isFa)}
             className="inline-flex items-center gap-2
-            rounded-md border border-border px-3 py-2
-            text-sm text-muted-foreground
-            transition-colors hover:bg-muted
-            hover:text-foreground"
+            rounded-md border border-indigo-500/25
+            px-3 py-2 text-sm
+            text-indigo-700 dark:text-indigo-300
+            transition-colors hover:bg-indigo-500/10"
           >
             <Languages size={16} />
             {t.language}
@@ -84,7 +81,7 @@ export function HeroSection() {
             {/* Full name */}
             <h1
               className={`font-semibold
-              text-slate-900 dark:text-slate-100 ${
+              text-indigo-700 dark:text-indigo-300 ${
                 isFa
                   ? 'text-[32px] leading-relaxed md:text-[38px]'
                   : 'text-[34px] leading-tight tracking-tight md:text-[38px] lg:text-[42px]'
@@ -97,7 +94,7 @@ export function HeroSection() {
             <h2
               className="mt-4 text-[17px] font-medium
               leading-7 text-slate-700
-              dark:text-slate-300"
+              dark:text-slate-200"
             >
               {t.title}
             </h2>
@@ -105,21 +102,22 @@ export function HeroSection() {
             {/* University */}
             <p
               className="mt-1 text-[14px]
-              text-muted-foreground"
+              text-slate-600 dark:text-slate-400"
             >
               {t.university}
             </p>
 
-            {/* Minimal divider */}
+            {/* Minimal colored divider */}
             <div
-              className="my-5 h-px w-10
-              bg-slate-400/50"
+              className="my-5 h-[2px] w-10
+              rounded-full bg-indigo-500/70"
             />
 
             {/* Research description */}
             <p
               className="max-w-[470px] text-[15px]
-              leading-7 text-muted-foreground"
+              leading-7 text-slate-600
+              dark:text-slate-300"
             >
               {t.description}
             </p>
@@ -129,22 +127,25 @@ export function HeroSection() {
 
               <Link
                 href="/projects"
-                className="rounded-md bg-slate-900
+                className="rounded-md bg-indigo-600
                 px-5 py-2.5 text-[14px] font-medium
                 text-white transition-colors
-                hover:bg-slate-700
-                dark:bg-slate-100
-                dark:text-slate-900
-                dark:hover:bg-slate-300"
+                hover:bg-indigo-700
+                dark:bg-indigo-600
+                dark:hover:bg-indigo-500"
               >
                 {t.projects}
               </Link>
 
               <Link
                 href="/about"
-                className="rounded-md border border-border
+                className="rounded-md
+                border border-indigo-500/30
                 px-5 py-2.5 text-[14px] font-medium
-                transition-colors hover:bg-muted"
+                text-indigo-700 dark:text-indigo-300
+                transition-colors
+                hover:bg-indigo-500/10
+                hover:border-indigo-500/60"
               >
                 {t.about}
               </Link>
@@ -154,7 +155,8 @@ export function HeroSection() {
             {/* Social links */}
             <div
               className="mt-7 flex items-center
-              gap-5 text-muted-foreground"
+              gap-5 text-indigo-600
+              dark:text-indigo-300"
             >
               <a
                 href="https://github.com/zahrahajizade"
@@ -162,7 +164,8 @@ export function HeroSection() {
                 rel="noopener noreferrer"
                 aria-label="GitHub"
                 className="transition-colors
-                hover:text-foreground"
+                hover:text-indigo-800
+                dark:hover:text-indigo-100"
               >
                 <Github size={20} strokeWidth={1.6} />
               </a>
@@ -171,7 +174,8 @@ export function HeroSection() {
                 href="/contact"
                 aria-label={t.contact}
                 className="transition-colors
-                hover:text-foreground"
+                hover:text-indigo-800
+                dark:hover:text-indigo-100"
               >
                 <Mail size={20} strokeWidth={1.6} />
               </Link>
@@ -188,9 +192,9 @@ export function HeroSection() {
               className="relative aspect-square
               w-full max-w-[250px]
               overflow-hidden rounded-full
-              border border-slate-200
+              border-2 border-indigo-500/30
               bg-slate-100
-              dark:border-slate-700
+              dark:border-indigo-400/40
               dark:bg-slate-800
               md:max-w-[280px]
               lg:max-w-[320px]"
@@ -217,7 +221,7 @@ export function HeroSection() {
                 >
                   <span
                     className="text-5xl font-light
-                    text-slate-400"
+                    text-indigo-400"
                   >
                     ZH
                   </span>
