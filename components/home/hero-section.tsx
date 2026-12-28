@@ -26,9 +26,9 @@ const socialLinks = [
   },
   {
     label: 'Email',
-    href: 'mailto:zahra.hajizadeh79ce@gmail.com',
+    href: 'https://mail.google.com/mail/?view=cm&fs=1&to=zahra.hajizadeh79ce@gmail.com',
     icon: Mail,
-    external: false,
+    external: true,
   },
 ];
 
