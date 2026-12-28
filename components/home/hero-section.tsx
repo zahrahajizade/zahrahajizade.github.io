@@ -197,7 +197,11 @@ export function HeroSection() {
               dark:border-indigo-400/40
               dark:bg-slate-800
               md:max-w-[280px]
-              lg:max-w-[320px]"
+              lg:max-w-[320px]
+              transition-all duration-[400ms] ease-out
+              motion-safe:hover:scale-105
+              hover:border-indigo-400
+              hover:shadow-lg hover:shadow-indigo-500/20"
             >
 
               {!imageError ? (
