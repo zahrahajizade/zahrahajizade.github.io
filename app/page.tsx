@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -354,7 +355,10 @@ function ResearchSection() {
     <section
       aria-labelledby="research-heading"
       className="relative overflow-hidden
-      bg-white py-20 md:py-24 lg:py-28"
+      bg-white
+      pt-20 pb-10
+      md:pt-24 md:pb-12
+      lg:pt-28 lg:pb-14"
     >
       <div
         className="mx-auto w-full max-w-6xl
@@ -439,7 +443,7 @@ function ResearchSection() {
                       />
                     </div>
 
-                    <div>
+                    <div className="min-w-0">
                       <h3
                         className="text-[17px]
                         font-semibold tracking-tight
@@ -479,7 +483,7 @@ function JourneySection() {
       className="relative isolate overflow-hidden
       border-y border-indigo-100/50
       bg-[#f7f8ff]
-      py-16 md:py-20 lg:py-24"
+      py-10 md:py-12 lg:py-14"
     >
       {/* Soft background */}
 
@@ -500,7 +504,7 @@ function JourneySection() {
         {/* Section title */}
 
         <div
-          className="mb-5 h-[2px] w-10
+          className="mb-4 h-[2px] w-10
           rounded-full bg-indigo-500"
         />
 
@@ -526,8 +530,9 @@ function JourneySection() {
 
         <nav
           aria-label="Explore my portfolio"
-          className="mt-10 grid grid-cols-2
-          gap-4 lg:grid-cols-4 lg:gap-6"
+          className="mt-7 grid grid-cols-2
+          gap-3 sm:gap-4
+          lg:grid-cols-4 lg:gap-5"
         >
           {journeyItems.map((item) => {
             const Icon = item.icon;
@@ -537,50 +542,65 @@ function JourneySection() {
                 key={item.title}
                 href={item.href}
                 className="group relative flex
-                min-h-[150px] flex-col
+                min-h-[116px] min-w-0 flex-col
                 justify-center overflow-hidden
-                rounded-2xl border
-                border-indigo-200/70
-                bg-white p-5
-                shadow-[0_3px_15px_rgba(79,70,229,0.025)]
+                rounded-2xl
+                border border-indigo-200/70
+                bg-white p-4
+                shadow-[0_3px_12px_rgba(79,70,229,0.035)]
                 transition-all duration-300
                 ease-out
                 hover:border-indigo-400
-                hover:shadow-[0_12px_30px_rgba(79,70,229,0.10)]
+                hover:shadow-[0_10px_25px_rgba(79,70,229,0.10)]
                 motion-safe:hover:-translate-y-1
                 focus-visible:outline
                 focus-visible:outline-2
                 focus-visible:outline-offset-4
                 focus-visible:outline-indigo-500
-                sm:min-h-[170px]
-                sm:p-7"
+                sm:min-h-[136px]
+                sm:p-5 lg:px-6"
               >
                 {/* Arrow */}
 
-                <ArrowUpRight
-                  size={19}
-                  strokeWidth={1.6}
-                  aria-hidden="true"
-                  className="absolute right-4 top-4
-                  text-indigo-500
+                <div
+                  className="absolute right-3 top-3
+                  flex h-7 w-7 items-center
+                  justify-center rounded-full
+                  text-indigo-400
                   transition-all duration-300
+                  group-hover:bg-indigo-50
                   group-hover:text-indigo-700
-                  motion-safe:group-hover:-translate-y-1
-                  motion-safe:group-hover:translate-x-1
-                  sm:right-5 sm:top-5"
-                />
+                  sm:right-4 sm:top-4"
+                >
+                  <ArrowUpRight
+                    size={16}
+                    strokeWidth={1.6}
+                    aria-hidden="true"
+                    className="transition-transform
+                    duration-300
+                    motion-safe:group-hover:-translate-y-0.5
+                    motion-safe:group-hover:translate-x-0.5"
+                  />
+                </div>
 
                 {/* Icon */}
 
                 <div
-                  className="mb-4 w-fit
+                  className="mb-3 flex h-10 w-10
+                  items-center justify-center
+                  rounded-xl
+                  bg-gradient-to-br
+                  from-indigo-50 to-violet-50
                   text-indigo-600
-                  transition-transform duration-300
-                  motion-safe:group-hover:scale-110"
+                  transition-all duration-300
+                  group-hover:from-indigo-100
+                  group-hover:to-violet-100
+                  motion-safe:group-hover:scale-105
+                  sm:h-12 sm:w-12"
                 >
                   <Icon
-                    size={35}
-                    strokeWidth={1.45}
+                    size={27}
+                    strokeWidth={1.5}
                     aria-hidden="true"
                   />
                 </div>
@@ -588,12 +608,12 @@ function JourneySection() {
                 {/* Card title */}
 
                 <span
-                  className="text-[16px]
+                  className="text-[15px]
                   font-semibold tracking-tight
                   text-[#101b43]
                   transition-colors duration-300
                   group-hover:text-indigo-600
-                  sm:text-[19px]"
+                  sm:text-[18px]"
                 >
                   {item.title}
                 </span>
