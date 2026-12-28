@@ -2,302 +2,337 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   Github,
-  Mail,
   Linkedin,
+  Mail,
   ArrowUpRight,
-  GraduationCap,
 } from 'lucide-react';
 
-// Add your personal LinkedIn URL and email here.
-const linkedinUrl = '';
-const emailAddress = '';
-
-const researchInterests = [
-  'Vision-Language Models',
-  'Large Language Models',
-  'Computer Vision',
+const socialLinks = [
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/zahra-hajizadeh-67b819274/',
+    icon: Linkedin,
+    external: true,
+  },
+  {
+    label: 'GitHub',
+    href: 'https://github.com/zahrahajizade',
+    icon: Github,
+    external: true,
+  },
+  {
+    label: 'Email',
+    href: 'mailto:zahra.hajizadeh79ce@gmail.com',
+    icon: Mail,
+    external: false,
+  },
 ];
 
 export function HeroSection() {
   const [imageError, setImageError] = useState(false);
-
-  const socialClass =
-    'flex h-11 w-11 items-center justify-center ' +
-    'rounded-full border border-indigo-100 bg-white ' +
-    'text-indigo-600 shadow-sm transition-all duration-300 ' +
-    'motion-safe:hover:scale-110 hover:border-indigo-300 ' +
-    'hover:bg-indigo-50 hover:shadow-md';
+  const reduceMotion = useReducedMotion();
 
   return (
     <section
       lang="en"
       dir="ltr"
       className="relative isolate flex min-h-[100svh]
-      items-center overflow-hidden bg-[#f8fafc]
+      items-center overflow-hidden bg-[#fafbff]
       text-slate-800"
     >
-
       {/* Soft background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10
-        bg-gradient-to-br from-white via-[#f8fafc]
-        to-indigo-50/60"
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            'radial-gradient(ellipse at 85% 40%, #e8e7ff 0%, transparent 48%), radial-gradient(ellipse at 5% 90%, #edf1ff 0%, transparent 45%), linear-gradient(135deg, #ffffff 0%, #fafbff 60%, #f5f3ff 100%)',
+        }}
       />
 
+      {/* Decorative flowing waves */}
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0
+        bottom-0 -z-10 h-[55%] w-full"
+        viewBox="0 0 1440 600"
+        preserveAspectRatio="none"
+        fill="none"
+      >
+        <defs>
+          <linearGradient id="heroWaveGradient">
+            <stop offset="0%" stopColor="#818cf8" />
+            <stop offset="55%" stopColor="#c4b5fd" />
+            <stop offset="100%" stopColor="#6366f1" />
+          </linearGradient>
+        </defs>
+
+        {Array.from({ length: 19 }, (_, i) => (
+          <path
+            key={i}
+            d={`M -100 ${380 + i * 12}
+            C 260 ${80 + i * 14},
+              470 ${590 + i * 6},
+              850 ${300 + i * 9}
+            S 1250 ${90 + i * 12},
+              1540 ${250 + i * 11}`}
+            stroke="url(#heroWaveGradient)"
+            strokeWidth="1"
+            opacity={0.10 + i * 0.006}
+          />
+        ))}
+      </svg>
+
+      {/* Background glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute
-        right-0 top-[15%] -z-10 h-[400px]
-        w-[400px] rounded-full
+        right-[5%] top-[15%] -z-10
+        h-[420px] w-[420px] rounded-full
         bg-indigo-200/20 blur-[100px]"
       />
 
-      {/* Main content */}
+      {/* Main layout */}
       <div
-        className="mx-auto w-full max-w-6xl
-        px-6 pb-16 pt-16 md:px-12"
+        className="mx-auto w-full max-w-[1200px]
+        px-7 pb-20 pt-28 sm:px-12
+        md:pb-24 md:pt-24 lg:px-16"
       >
         <div
           className="grid items-center gap-12
-          md:grid-cols-[1.5fr_1fr]
-          md:gap-12 lg:gap-20"
+          md:grid-cols-[1.4fr_1fr]
+          md:gap-10 lg:gap-20"
         >
-
           {/* Introduction */}
           <motion.div
-            initial={{ opacity: 0.85, y: 8 }}
+            initial={
+              reduceMotion
+                ? false
+                : { opacity: 0.7, y: 12 }
+            }
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: 0.5 }}
             className="order-2 min-w-0 text-left
             md:order-1"
           >
+            {/* University label */}
+            <div className="mb-6 flex items-center gap-3">
+              <span
+                className="h-[2px] w-8 rounded-full
+                bg-indigo-500"
+              />
 
-            {/* Full name */}
+              <span
+                className="text-[11px] font-semibold
+                uppercase tracking-[0.2em]
+                text-indigo-600 sm:text-[12px]"
+              >
+                University of Kashan
+              </span>
+            </div>
+
+            {/* Name */}
             <h1
-              className="bg-gradient-to-r
-              from-indigo-800 via-indigo-600
-              to-violet-600 bg-clip-text
-              text-[34px] font-bold leading-tight
-              tracking-tight text-transparent
-              md:text-[38px] lg:text-[44px]"
+              className="text-[44px] font-bold
+              leading-[1.08] tracking-tight
+              text-[#17213d]
+              sm:text-[52px]
+              lg:text-[64px]"
             >
-              Zahra Hajizadeh
+              Zahra{' '}
+              <span
+                className="bg-gradient-to-r
+                from-indigo-700 to-violet-500
+                bg-clip-text text-transparent"
+              >
+                Hajizadeh
+              </span>
             </h1>
 
             {/* Academic title */}
             <h2
-              className="mt-4 text-[17px]
-              font-medium leading-7 text-slate-800
-              lg:text-[18px]"
+              className="mt-6 text-[17px]
+              font-medium leading-relaxed
+              text-slate-700
+              sm:text-[19px]"
             >
               M.Sc. Student in Artificial Intelligence
             </h2>
 
-            {/* University */}
+            {/* Divider */}
             <div
-              className="mt-2 flex items-center
-              gap-2 text-[14px] text-slate-500"
-            >
-              <GraduationCap
-                size={18}
-                strokeWidth={1.7}
-                className="shrink-0 text-indigo-500"
-              />
-
-              <span>
-                University of Kashan, Iran
-              </span>
-            </div>
-
-            {/* Decorative divider */}
-            <div
-              className="my-6 h-[3px] w-12
+              className="my-7 h-[2px] w-12
               rounded-full bg-gradient-to-r
               from-indigo-500 to-violet-300"
             />
 
-            {/* Research description */}
+            {/* Research introduction */}
             <p
-              className="max-w-[510px] text-[15px]
-              leading-8 text-slate-600"
+              className="max-w-[530px] text-[16px]
+              leading-[1.9] text-slate-600
+              sm:text-[17px]"
             >
-              My research interests include
-              vision-language models, large language
-              models, and computer vision, with a
-              particular focus on multimodal learning.
+              How do AI models connect what they
+              see with what we say?
             </p>
 
-            {/* Research interests */}
-            <div className="mt-5 flex flex-wrap gap-2">
-              {researchInterests.map((interest) => (
-                <span
-                  key={interest}
-                  className="rounded-full
-                  border border-indigo-100
-                  bg-indigo-50/80 px-3 py-1.5
-                  text-[11px] font-medium
-                  text-indigo-700
-                  transition-colors duration-300
-                  hover:bg-indigo-100"
-                >
-                  {interest}
-                </span>
-              ))}
-            </div>
+            <p
+              className="mt-3 max-w-[530px]
+              text-[15px] leading-[1.9]
+              text-slate-600 sm:text-[16px]"
+            >
+              I explore this question through{' '}
+              <span className="font-medium text-indigo-700">
+                computer vision
+              </span>
+              ,{' '}
+              <span className="font-medium text-indigo-700">
+                language models
+              </span>
+              , and{' '}
+              <span className="font-medium text-indigo-700">
+                multimodal learning
+              </span>
+              .
+            </p>
 
-            {/* Action buttons */}
-            <div className="mt-8 flex flex-wrap gap-3">
+            {/* Social buttons */}
+            <div className="mt-9 flex flex-wrap gap-3">
+              {socialLinks.map((item) => {
+                const Icon = item.icon;
 
-              <Link
-                href="/projects"
-                className="inline-flex items-center gap-2
-                rounded-lg bg-gradient-to-r
-                from-indigo-600 to-violet-600
-                px-5 py-3 text-[14px]
-                font-medium text-white
-                shadow-md shadow-indigo-200/70
-                transition-all duration-300
-                motion-safe:hover:-translate-y-0.5
-                hover:shadow-lg
-                hover:shadow-indigo-300/60"
-              >
-                View Projects
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target={
+                      item.external
+                        ? '_blank'
+                        : undefined
+                    }
+                    rel={
+                      item.external
+                        ? 'noopener noreferrer'
+                        : undefined
+                    }
+                    aria-label={item.label}
+                    title={item.label}
+                    className="group inline-flex
+                    items-center justify-center gap-2
+                    rounded-xl border border-indigo-200
+                    bg-white px-4 py-3
+                    text-[13px] font-medium
+                    text-indigo-700
+                    shadow-sm shadow-indigo-100/60
+                    transition-all duration-300 ease-out
+                    motion-safe:hover:-translate-y-1
+                    motion-safe:hover:scale-[1.03]
+                    hover:border-indigo-400
+                    hover:bg-white
+                    hover:shadow-lg
+                    hover:shadow-indigo-200/50
+                    focus-visible:outline-none
+                    focus-visible:ring-2
+                    focus-visible:ring-indigo-500
+                    focus-visible:ring-offset-2"
+                  >
+                    <Icon
+                      size={18}
+                      strokeWidth={1.7}
+                    />
 
-                <ArrowUpRight
-                  size={16}
-                  strokeWidth={1.8}
-                />
-              </Link>
+                    <span>{item.label}</span>
 
-              <Link
-                href="/about"
-                className="inline-flex items-center
-                rounded-lg border border-indigo-200
-                bg-white/70 px-5 py-3
-                text-[14px] font-medium
-                text-indigo-700
-                transition-all duration-300
-                motion-safe:hover:-translate-y-0.5
-                hover:border-indigo-400
-                hover:bg-indigo-50"
-              >
-                About Me
-              </Link>
-
-            </div>
-
-            {/* Social links */}
-            <div className="mt-8 flex items-center gap-3">
-
-              {/* GitHub */}
-              <a
-                href="https://github.com/zahrahajizade"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                title="GitHub"
-                className={socialClass}
-              >
-                <Github size={20} strokeWidth={1.7} />
-              </a>
-
-              {/* Email */}
-              {emailAddress ? (
-                <a
-                  href={`mailto:${emailAddress}`}
-                  aria-label="Email"
-                  title="Email"
-                  className={socialClass}
-                >
-                  <Mail size={20} strokeWidth={1.7} />
-                </a>
-              ) : (
-                <Link
-                  href="/contact"
-                  aria-label="Contact"
-                  title="Contact"
-                  className={socialClass}
-                >
-                  <Mail size={20} strokeWidth={1.7} />
-                </Link>
-              )}
-
-              {/* LinkedIn */}
-              {linkedinUrl ? (
-                <a
-                  href={linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  title="LinkedIn"
-                  className={socialClass}
-                >
-                  <Linkedin size={20} strokeWidth={1.7} />
-                </a>
-              ) : (
-                <span
-                  aria-label="LinkedIn not configured"
-                  title="LinkedIn — coming soon"
-                  className="flex h-11 w-11
-                  items-center justify-center
-                  rounded-full border border-indigo-100
-                  bg-white text-indigo-300"
-                >
-                  <Linkedin size={20} strokeWidth={1.7} />
-                </span>
-              )}
-
+                    <ArrowUpRight
+                      size={13}
+                      strokeWidth={1.7}
+                      className="text-indigo-400
+                      transition-transform duration-300
+                      motion-safe:group-hover:-translate-y-0.5
+                      motion-safe:group-hover:translate-x-0.5"
+                    />
+                  </a>
+                );
+              })}
             </div>
           </motion.div>
 
-          {/* Profile photo */}
+          {/* Profile photograph */}
           <motion.div
-            initial={{ opacity: 0.85, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
+            initial={
+              reduceMotion
+                ? false
+                : { opacity: 0.7, scale: 0.98 }
+            }
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5 }}
             className="order-1 flex justify-center
-            md:order-2 md:justify-end"
+            md:order-2"
           >
-
             <div
               className="relative isolate w-full
-              max-w-[250px] md:max-w-[290px]
-              lg:max-w-[330px]"
+              max-w-[250px]
+              sm:max-w-[300px]
+              lg:max-w-[350px]"
             >
-
-              {/* Soft glow behind the photo */}
+              {/* Outer decorative ring */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute
-                -inset-5 -z-10 rounded-full
-                bg-gradient-to-br from-indigo-300/30
-                to-violet-300/20 blur-2xl"
+                -inset-5 rounded-full
+                border border-indigo-200/60"
               />
 
-              {/* Photo frame */}
+              {/* Secondary ring */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute
+                -inset-10 rounded-full
+                border border-indigo-200/30"
+              />
+
+              {/* Glow */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute
+                -inset-8 -z-10 rounded-full
+                bg-indigo-300/25 blur-3xl"
+              />
+
+              {/* Decorative dots */}
+              <span
+                aria-hidden="true"
+                className="absolute -right-4 top-[18%]
+                h-3 w-3 rounded-full
+                bg-indigo-400"
+              />
+
+              <span
+                aria-hidden="true"
+                className="absolute -left-7 bottom-[22%]
+                h-2 w-2 rounded-full
+                bg-violet-400"
+              />
+
+              {/* Circular photo frame */}
               <div
                 className="relative rounded-full
                 border border-indigo-200
-                bg-white p-[7px]
-                shadow-xl shadow-indigo-200/40
-                transition-all duration-[400ms]
-                ease-out motion-safe:hover:scale-105
-                hover:shadow-2xl
-                hover:shadow-indigo-300/40"
+                bg-white p-[8px]
+                shadow-2xl shadow-indigo-300/30
+                transition-all duration-500 ease-out
+                motion-safe:hover:scale-105
+                hover:shadow-indigo-400/40"
               >
-
                 <div
                   className="relative aspect-square
                   w-full overflow-hidden
                   rounded-full bg-indigo-50"
                 >
-
                   {!imageError ? (
                     <Image
                       src="/images/profile.jpg"
@@ -305,8 +340,7 @@ export function HeroSection() {
                       fill
                       priority
                       unoptimized
-                      sizes="(max-width: 768px) 250px,
-                      (max-width: 1024px) 290px, 330px"
+                      sizes="(max-width: 640px) 250px, (max-width: 1024px) 300px, 350px"
                       className="object-cover object-center"
                       onError={() => setImageError(true)}
                     />
@@ -323,13 +357,10 @@ export function HeroSection() {
                       </span>
                     </div>
                   )}
-
                 </div>
               </div>
-
             </div>
           </motion.div>
-
         </div>
       </div>
     </section>
