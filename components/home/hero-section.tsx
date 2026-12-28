@@ -4,6 +4,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
+
 import {
   Github,
   Linkedin,
@@ -40,9 +41,9 @@ export function HeroSection() {
     <section
       lang="en"
       dir="ltr"
-      className="relative isolate flex min-h-[100svh]
+      className="relative isolate flex min-h-0
       items-center overflow-hidden bg-[#fafbff]
-      text-slate-800"
+      text-slate-800 md:min-h-[80svh]"
     >
       {/* Soft background */}
       <div
@@ -58,7 +59,7 @@ export function HeroSection() {
       <svg
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0
-        bottom-0 -z-10 h-[32%] w-full"
+        bottom-0 -z-10 h-[22%] w-full md:h-[32%]"
         viewBox="0 0 1440 600"
         preserveAspectRatio="none"
         fill="none"
@@ -92,19 +93,19 @@ export function HeroSection() {
         aria-hidden="true"
         className="pointer-events-none absolute
         right-[5%] top-[15%] -z-10
-        h-[420px] w-[420px] rounded-full
-        bg-indigo-200/10 blur-[100px]"
+        h-[300px] w-[300px] rounded-full
+        bg-indigo-200/10 blur-[100px]
+        md:h-[420px] md:w-[420px]"
       />
 
       {/* Main layout */}
       <div
         className="mx-auto w-full max-w-[1200px]
-        px-7 pb-20 pt-28 sm:px-12
-        md:pb-24 md:pt-24 lg:px-16
-        md:-translate-y-10"
+        px-6 pb-12 pt-28 sm:px-12
+        md:pb-12 md:pt-28 lg:px-16"
       >
         <div
-          className="grid items-center gap-12
+          className="grid items-center gap-9
           md:grid-cols-[1.4fr_1fr]
           md:gap-10 lg:gap-20"
         >
@@ -121,10 +122,10 @@ export function HeroSection() {
             md:order-1"
           >
             {/* University label */}
-            <div className="mb-6 flex items-center gap-3">
+            <div className="mb-5 flex items-center gap-3">
               <span
-                className="h-[2px] w-8 rounded-full
-                bg-indigo-500"
+                className="h-[2px] w-8 shrink-0
+                rounded-full bg-indigo-500"
               />
 
               <span
@@ -138,13 +139,16 @@ export function HeroSection() {
 
             {/* Name */}
             <h1
-              className="text-[44px] font-bold
+              className="text-[36px] font-bold
               leading-[1.08] tracking-tight
               text-[#17213d]
               sm:text-[52px]
-              lg:text-[64px]"
+              md:text-[44px]
+              lg:text-[56px]
+              xl:text-[64px]"
             >
               Zahra{' '}
+
               <span
                 className="bg-gradient-to-r
                 from-indigo-700 to-violet-500
@@ -156,7 +160,7 @@ export function HeroSection() {
 
             {/* Academic title */}
             <h2
-              className="mt-6 text-[17px]
+              className="mt-4 text-[16px]
               font-medium leading-relaxed
               text-slate-700
               sm:text-[19px]"
@@ -166,38 +170,46 @@ export function HeroSection() {
 
             {/* Divider */}
             <div
-              className="my-7 h-[2px] w-12
+              className="my-5 h-[2px] w-12
               rounded-full bg-gradient-to-r
               from-indigo-500 to-violet-300"
             />
 
             {/* Research introduction */}
             <p
-              className="max-w-[530px] text-[16px]
+              className="max-w-[530px] text-[15px]
               leading-[1.9] text-slate-600
               sm:text-[17px]"
             >
               My research interests lie at the intersection of{' '}
+
               <span className="font-medium text-indigo-700">
                 computer vision
               </span>
+
               {' '}and{' '}
+
               <span className="font-medium text-indigo-700">
                 natural language processing
               </span>
+
               , with a particular focus on{' '}
+
               <span className="font-medium text-indigo-700">
                 vision-language models
               </span>
+
               {' '}and{' '}
+
               <span className="font-medium text-indigo-700">
                 multimodal learning
               </span>
+
               .
             </p>
 
             {/* Social buttons */}
-            <div className="mt-9 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-2 sm:gap-3">
               {socialLinks.map((item) => {
                 const Icon = item.icon;
 
@@ -218,11 +230,12 @@ export function HeroSection() {
                     aria-label={item.label}
                     title={item.label}
                     className="group inline-flex
-                    items-center justify-center gap-2
+                    min-h-[44px] items-center
+                    justify-center gap-2
                     rounded-xl border border-indigo-200
-                    bg-white px-4 py-3
-                    text-[13px] font-medium
-                    text-indigo-700
+                    bg-white px-3 py-3 sm:px-4
+                    text-[12px] sm:text-[13px]
+                    font-medium text-indigo-700
                     shadow-sm shadow-indigo-100/60
                     transition-all duration-300 ease-out
                     motion-safe:hover:-translate-y-1
@@ -239,6 +252,7 @@ export function HeroSection() {
                     <Icon
                       size={18}
                       strokeWidth={1.7}
+                      aria-hidden="true"
                     />
 
                     <span>{item.label}</span>
@@ -246,8 +260,10 @@ export function HeroSection() {
                     <ArrowUpRight
                       size={13}
                       strokeWidth={1.7}
-                      className="text-indigo-400
+                      aria-hidden="true"
+                      className="hidden text-indigo-400
                       transition-transform duration-300
+                      sm:block
                       motion-safe:group-hover:-translate-y-0.5
                       motion-safe:group-hover:translate-x-0.5"
                     />
@@ -266,13 +282,14 @@ export function HeroSection() {
             }
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
-            className="order-1 flex justify-center
-            md:order-2"
+            className="order-1 flex min-w-0
+            justify-center md:order-2"
           >
             <div
               className="relative isolate w-full
-              max-w-[250px]
-              sm:max-w-[300px]
+              max-w-[210px]
+              sm:max-w-[270px]
+              md:max-w-[290px]
               lg:max-w-[350px]"
             >
               {/* Inner dashed ring */}
@@ -287,8 +304,9 @@ export function HeroSection() {
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute
-                -inset-7 rounded-full
-                border border-indigo-300/40"
+                -inset-5 rounded-full
+                border border-indigo-300/40
+                sm:-inset-7"
               />
 
               {/* Soft glow */}
@@ -353,7 +371,7 @@ export function HeroSection() {
                       fill
                       priority
                       unoptimized
-                      sizes="(max-width: 640px) 250px, (max-width: 1024px) 300px, 350px"
+                      sizes="(max-width: 639px) 210px, (max-width: 767px) 270px, (max-width: 1023px) 290px, 350px"
                       className="object-cover object-center"
                       onError={() => setImageError(true)}
                     />
