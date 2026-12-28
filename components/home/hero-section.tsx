@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -58,58 +59,50 @@ function AnimatedName() {
       xl:text-[64px]"
     >
       <span aria-hidden="true">
-        <span className="whitespace-nowrap">
-          {firstName.split('').map((letter, index) => (
-            <span
-              key={`first-${index}`}
-              className="zh-letter"
-              style={{
-                animationDelay: `${600 + index * 40}ms`,
-              }}
-            >
-              {letter}
+        {[firstName, lastName].map((word, wordIndex) => (
+          <span
+            key={word}
+            className="inline-block whitespace-nowrap"
+            style={{
+              marginRight:
+                wordIndex === 0 ? '0.22em' : 0,
+            }}
+          >
+            {word.split('').map((letter, index) => {
+              const delay =
+                (wordIndex === 0 ? 600 : 840) +
+                index * 40;
 
-              <span
-                className="zh-cursor"
-                style={{
-                  animationDelay: `${600 + index * 40}ms`,
-                  animationDuration:
-                    index === firstName.length - 1
-                      ? '80ms'
-                      : '40ms',
-                }}
-              />
-            </span>
-          ))}
-        </span>
+              return (
+                <span
+                  key={index}
+                  className="zahra-name-character"
+                  style={{
+                    color:
+                      wordIndex === 1
+                        ? lastNameColors[index]
+                        : undefined,
+                    animationDelay: `${delay}ms`,
+                  }}
+                >
+                  {letter}
 
-        {' '}
-
-        <span className="whitespace-nowrap">
-          {lastName.split('').map((letter, index) => (
-            <span
-              key={`last-${index}`}
-              className="zh-letter"
-              style={{
-                color: lastNameColors[index],
-                animationDelay: `${840 + index * 40}ms`,
-              }}
-            >
-              {letter}
-
-              <span
-                className="zh-cursor"
-                style={{
-                  animationDelay: `${840 + index * 40}ms`,
-                  animationDuration:
-                    index === lastName.length - 1
-                      ? '350ms'
-                      : '40ms',
-                }}
-              />
-            </span>
-          ))}
-        </span>
+                  <span
+                    className="zh-cursor"
+                    style={{
+                      animationDelay: `${delay}ms`,
+                      animationDuration:
+                        wordIndex === 1 &&
+                        index === word.length - 1
+                          ? '350ms'
+                          : '40ms',
+                    }}
+                  />
+                </span>
+              );
+            })}
+          </span>
+        ))}
       </span>
     </h1>
   );
@@ -215,8 +208,8 @@ export function HeroSection() {
 
       <div
         className="mx-auto w-full max-w-[1200px]
-        px-6 pb-12 pt-28 sm:px-12
-        md:pb-[77px] md:pt-[83px] lg:px-16"
+        px-6 pb-12 pt-32 sm:px-12
+        md:pb-[77px] md:pt-[99px] lg:px-16"
       >
         <div
           className="grid items-center gap-9
@@ -639,18 +632,20 @@ export function HeroSection() {
             ease-out both;
         }
 
-        /* Typewriter animation */
+        /* Fixed typewriter animation */
 
-        .zh-letter {
+        .zahra-name-character {
           position: relative;
           display: inline-block;
+          opacity: 1;
+          visibility: visible;
 
           animation:
-            zhShowLetter 1ms
-            steps(1, end) both;
+            zahraNameAppear 1ms
+            step-end backwards;
         }
 
-        @keyframes zhShowLetter {
+        @keyframes zahraNameAppear {
           from {
             opacity: 0;
           }
@@ -900,6 +895,11 @@ export function HeroSection() {
           .zh-hero *::after {
             animation: none !important;
             transition: none !important;
+          }
+
+          .zahra-name-character {
+            opacity: 1 !important;
+            visibility: visible !important;
           }
 
           .zh-cursor,
