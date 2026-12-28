@@ -1,135 +1,259 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { motion } from 'framer-motion';
-import { X, Menu, ChevronDown } from 'lucide-react';
+import { useTheme } from 'next-themes';
+import { Menu, Sun, Moon } from 'lucide-react';
 
-import { siteConfig } from '@/lib/constants';
 import { Button } from '@/components/ui/button';
+
 import {
-	Sheet,
-	SheetContent,
-	SheetTrigger,
+  Sheet,
+  SheetContent,
+  SheetTrigger,
 } from '@/components/ui/sheet';
-import {
-	DropdownMenu,
-	DropdownMenuContent,
-	DropdownMenuItem,
-	DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+
+const navItems = [
+  { title: 'Home', href: '/' },
+  { title: 'Education', href: '/education' },
+  { title: 'Skills', href: '/skills' },
+  { title: 'Experience', href: '/experience' },
+  { title: 'Projects', href: '/projects' },
+];
 
 export function Navbar() {
-	const [isScrolled, setIsScrolled] = useState(false);
-	const pathname = usePathname();
+  const pathname = usePathname();
 
-	useEffect(() => {
-		const handleScroll = () => {
-			setIsScrolled(window.scrollY > 50);
-		};
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-		window.addEventListener('scroll', handleScroll);
-		return () => window.removeEventListener('scroll', handleScroll);
-	}, []);
+  const { resolvedTheme, setTheme } = useTheme();
 
-	return (
-		<motion.header
-			className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-background/95 backdrop-blur-sm shadow-md' : 'bg-transparent'
-				}`}
-			initial={{ y: -100 }}
-			animate={{ y: 0 }}
-			transition={{ duration: 0.5 }}
-		>
-			<div className="container flex h-16 items-center justify-between py-4">
-				<div className="flex items-center gap-6 md:gap-10">
-					<Link href="/" className="flex items-center space-x-2">
-						<motion.div
-							whileHover={{ scale: 1.05 }}
-							className="font-bold text-2xl text-gradient"
-						>
-							Portfolio
-						</motion.div>
-					</Link>
-					<nav className="hidden md:flex gap-6">
-						{siteConfig.mainNav.map((item) => (
-							<Link
-								key={item.href}
-								href={item.href}
-								className={`nav-link text-sm font-medium transition-colors hover:text-primary ${pathname === item.href ? 'text-primary active' : 'text-muted-foreground'
-									}`}
-							>
-								{item.title}
-							</Link>
-						))}
-					</nav>
-				</div>
+  useEffect(() => {
+    setMounted(true);
 
-				{/* Mobile menu */}
-				<div className="md:hidden">
-					<Sheet>
-						<SheetTrigger asChild>
-							<Button variant="ghost" size="icon">
-								<Menu className="h-5 w-5" />
-								<span className="sr-only">Toggle menu</span>
-							</Button>
-						</SheetTrigger>
-						<SheetContent className="flex flex-col p-6">
-							<div className="flex items-center justify-between mb-8">
-								<Link href="/" className="flex items-center space-x-2">
-									<span className="font-bold text-2xl text-gradient">Portfolio</span>
-								</Link>
-							</div>
-							<nav className="flex flex-col gap-4">
-								{siteConfig.mainNav.map((item) => (
-									<Link
-										key={item.href}
-										href={item.href}
-										className={`text-base font-medium transition-colors hover:text-primary ${pathname === item.href ? 'text-primary' : 'text-muted-foreground'
-											}`}
-									>
-										{item.title}
-									</Link>
-								))}
-							</nav>
-							<div className="mt-auto pt-4">
-								<DropdownMenu>
-									<DropdownMenuTrigger asChild>
-										<Button variant="outline" className="w-full justify-between">
-											Social Links
-											<ChevronDown className="h-4 w-4 ml-2" />
-										</Button>
-									</DropdownMenuTrigger>
-									<DropdownMenuContent align="end">
-										<DropdownMenuItem asChild>
-											<Link href={siteConfig.links.github} target="_blank" rel="noreferrer">
-												GitHub
-											</Link>
-										</DropdownMenuItem>
-										<DropdownMenuItem asChild>
-											<Link href={siteConfig.links.linkedin} target="_blank" rel="noreferrer">
-												LinkedIn
-											</Link>
-										</DropdownMenuItem>
-										<DropdownMenuItem asChild>
-											<Link href={siteConfig.links.twitter} target="_blank" rel="noreferrer">
-												Twitter
-											</Link>
-										</DropdownMenuItem>
-									</DropdownMenuContent>
-								</DropdownMenu>
-							</div>
-						</SheetContent>
-					</Sheet>
-				</div>
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
 
-				{/* Desktop actions */}
-				<div className="hidden md:flex items-center gap-4">
-					<Link href="/contact">
-						<Button>Contact Me</Button>
-					</Link>
-				</div>
-			</div>
-		</motion.header>
-	);
+    handleScroll();
+
+    window.addEventListener('scroll', handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
+  const isActive = (href: string) => {
+    if (href === '/') {
+      return pathname === '/';
+    }
+
+    return (
+      pathname === href ||
+      pathname === `${href}/` ||
+      pathname.startsWith(`${href}/`)
+    );
+  };
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50
+      border-b transition-all duration-300 ${
+        isScrolled
+          ? 'border-indigo-500/10 bg-background/95 backdrop-blur-md'
+          : 'border-transparent bg-background/95'
+      }`}
+    >
+      <div
+        className="mx-auto flex h-16 max-w-7xl
+        items-center justify-between gap-5
+        px-5 sm:px-8 lg:px-12"
+      >
+
+        {/* Personal logo */}
+        <Link
+          href="/"
+          aria-label="Zahra Hajizadeh - Home"
+          className="shrink-0 text-[27px]
+          font-bold tracking-tight
+          text-indigo-700 dark:text-indigo-300
+          transition-all duration-300 ease-out
+          motion-safe:hover:scale-105
+          hover:text-indigo-500"
+        >
+          ZH<span className="text-indigo-500">.</span>
+        </Link>
+
+        {/* Desktop navigation */}
+        <nav
+          aria-label="Main navigation"
+          className="hidden items-center
+          gap-7 md:flex lg:gap-9"
+        >
+          {navItems.map((item) => {
+            const active = isActive(item.href);
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                className={`group relative inline-flex
+                items-center whitespace-nowrap
+                py-2 text-[14px]
+                transition-all duration-300 ease-out
+                motion-safe:hover:scale-105
+                hover:text-indigo-600
+                dark:hover:text-indigo-300
+                ${
+                  active
+                    ? 'motion-safe:scale-105 font-semibold text-indigo-700 dark:text-indigo-300'
+                    : 'font-medium text-slate-600 dark:text-slate-400'
+                }`}
+              >
+                {item.title}
+
+                {/* Animated underline */}
+                <span
+                  aria-hidden="true"
+                  className={`absolute bottom-0
+                  left-0 right-0 h-[2px]
+                  origin-center rounded-full
+                  bg-indigo-500
+                  transition-transform duration-300
+                  ease-out
+                  ${
+                    active
+                      ? 'scale-x-100'
+                      : 'scale-x-0 group-hover:scale-x-100'
+                  }`}
+                />
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Right-side controls */}
+        <div className="flex shrink-0 items-center gap-3">
+
+          {/* Light / dark mode */}
+          <button
+            type="button"
+            aria-label="Toggle color theme"
+            title="Toggle color theme"
+            disabled={!mounted}
+            onClick={() =>
+              setTheme(
+                resolvedTheme === 'dark'
+                  ? 'light'
+                  : 'dark'
+              )
+            }
+            className="flex h-9 w-9 items-center
+            justify-center rounded-full
+            text-indigo-600 dark:text-indigo-300
+            transition-all duration-300
+            hover:bg-indigo-500/10
+            motion-safe:hover:scale-110"
+          >
+            {mounted ? (
+              resolvedTheme === 'dark' ? (
+                <Sun size={20} strokeWidth={1.7} />
+              ) : (
+                <Moon size={20} strokeWidth={1.7} />
+              )
+            ) : (
+              <span className="h-5 w-5" />
+            )}
+          </button>
+
+          {/* Mobile navigation */}
+          <div className="md:hidden">
+            <Sheet
+              open={mobileOpen}
+              onOpenChange={setMobileOpen}
+            >
+              <SheetTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Open navigation"
+                  className="text-indigo-600
+                  dark:text-indigo-300"
+                >
+                  <Menu size={23} strokeWidth={1.7} />
+                </Button>
+              </SheetTrigger>
+
+              <SheetContent
+                side="right"
+                className="w-[280px]
+                max-w-full bg-background p-6"
+              >
+
+                {/* Mobile logo */}
+                <div className="mb-8 mt-2">
+                  <Link
+                    href="/"
+                    onClick={() => setMobileOpen(false)}
+                    className="text-3xl font-bold
+                    text-indigo-700 dark:text-indigo-300"
+                  >
+                    ZH.
+                  </Link>
+
+                  <p
+                    className="mt-2 text-sm
+                    text-muted-foreground"
+                  >
+                    Zahra Hajizadeh
+                  </p>
+                </div>
+
+                {/* Mobile menu items */}
+                <nav
+                  aria-label="Mobile navigation"
+                  className="flex flex-col gap-2"
+                >
+                  {navItems.map((item) => {
+                    const active = isActive(item.href);
+
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        aria-current={
+                          active ? 'page' : undefined
+                        }
+                        onClick={() => setMobileOpen(false)}
+                        className={`rounded-lg px-4 py-3
+                        text-[15px] transition-all
+                        duration-300 ease-out
+                        ${
+                          active
+                            ? 'bg-indigo-500/10 font-semibold text-indigo-700 dark:text-indigo-300'
+                            : 'font-medium text-slate-600 dark:text-slate-400 hover:bg-indigo-500/5 hover:text-indigo-600 dark:hover:text-indigo-300'
+                        }`}
+                      >
+                        {item.title}
+                      </Link>
+                    );
+                  })}
+                </nav>
+
+              </SheetContent>
+            </Sheet>
+          </div>
+
+        </div>
+      </div>
+    </header>
+  );
 }
