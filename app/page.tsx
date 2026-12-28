@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -314,7 +313,7 @@ function VisionIllustration() {
           Aa
         </text>
 
-        {/* Message symbol */}
+        {/* Image symbol */}
 
         <rect
           x="383"
@@ -326,23 +325,41 @@ function VisionIllustration() {
           stroke="#e0e7ff"
         />
 
-        <path
-          d="M396 143
-          C396 136 401 133 408 133
-          C416 133 421 137 421 143
-          C421 150 416 153 408 153
-          H404
-          L398 157
-          L399 150
-          C397 148 396 146 396 143Z"
+        <g
           stroke="#4f46e5"
-          strokeWidth="1.5"
+          strokeWidth="1.6"
+          strokeLinecap="round"
           strokeLinejoin="round"
-        />
+          fill="none"
+        >
+          {/* Image frame */}
 
-        <circle cx="403" cy="143" r="1.5" fill="#4f46e5" />
-        <circle cx="408" cy="143" r="1.5" fill="#4f46e5" />
-        <circle cx="413" cy="143" r="1.5" fill="#4f46e5" />
+          <rect
+            x="395"
+            y="133"
+            width="25"
+            height="22"
+            rx="4"
+          />
+
+          {/* Sun */}
+
+          <circle
+            cx="402"
+            cy="139.5"
+            r="2.3"
+          />
+
+          {/* Mountains */}
+
+          <path
+            d="M396 151
+            L403 144
+            L408 149
+            L414 141.5
+            L419 147"
+          />
+        </g>
       </svg>
     </div>
   );
