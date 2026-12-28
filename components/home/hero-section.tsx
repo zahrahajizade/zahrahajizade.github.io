@@ -208,8 +208,8 @@ export function HeroSection() {
 
       <div
         className="mx-auto w-full max-w-[1200px]
-        px-6 pb-12 pt-32 sm:px-12
-        md:pb-[77px] md:pt-[99px] lg:px-16"
+        px-6 pb-12 pt-[120px] sm:px-12
+        md:pb-[77px] md:pt-[115px] lg:px-16"
       >
         <div
           className="grid items-center gap-9
