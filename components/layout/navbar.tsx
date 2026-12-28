@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu } from 'lucide-react';
@@ -12,6 +12,7 @@ import {
   Sheet,
   SheetContent,
   SheetTrigger,
+  SheetTitle,
 } from '@/components/ui/sheet';
 
 const navItems = [
@@ -24,25 +25,7 @@ const navItems = [
 
 export function Navbar() {
   const pathname = usePathname();
-
-  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-
-    handleScroll();
-
-    window.addEventListener('scroll', handleScroll, {
-      passive: true,
-    });
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
 
   const isActive = (href: string) => {
     if (href === '/') {
@@ -58,7 +41,9 @@ export function Navbar() {
 
   return (
     <header
-      className="pointer-events-none fixed inset-x-0
+      lang="en"
+      dir="ltr"
+      className="pointer-events-none absolute inset-x-0
       top-0 z-50 px-4 pt-5 sm:pt-6"
     >
       <div className="mx-auto flex max-w-7xl justify-center">
@@ -66,17 +51,12 @@ export function Navbar() {
         {/* Desktop navigation */}
         <nav
           aria-label="Main navigation"
-          className={`pointer-events-auto hidden
+          className="pointer-events-auto hidden
           items-center justify-center gap-2
           rounded-full border border-indigo-100
           bg-white px-3 py-2
-          backdrop-blur-xl md:flex lg:gap-3
-          transition-shadow duration-300
-          ${
-            isScrolled
-              ? 'shadow-lg shadow-indigo-200/30'
-              : 'shadow-md shadow-indigo-100/40'
-          }`}
+          shadow-md shadow-indigo-100/40
+          md:flex lg:gap-3"
         >
           {navItems.map((item) => {
             const active = isActive(item.href);
@@ -85,6 +65,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={true}
                 aria-current={active ? 'page' : undefined}
                 className={`relative inline-flex
                 items-center justify-center
@@ -94,6 +75,9 @@ export function Navbar() {
                 motion-safe:hover:scale-105
                 hover:bg-indigo-50
                 hover:text-indigo-700
+                focus-visible:outline-none
+                focus-visible:ring-2
+                focus-visible:ring-indigo-400
                 lg:px-6
                 ${
                   active
@@ -108,9 +92,10 @@ export function Navbar() {
         </nav>
 
         {/* Mobile navigation */}
-        <div className="pointer-events-auto flex
-          w-full justify-end md:hidden">
-
+        <div
+          className="pointer-events-auto flex
+          w-full justify-end md:hidden"
+        >
           <Sheet
             open={mobileOpen}
             onOpenChange={setMobileOpen}
@@ -129,7 +114,10 @@ export function Navbar() {
                 hover:text-indigo-800
                 motion-safe:hover:scale-105"
               >
-                <Menu size={23} strokeWidth={1.7} />
+                <Menu
+                  size={23}
+                  strokeWidth={1.7}
+                />
               </Button>
             </SheetTrigger>
 
@@ -140,17 +128,19 @@ export function Navbar() {
               p-6 text-slate-800"
             >
               <div className="mb-8 mt-4">
-                <h2
+
+                <SheetTitle
                   className="text-xl font-semibold
                   tracking-tight text-indigo-700"
                 >
                   Navigation
-                </h2>
+                </SheetTitle>
 
                 <div
                   className="mt-4 h-[2px] w-10
                   rounded-full bg-indigo-400"
                 />
+
               </div>
 
               <nav
@@ -164,6 +154,7 @@ export function Navbar() {
                     <Link
                       key={item.href}
                       href={item.href}
+                      prefetch={true}
                       aria-current={
                         active ? 'page' : undefined
                       }
@@ -183,6 +174,7 @@ export function Navbar() {
                   );
                 })}
               </nav>
+
             </SheetContent>
           </Sheet>
         </div>
