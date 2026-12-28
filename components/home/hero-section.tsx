@@ -1,9 +1,7 @@
-
 'use client';
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { motion, useReducedMotion } from 'framer-motion';
 
 import {
   Github,
@@ -17,33 +15,117 @@ const socialLinks = [
     label: 'LinkedIn',
     href: 'https://www.linkedin.com/in/zahra-hajizadeh-67b819274/',
     icon: Linkedin,
-    external: true,
   },
   {
     label: 'GitHub',
     href: 'https://github.com/zahrahajizade',
     icon: Github,
-    external: true,
   },
   {
     label: 'Email',
     href: 'https://mail.google.com/mail/?view=cm&fs=1&to=zahra.hajizadeh79ce@gmail.com',
     icon: Mail,
-    external: true,
   },
 ];
 
+const firstName = 'Zahra';
+const lastName = 'Hajizadeh';
+
+const lastNameColors = [
+  '#4338ca',
+  '#4c3bd0',
+  '#553fd6',
+  '#5e42dc',
+  '#6746e2',
+  '#704ae8',
+  '#794eee',
+  '#8255f2',
+  '#8b5cf6',
+];
+
+/* Animated name */
+
+function AnimatedName() {
+  return (
+    <h1
+      aria-label="Zahra Hajizadeh"
+      className="text-[36px] font-bold
+      leading-[1.08] tracking-tight
+      text-[#17213d]
+      sm:text-[52px]
+      md:text-[44px]
+      lg:text-[56px]
+      xl:text-[64px]"
+    >
+      <span aria-hidden="true">
+        <span className="whitespace-nowrap">
+          {firstName.split('').map((letter, index) => (
+            <span
+              key={`first-${index}`}
+              className="zh-letter"
+              style={{
+                animationDelay: `${600 + index * 40}ms`,
+              }}
+            >
+              {letter}
+
+              <span
+                className="zh-cursor"
+                style={{
+                  animationDelay: `${600 + index * 40}ms`,
+                  animationDuration:
+                    index === firstName.length - 1
+                      ? '80ms'
+                      : '40ms',
+                }}
+              />
+            </span>
+          ))}
+        </span>
+
+        {' '}
+
+        <span className="whitespace-nowrap">
+          {lastName.split('').map((letter, index) => (
+            <span
+              key={`last-${index}`}
+              className="zh-letter"
+              style={{
+                color: lastNameColors[index],
+                animationDelay: `${840 + index * 40}ms`,
+              }}
+            >
+              {letter}
+
+              <span
+                className="zh-cursor"
+                style={{
+                  animationDelay: `${840 + index * 40}ms`,
+                  animationDuration:
+                    index === lastName.length - 1
+                      ? '350ms'
+                      : '40ms',
+                }}
+              />
+            </span>
+          ))}
+        </span>
+      </span>
+    </h1>
+  );
+}
+
 export function HeroSection() {
   const [imageError, setImageError] = useState(false);
-  const reduceMotion = useReducedMotion();
 
   return (
     <section
       lang="en"
       dir="ltr"
-      className="relative isolate z-10 flex w-full
-      min-h-0 items-center overflow-hidden
-      bg-[#fafbff] text-slate-800
+      className="zh-hero relative isolate z-10
+      flex w-full min-h-0 items-center
+      overflow-hidden bg-[#fafbff]
+      text-slate-800
       md:min-h-[calc(80svh_-_30px)]"
       style={{
         borderBottomLeftRadius: 'clamp(24px, 4vw, 64px)',
@@ -52,61 +134,85 @@ export function HeroSection() {
         borderBottom: '1px solid rgba(99, 102, 241, 0.15)',
       }}
     >
-      {/* Soft background */}
+      {/* Animated glass background */}
+
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
+        className="zh-glass pointer-events-none
+        absolute inset-0 -z-10 overflow-hidden"
         style={{
           borderRadius: 'inherit',
           background:
             'radial-gradient(ellipse at 85% 40%, #f0efff 0%, transparent 48%), radial-gradient(ellipse at 5% 90%, #edf1ff 0%, transparent 45%), linear-gradient(135deg, #ffffff 0%, #fafbff 60%, #f5f3ff 100%)',
         }}
-      />
-
-      {/* Decorative flowing waves */}
-      <svg
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0
-        bottom-0 -z-10 h-[22%] w-full md:h-[32%]"
-        viewBox="0 0 1440 600"
-        preserveAspectRatio="none"
-        fill="none"
       >
-        <defs>
-          <linearGradient id="heroWaveGradient">
-            <stop offset="0%" stopColor="#818cf8" />
-            <stop offset="55%" stopColor="#c4b5fd" />
-            <stop offset="100%" stopColor="#6366f1" />
-          </linearGradient>
-        </defs>
+        {/* Glass reflection */}
 
-        {Array.from({ length: 42 }, (_, i) => (
-          <path
-            key={i}
-            d={`M -100 ${380 + i * 5}
-            C 260 ${600 - i * 3},
-              520 ${650 - i * 5},
-              850 ${360 + i * 4}
-            S 1250 ${-160 + i * 9},
-              1540 ${300 + i * 5}`}
-            stroke="url(#heroWaveGradient)"
-            strokeWidth="1"
-            opacity={0.24}
-          />
-        ))}
-      </svg>
+        <div
+          className="zh-reflection absolute
+          inset-x-0 top-0 h-full"
+        />
 
-      {/* Background glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute
-        right-[5%] top-[15%] -z-10
-        h-[300px] w-[300px] rounded-full
-        bg-indigo-200/10 blur-[100px]
-        md:h-[420px] md:w-[420px]"
-      />
+        {/* Background glow */}
+
+        <div
+          className="pointer-events-none absolute
+          right-[5%] top-[15%]
+          h-[300px] w-[300px]
+          rounded-full bg-indigo-200/10
+          blur-[100px]
+          md:h-[420px] md:w-[420px]"
+        />
+
+        {/* Animated flowing waves */}
+
+        <svg
+          className="zh-waves pointer-events-none
+          absolute bottom-0 left-[-5%]
+          h-[22%] w-[110%]
+          md:h-[32%]"
+          viewBox="0 0 1440 600"
+          preserveAspectRatio="none"
+          fill="none"
+        >
+          <defs>
+            <linearGradient id="heroWaveGradient">
+              <stop
+                offset="0%"
+                stopColor="#818cf8"
+              />
+
+              <stop
+                offset="55%"
+                stopColor="#c4b5fd"
+              />
+
+              <stop
+                offset="100%"
+                stopColor="#6366f1"
+              />
+            </linearGradient>
+          </defs>
+
+          {Array.from({ length: 42 }, (_, i) => (
+            <path
+              key={i}
+              d={`M -100 ${380 + i * 5}
+              C 260 ${600 - i * 3},
+                520 ${650 - i * 5},
+                850 ${360 + i * 4}
+              S 1250 ${-160 + i * 9},
+                1540 ${300 + i * 5}`}
+              stroke="url(#heroWaveGradient)"
+              strokeWidth="1"
+              opacity={0.24}
+            />
+          ))}
+        </svg>
+      </div>
 
       {/* Main layout */}
+
       <div
         className="mx-auto w-full max-w-[1200px]
         px-6 pb-12 pt-28 sm:px-12
@@ -118,76 +224,73 @@ export function HeroSection() {
           md:gap-10 lg:gap-20"
         >
           {/* Introduction */}
-          <motion.div
-            initial={
-              reduceMotion
-                ? false
-                : { opacity: 0.7, y: 12 }
-            }
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="order-2 min-w-0 text-left
-            md:order-1"
+
+          <div
+            className="order-2 min-w-0
+            text-left md:order-1"
           >
-            {/* University label */}
+            {/* University */}
+
             <div className="mb-5 flex items-center gap-3">
               <span
-                className="h-[2px] w-8 shrink-0
+                aria-hidden="true"
+                className="zh-university-line
+                h-[2px] w-8 shrink-0
                 rounded-full bg-indigo-500"
               />
 
               <span
-                className="text-[11px] font-semibold
+                className="zh-reveal
+                text-[11px] font-semibold
                 uppercase tracking-[0.2em]
                 text-indigo-600 sm:text-[12px]"
+                style={{
+                  animationDelay: '1.22s',
+                }}
               >
                 University of Kashan
               </span>
             </div>
 
-            {/* Name */}
-            <h1
-              className="text-[36px] font-bold
-              leading-[1.08] tracking-tight
-              text-[#17213d]
-              sm:text-[52px]
-              md:text-[44px]
-              lg:text-[56px]
-              xl:text-[64px]"
-            >
-              Zahra{' '}
+            {/* Typewriter name */}
 
-              <span
-                className="bg-gradient-to-r
-                from-indigo-700 to-violet-500
-                bg-clip-text text-transparent"
-              >
-                Hajizadeh
-              </span>
-            </h1>
+            <AnimatedName />
 
             {/* Academic title */}
+
             <h2
-              className="mt-4 text-[16px]
+              className="zh-reveal
+              mt-4 text-[16px]
               font-medium leading-relaxed
               text-slate-700
               sm:text-[19px]"
+              style={{
+                animationDelay: '1.33s',
+              }}
             >
               M.Sc. Student in Artificial Intelligence
             </h2>
 
-            {/* Divider */}
+            {/* Animated divider */}
+
             <div
-              className="my-5 h-[2px] w-12
+              aria-hidden="true"
+              className="zh-divider
+              my-5 h-[2px] w-12
               rounded-full bg-gradient-to-r
               from-indigo-500 to-violet-300"
             />
 
             {/* Research introduction */}
+
             <p
-              className="max-w-[530px] text-[15px]
+              className="zh-reveal
+              max-w-[530px] text-[15px]
               leading-[1.9] text-slate-600
               sm:text-[17px]"
+              style={{
+                animationDelay: '1.67s',
+              }}
             >
               My research interests lie at the intersection of{' '}
 
@@ -216,79 +319,76 @@ export function HeroSection() {
             </p>
 
             {/* Social buttons */}
-            <div className="mt-6 flex flex-wrap gap-2 sm:gap-3">
-              {socialLinks.map((item) => {
+
+            <div
+              className="mt-6 flex flex-wrap
+              gap-2 sm:gap-3"
+            >
+              {socialLinks.map((item, index) => {
                 const Icon = item.icon;
 
                 return (
-                  <a
+                  <div
                     key={item.label}
-                    href={item.href}
-                    target={
-                      item.external
-                        ? '_blank'
-                        : undefined
-                    }
-                    rel={
-                      item.external
-                        ? 'noopener noreferrer'
-                        : undefined
-                    }
-                    aria-label={item.label}
-                    title={item.label}
-                    className="group inline-flex
-                    min-h-[44px] items-center
-                    justify-center gap-2
-                    rounded-xl border border-indigo-200
-                    bg-white px-3 py-3 sm:px-4
-                    text-[12px] sm:text-[13px]
-                    font-medium text-indigo-700
-                    shadow-sm shadow-indigo-100/60
-                    transition-all duration-300 ease-out
-                    motion-safe:hover:-translate-y-1
-                    motion-safe:hover:scale-[1.03]
-                    hover:border-indigo-400
-                    hover:bg-white
-                    hover:shadow-lg
-                    hover:shadow-indigo-200/50
-                    focus-visible:outline-none
-                    focus-visible:ring-2
-                    focus-visible:ring-indigo-500
-                    focus-visible:ring-offset-2"
+                    className="zh-reveal"
+                    style={{
+                      animationDelay: `${1.88 + index * 0.1}s`,
+                    }}
                   >
-                    <Icon
-                      size={18}
-                      strokeWidth={1.7}
-                      aria-hidden="true"
-                    />
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={item.label}
+                      title={item.label}
+                      className="group inline-flex
+                      min-h-[44px] items-center
+                      justify-center gap-2
+                      rounded-xl border border-indigo-200
+                      bg-white px-3 py-3 sm:px-4
+                      text-[12px] sm:text-[13px]
+                      font-medium text-indigo-700
+                      shadow-sm shadow-indigo-100/60
+                      transition-all duration-300 ease-out
+                      motion-safe:hover:-translate-y-1
+                      motion-safe:hover:scale-[1.03]
+                      hover:border-indigo-400
+                      hover:bg-white
+                      hover:shadow-lg
+                      hover:shadow-indigo-200/50
+                      focus-visible:outline-none
+                      focus-visible:ring-2
+                      focus-visible:ring-indigo-500
+                      focus-visible:ring-offset-2"
+                    >
+                      <Icon
+                        size={18}
+                        strokeWidth={1.7}
+                        aria-hidden="true"
+                      />
 
-                    <span>{item.label}</span>
+                      <span>{item.label}</span>
 
-                    <ArrowUpRight
-                      size={13}
-                      strokeWidth={1.7}
-                      aria-hidden="true"
-                      className="hidden text-indigo-400
-                      transition-transform duration-300
-                      sm:block
-                      motion-safe:group-hover:-translate-y-0.5
-                      motion-safe:group-hover:translate-x-0.5"
-                    />
-                  </a>
+                      <ArrowUpRight
+                        size={13}
+                        strokeWidth={1.7}
+                        aria-hidden="true"
+                        className="hidden text-indigo-400
+                        transition-transform duration-300
+                        sm:block
+                        motion-safe:group-hover:-translate-y-0.5
+                        motion-safe:group-hover:translate-x-0.5"
+                      />
+                    </a>
+                  </div>
                 );
               })}
             </div>
-          </motion.div>
+          </div>
 
           {/* Profile photograph */}
-          <motion.div
-            initial={
-              reduceMotion
-                ? false
-                : { opacity: 0.7, scale: 0.98 }
-            }
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
+
+          <div
             className="order-1 flex min-w-0
             justify-center md:order-2"
           >
@@ -299,108 +399,520 @@ export function HeroSection() {
               md:max-w-[290px]
               lg:max-w-[350px]"
             >
-              {/* Inner dashed ring */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute
-                -inset-3 rounded-full
-                border border-dashed border-indigo-300/60"
-              />
+              {/* Soft glow behind the photograph */}
 
-              {/* Outer solid ring */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute
-                -inset-5 rounded-full
-                border border-indigo-300/40
-                sm:-inset-7"
-              />
-
-              {/* Soft glow */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute
+                className="zh-photo-glow
+                pointer-events-none absolute
                 -inset-8 -z-10 rounded-full
                 bg-indigo-300/10 blur-3xl"
               />
 
-              {/* Top-left orbital dot */}
-              <span
-                aria-hidden="true"
-                className="absolute left-[3%] top-[8%]
-                z-10 h-4 w-4 rounded-full
-                bg-indigo-600 ring-4 ring-white/80"
-              />
+              {/* Animated inner ring */}
 
-              {/* Top-right orbital dot */}
-              <span
-                aria-hidden="true"
-                className="absolute -right-5 top-[24%]
-                z-10 h-3 w-3 rounded-full
-                bg-violet-400 ring-4 ring-white/80"
-              />
-
-              {/* Bottom-left orbital dot */}
-              <span
-                aria-hidden="true"
-                className="absolute -left-2 bottom-[12%]
-                z-10 h-3 w-3 rounded-full
-                bg-indigo-400 ring-4 ring-white/80"
-              />
-
-              {/* Bottom-right orbital dot */}
-              <span
-                aria-hidden="true"
-                className="absolute right-[13%] -bottom-4
-                z-10 h-5 w-5 rounded-full
-                bg-indigo-600 ring-4 ring-white/80"
-              />
-
-              {/* Circular photo frame */}
               <div
-                className="relative rounded-full
-                border border-indigo-200
-                bg-white p-[8px]
-                shadow-xl shadow-indigo-200/20
-                transition-all duration-500 ease-out
-                motion-safe:hover:scale-105
-                hover:shadow-indigo-400/40"
+                aria-hidden="true"
+                className="pointer-events-none
+                absolute -inset-3"
+              >
+                <svg
+                  viewBox="0 0 100 100"
+                  className="h-full w-full"
+                  fill="none"
+                >
+                  <defs>
+                    <mask id="zhInnerRingMask">
+                      <circle
+                        className="zh-inner-ring"
+                        cx="50"
+                        cy="50"
+                        r="49.5"
+                        pathLength="1"
+                        stroke="white"
+                        strokeWidth="2"
+                        fill="none"
+                        transform="rotate(-90 50 50)"
+                      />
+                    </mask>
+                  </defs>
+
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r="49.5"
+                    stroke="#a5b4fc"
+                    strokeOpacity="0.6"
+                    strokeWidth="1"
+                    strokeDasharray="3 4"
+                    vectorEffect="non-scaling-stroke"
+                    mask="url(#zhInnerRingMask)"
+                  />
+                </svg>
+              </div>
+
+              {/* Animated outer ring */}
+
+              <div
+                aria-hidden="true"
+                className="pointer-events-none
+                absolute -inset-5 sm:-inset-7"
+              >
+                <svg
+                  viewBox="0 0 100 100"
+                  className="h-full w-full"
+                  fill="none"
+                >
+                  <circle
+                    className="zh-outer-ring"
+                    cx="50"
+                    cy="50"
+                    r="49.5"
+                    pathLength="1"
+                    stroke="#a5b4fc"
+                    strokeOpacity="0.4"
+                    strokeWidth="1"
+                    vectorEffect="non-scaling-stroke"
+                    transform="rotate(-90 50 50)"
+                  />
+                </svg>
+              </div>
+
+              {/* Rotating orbital dots */}
+
+              <div
+                aria-hidden="true"
+                className="zh-orbit-reveal
+                pointer-events-none absolute
+                inset-0 z-10"
               >
                 <div
-                  className="relative aspect-square
-                  w-full overflow-hidden
-                  rounded-full bg-indigo-50"
+                  className="zh-orbit
+                  absolute inset-0"
                 >
-                  {!imageError ? (
-                    <Image
-                      src="/images/profile.jpg"
-                      alt="Zahra Hajizadeh"
-                      fill
-                      priority
-                      unoptimized
-                      sizes="(max-width: 639px) 210px, (max-width: 767px) 270px, (max-width: 1023px) 290px, 350px"
-                      className="object-cover object-center"
-                      onError={() => setImageError(true)}
-                    />
-                  ) : (
-                    <div
-                      className="flex h-full w-full
-                      items-center justify-center"
-                    >
-                      <span
-                        className="text-5xl font-light
-                        text-indigo-400"
+                  {/* Top-left dot */}
+
+                  <span
+                    className="absolute
+                    left-[3%] top-[8%]
+                    h-4 w-4 rounded-full
+                    bg-indigo-600
+                    ring-4 ring-white/80"
+                  />
+
+                  {/* Top-right dot */}
+
+                  <span
+                    className="absolute
+                    -right-5 top-[24%]
+                    h-3 w-3 rounded-full
+                    bg-violet-400
+                    ring-4 ring-white/80"
+                  />
+
+                  {/* Bottom-left dot */}
+
+                  <span
+                    className="absolute
+                    -left-2 bottom-[12%]
+                    h-3 w-3 rounded-full
+                    bg-indigo-400
+                    ring-4 ring-white/80"
+                  />
+
+                  {/* Bottom-right dot */}
+
+                  <span
+                    className="absolute
+                    right-[13%] -bottom-4
+                    h-5 w-5 rounded-full
+                    bg-indigo-600
+                    ring-4 ring-white/80"
+                  />
+                </div>
+              </div>
+
+              {/* Animated photo entrance */}
+
+              <div className="zh-photo">
+                <div
+                  className="relative rounded-full
+                  border border-indigo-200
+                  bg-white p-[8px]
+                  shadow-xl shadow-indigo-200/20
+                  transition-all duration-500
+                  ease-out
+                  motion-safe:hover:scale-105
+                  hover:shadow-indigo-400/40"
+                >
+                  <div
+                    className="relative aspect-square
+                    w-full overflow-hidden
+                    rounded-full bg-indigo-50"
+                  >
+                    {!imageError ? (
+                      <Image
+                        src="/images/profile.jpg"
+                        alt="Zahra Hajizadeh"
+                        fill
+                        priority
+                        unoptimized
+                        sizes="(max-width: 639px) 210px, (max-width: 767px) 270px, (max-width: 1023px) 290px, 350px"
+                        className="object-cover object-center"
+                        onError={() => setImageError(true)}
+                      />
+                    ) : (
+                      <div
+                        className="flex h-full w-full
+                        items-center justify-center"
                       >
-                        ZH
-                      </span>
-                    </div>
-                  )}
+                        <span
+                          className="text-5xl font-light
+                          text-indigo-400"
+                        >
+                          ZH
+                        </span>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
+
+      {/* Animation styles */}
+
+      <style>{`
+        /* Glass background entrance */
+
+        @keyframes zhGlassDown {
+          0% {
+            opacity: 0;
+            clip-path: inset(0 0 100% 0 round 0 0 48px 48px);
+          }
+
+          100% {
+            opacity: 1;
+            clip-path: inset(0 0 0 0 round 0);
+          }
+        }
+
+        .zh-glass {
+          animation:
+            zhGlassDown 0.6s
+            cubic-bezier(0.22, 1, 0.36, 1)
+            both;
+        }
+
+        /* Soft moving glass reflection */
+
+        @keyframes zhGlassReflection {
+          0% {
+            transform: translateY(-100%);
+            opacity: 0;
+          }
+
+          35% {
+            opacity: 0.8;
+          }
+
+          100% {
+            transform: translateY(100%);
+            opacity: 0;
+          }
+        }
+
+        .zh-reflection {
+          background: linear-gradient(
+            180deg,
+            transparent 0%,
+            rgba(255,255,255,0.12) 35%,
+            rgba(255,255,255,0.75) 50%,
+            rgba(199,210,254,0.18) 55%,
+            transparent 75%
+          );
+
+          animation:
+            zhGlassReflection 0.85s
+            ease-out both;
+        }
+
+        /* Typewriter animation */
+
+        .zh-letter {
+          position: relative;
+          display: inline-block;
+
+          animation:
+            zhShowLetter 1ms
+            steps(1, end) both;
+        }
+
+        @keyframes zhShowLetter {
+          from {
+            opacity: 0;
+          }
+
+          to {
+            opacity: 1;
+          }
+        }
+
+        /* Temporary typing cursor */
+
+        .zh-cursor {
+          position: absolute;
+          right: -2px;
+          top: 12%;
+          height: 78%;
+          width: 2px;
+
+          border-radius: 999px;
+          background: #6366f1;
+          opacity: 0;
+
+          pointer-events: none;
+
+          animation-name: zhTypingCursor;
+          animation-timing-function: linear;
+          animation-fill-mode: both;
+        }
+
+        @keyframes zhTypingCursor {
+          0% {
+            opacity: 0;
+          }
+
+          2% {
+            opacity: 1;
+          }
+
+          90% {
+            opacity: 1;
+          }
+
+          100% {
+            opacity: 0;
+          }
+        }
+
+        /* Smooth content entrance */
+
+        @keyframes zhReveal {
+          from {
+            opacity: 0;
+            transform: translateY(10px);
+          }
+
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        .zh-reveal {
+          animation:
+            zhReveal 0.55s
+            cubic-bezier(0.22, 1, 0.36, 1)
+            both;
+        }
+
+        .zh-reveal:focus-within {
+          animation: none;
+          opacity: 1;
+          transform: none;
+        }
+
+        /* Line drawing */
+
+        @keyframes zhDrawLine {
+          from {
+            transform: scaleX(0);
+            opacity: 0;
+          }
+
+          to {
+            transform: scaleX(1);
+            opacity: 1;
+          }
+        }
+
+        .zh-university-line {
+          transform-origin: left center;
+
+          animation:
+            zhDrawLine 0.4s
+            cubic-bezier(0.22, 1, 0.36, 1)
+            1.15s both;
+        }
+
+        .zh-divider {
+          transform-origin: left center;
+
+          animation:
+            zhDrawLine 0.5s
+            cubic-bezier(0.22, 1, 0.36, 1)
+            1.48s both;
+        }
+
+        /* Profile photo entrance */
+
+        @keyframes zhPhotoEntrance {
+          from {
+            opacity: 0;
+            transform: scale(0.95);
+          }
+
+          to {
+            opacity: 1;
+            transform: scale(1);
+          }
+        }
+
+        .zh-photo {
+          animation:
+            zhPhotoEntrance 0.75s
+            cubic-bezier(0.22, 1, 0.36, 1)
+            1.4s both;
+        }
+
+        /* Profile glow */
+
+        @keyframes zhFade {
+          from {
+            opacity: 0;
+          }
+
+          to {
+            opacity: 1;
+          }
+        }
+
+        .zh-photo-glow {
+          animation:
+            zhFade 0.8s ease-out
+            1.4s both;
+        }
+
+        /* Drawing the orbital rings */
+
+        @keyframes zhDrawRing {
+          from {
+            stroke-dashoffset: 1;
+          }
+
+          to {
+            stroke-dashoffset: 0;
+          }
+        }
+
+        .zh-inner-ring,
+        .zh-outer-ring {
+          stroke-dasharray: 1;
+          stroke-dashoffset: 0;
+        }
+
+        .zh-inner-ring {
+          animation:
+            zhDrawRing 1.15s
+            cubic-bezier(0.45, 0, 0.2, 1)
+            1.55s both;
+        }
+
+        .zh-outer-ring {
+          animation:
+            zhDrawRing 1.3s
+            cubic-bezier(0.45, 0, 0.2, 1)
+            1.65s both;
+        }
+
+        /* Orbital dots */
+
+        .zh-orbit-reveal {
+          animation:
+            zhFade 0.6s ease-out
+            2s both;
+        }
+
+        @keyframes zhOrbit {
+          from {
+            transform: rotate(0deg);
+          }
+
+          to {
+            transform: rotate(360deg);
+          }
+        }
+
+        .zh-orbit {
+          transform-origin: center;
+
+          animation:
+            zhOrbit 95s linear
+            2s infinite;
+        }
+
+        /* Gentle wave movement */
+
+        @keyframes zhWaveFlow {
+          0% {
+            transform: translate3d(-2%, 0, 0);
+          }
+
+          50% {
+            transform: translate3d(2%, 4px, 0);
+          }
+
+          100% {
+            transform: translate3d(-2%, 0, 0);
+          }
+        }
+
+        .zh-waves {
+          animation:
+            zhWaveFlow 16s
+            ease-in-out infinite;
+        }
+
+        /* Mobile optimization */
+
+        @media (max-width: 767px) {
+          .zh-orbit {
+            animation-duration: 120s;
+          }
+
+          .zh-waves {
+            animation-duration: 22s;
+          }
+
+          .zh-cursor {
+            width: 1.5px;
+          }
+        }
+
+        /* Accessibility */
+
+        @media (prefers-reduced-motion: reduce) {
+          .zh-hero *,
+          .zh-hero *::before,
+          .zh-hero *::after {
+            animation: none !important;
+            transition: none !important;
+          }
+
+          .zh-cursor,
+          .zh-reflection {
+            display: none;
+          }
+
+          .zh-inner-ring,
+          .zh-outer-ring {
+            stroke-dashoffset: 0;
+          }
+        }
+      `}</style>
     </section>
   );
 }
