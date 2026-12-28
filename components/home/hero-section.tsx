@@ -50,7 +50,7 @@ export function HeroSection() {
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            'radial-gradient(ellipse at 85% 40%, #e8e7ff 0%, transparent 48%), radial-gradient(ellipse at 5% 90%, #edf1ff 0%, transparent 45%), linear-gradient(135deg, #ffffff 0%, #fafbff 60%, #f5f3ff 100%)',
+            'radial-gradient(ellipse at 85% 40%, #f0efff 0%, transparent 48%), radial-gradient(ellipse at 5% 90%, #edf1ff 0%, transparent 45%), linear-gradient(135deg, #ffffff 0%, #fafbff 60%, #f5f3ff 100%)',
         }}
       />
 
@@ -58,7 +58,7 @@ export function HeroSection() {
       <svg
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0
-        bottom-0 -z-10 h-[55%] w-full"
+        bottom-0 -z-10 h-[32%] w-full"
         viewBox="0 0 1440 600"
         preserveAspectRatio="none"
         fill="none"
@@ -71,18 +71,18 @@ export function HeroSection() {
           </linearGradient>
         </defs>
 
-        {Array.from({ length: 19 }, (_, i) => (
+        {Array.from({ length: 42 }, (_, i) => (
           <path
             key={i}
-            d={`M -100 ${380 + i * 12}
-            C 260 ${80 + i * 14},
-              470 ${590 + i * 6},
-              850 ${300 + i * 9}
-            S 1250 ${90 + i * 12},
-              1540 ${250 + i * 11}`}
+            d={`M -100 ${380 + i * 5}
+            C 260 ${600 - i * 3},
+              520 ${650 - i * 5},
+              850 ${360 + i * 4}
+            S 1250 ${-160 + i * 9},
+              1540 ${300 + i * 5}`}
             stroke="url(#heroWaveGradient)"
             strokeWidth="1"
-            opacity={0.10 + i * 0.006}
+            opacity={0.24}
           />
         ))}
       </svg>
@@ -93,14 +93,15 @@ export function HeroSection() {
         className="pointer-events-none absolute
         right-[5%] top-[15%] -z-10
         h-[420px] w-[420px] rounded-full
-        bg-indigo-200/20 blur-[100px]"
+        bg-indigo-200/10 blur-[100px]"
       />
 
       {/* Main layout */}
       <div
         className="mx-auto w-full max-w-[1200px]
         px-7 pb-20 pt-28 sm:px-12
-        md:pb-24 md:pt-24 lg:px-16"
+        md:pb-24 md:pt-24 lg:px-16
+        md:-translate-y-10"
       >
         <div
           className="grid items-center gap-12
@@ -279,43 +280,60 @@ export function HeroSection() {
               sm:max-w-[300px]
               lg:max-w-[350px]"
             >
-              {/* Outer decorative ring */}
+              {/* Inner dashed ring */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute
-                -inset-5 rounded-full
-                border border-indigo-200/60"
+                -inset-3 rounded-full
+                border border-dashed border-indigo-300/60"
               />
 
-              {/* Secondary ring */}
+              {/* Outer solid ring */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute
-                -inset-10 rounded-full
-                border border-indigo-200/30"
+                -inset-7 rounded-full
+                border border-indigo-300/40"
               />
 
-              {/* Glow */}
+              {/* Soft glow */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute
                 -inset-8 -z-10 rounded-full
-                bg-indigo-300/25 blur-3xl"
+                bg-indigo-300/10 blur-3xl"
               />
 
-              {/* Decorative dots */}
+              {/* Top-left orbital dot */}
               <span
                 aria-hidden="true"
-                className="absolute -right-4 top-[18%]
-                h-3 w-3 rounded-full
-                bg-indigo-400"
+                className="absolute left-[3%] top-[8%]
+                z-10 h-4 w-4 rounded-full
+                bg-indigo-600 ring-4 ring-white/80"
               />
 
+              {/* Top-right orbital dot */}
               <span
                 aria-hidden="true"
-                className="absolute -left-7 bottom-[22%]
-                h-2 w-2 rounded-full
-                bg-violet-400"
+                className="absolute -right-5 top-[24%]
+                z-10 h-3 w-3 rounded-full
+                bg-violet-400 ring-4 ring-white/80"
+              />
+
+              {/* Bottom-left orbital dot */}
+              <span
+                aria-hidden="true"
+                className="absolute -left-2 bottom-[12%]
+                z-10 h-3 w-3 rounded-full
+                bg-indigo-400 ring-4 ring-white/80"
+              />
+
+              {/* Bottom-right orbital dot */}
+              <span
+                aria-hidden="true"
+                className="absolute right-[13%] -bottom-4
+                z-10 h-5 w-5 rounded-full
+                bg-indigo-600 ring-4 ring-white/80"
               />
 
               {/* Circular photo frame */}
@@ -323,7 +341,7 @@ export function HeroSection() {
                 className="relative rounded-full
                 border border-indigo-200
                 bg-white p-[8px]
-                shadow-2xl shadow-indigo-300/30
+                shadow-xl shadow-indigo-200/20
                 transition-all duration-500 ease-out
                 motion-safe:hover:scale-105
                 hover:shadow-indigo-400/40"
