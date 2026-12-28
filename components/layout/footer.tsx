@@ -1,6 +1,9 @@
+
 'use client';
 
+import Link from 'next/link';
 import { Allura } from 'next/font/google';
+
 import {
   Linkedin,
   Github,
@@ -37,13 +40,13 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   const scrollToTop = () => {
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-
     window.scrollTo({
       top: 0,
-      behavior: reducedMotion ? 'auto' : 'smooth',
+      behavior: window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches
+        ? 'auto'
+        : 'smooth',
     });
   };
 
@@ -51,79 +54,39 @@ export function Footer() {
     <footer
       lang="en"
       dir="ltr"
-      className="relative isolate overflow-hidden
-      bg-[#fafaff] text-slate-700"
+      className="relative isolate w-full
+      overflow-hidden border-t border-indigo-100
+      bg-gradient-to-br from-white
+      via-[#fafaff] to-[#f3f1ff]"
     >
-
-      {/* Soft background */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute
-        inset-0 -z-10"
-        style={{
-          background:
-            'linear-gradient(135deg, #ffffff 0%, #fafaff 50%, #f5f3ff 100%)',
-        }}
-      />
-
-      {/* Soft purple glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute
-        -bottom-48 right-[10%] -z-10
-        h-[350px] w-[550px]
-        rounded-full bg-violet-200/20
-        blur-[100px]"
-      />
-
-      {/* Top border */}
-      <div
-        className="h-px w-full
-        bg-gradient-to-r
-        from-transparent via-indigo-200
-        to-transparent"
-      />
-
       {/* Decorative background waves */}
       <svg
         aria-hidden="true"
         className="pointer-events-none absolute
         inset-x-0 top-0 -z-10
-        h-[78%] w-full"
-        viewBox="0 0 1440 300"
+        h-[170px] w-full"
+        viewBox="0 0 1440 240"
         preserveAspectRatio="none"
         fill="none"
       >
         <defs>
-          <linearGradient
-            id="footerWaveGradient"
-            x1="0%"
-            y1="0%"
-            x2="100%"
-            y2="0%"
-          >
+          <linearGradient id="footerWaveGradient">
             <stop
               offset="0%"
-              stopColor="#818cf8"
-              stopOpacity="0.08"
+              stopColor="#c7d2fe"
+              stopOpacity="0.15"
             />
 
             <stop
-              offset="35%"
-              stopColor="#a78bfa"
-              stopOpacity="0.22"
-            />
-
-            <stop
-              offset="65%"
+              offset="50%"
               stopColor="#818cf8"
-              stopOpacity="0.25"
+              stopOpacity="0.35"
             />
 
             <stop
               offset="100%"
               stopColor="#c4b5fd"
-              stopOpacity="0.12"
+              stopOpacity="0.15"
             />
           </linearGradient>
         </defs>
@@ -131,132 +94,87 @@ export function Footer() {
         {Array.from({ length: 16 }, (_, i) => (
           <path
             key={i}
-            d={`
-              M -100 ${110 + i * 5}
-              C 120 ${10 + i * 8},
-                310 ${280 - i * 4},
-                540 ${155 + i * 3}
-              S 820 ${-10 + i * 8},
-                1040 ${120 + i * 4}
-              S 1320 ${10 + i * 6},
-                1540 ${95 + i * 3}
-            `}
+            d={`M -100 ${110 + i * 4}
+            C 180 ${30 + i * 6},
+              300 ${240 - i * 2},
+              550 ${160 + i * 2}
+            S 750 ${-40 + i * 7},
+              1000 ${100 + i * 4}
+            S 1300 ${220 - i * 4},
+              1540 ${70 + i * 5}`}
             stroke="url(#footerWaveGradient)"
-            strokeWidth="1"
-            opacity={0.65}
+            strokeWidth="0.8"
+            opacity="0.65"
           />
         ))}
       </svg>
 
-      {/* Footer container */}
+      {/* Main footer container */}
       <div
-        className="mx-auto w-full max-w-[1200px]
-        px-7 sm:px-12 lg:px-16"
+        className="relative mx-auto w-full
+        max-w-[1200px] px-6 sm:px-12 lg:px-16"
       >
-
-        {/* Main footer content */}
+        {/* Signature and social links */}
         <div
           className="flex flex-col items-center
-          justify-between gap-8
-          py-10 md:flex-row md:py-12"
+          justify-between gap-6 py-6
+          md:flex-row md:py-8"
         >
-
-          {/* Signature */}
-          <div
-            className="flex flex-col items-center
-            md:items-start"
+          {/* Personal signature */}
+          <Link
+            href="/"
+            aria-label="Zahra Hajizadeh — Home"
+            className="group inline-flex flex-col
+            items-center md:items-start"
           >
-            <div className="group relative inline-block">
-
+            <div className="relative inline-block">
               <span
                 className={`${signatureFont.className}
-                inline-block whitespace-nowrap
-                -rotate-2
-                bg-gradient-to-r
-                from-[#16165c]
-                via-[#27217d]
-                to-[#4338ca]
-                bg-clip-text
-                px-2 pb-2
-                text-[38px] leading-[1.35]
-                text-transparent
-                transition-transform
-                duration-500 ease-out
-                motion-safe:group-hover:-rotate-1
-                motion-safe:group-hover:scale-105
-                sm:text-[44px]`}
+                block whitespace-nowrap
+                text-[34px] leading-[1.35]
+                text-[#29236f]
+                transition-colors duration-300
+                group-hover:text-indigo-600
+                sm:text-[38px]`}
               >
                 Zahra Hajizadeh
               </span>
 
-              {/* Handwritten signature underline */}
+              {/* Signature underline */}
               <svg
                 aria-hidden="true"
-                viewBox="0 0 280 30"
-                fill="none"
+                viewBox="0 0 300 24"
                 preserveAspectRatio="none"
-                className="pointer-events-none
-                absolute -bottom-1 left-0
-                h-[24px] w-full"
+                className="absolute -bottom-2
+                left-0 h-[17px] w-full"
+                fill="none"
               >
-                <defs>
-                  <linearGradient
-                    id="footerSignatureGradient"
-                    x1="0%"
-                    y1="0%"
-                    x2="100%"
-                    y2="0%"
-                  >
-                    <stop
-                      offset="0%"
-                      stopColor="#312e81"
-                    />
-
-                    <stop
-                      offset="55%"
-                      stopColor="#3730a3"
-                    />
-
-                    <stop
-                      offset="100%"
-                      stopColor="#6366f1"
-                    />
-                  </linearGradient>
-                </defs>
-
                 <path
-                  d="
-                    M 3 26
-                    C 28 2, 95 1, 150 10
-                    C 205 19, 245 14, 277 5
-                  "
-                  stroke="url(#footerSignatureGradient)"
-                  strokeWidth="1.5"
+                  d="M 2 22 C 70 -14,
+                  155 26, 298 4"
+                  stroke="#4338ca"
+                  strokeWidth="1.25"
                   strokeLinecap="round"
                 />
               </svg>
-
             </div>
 
             {/* Academic field */}
-            <p
-              className="mt-4 text-center
-              text-[11px] font-medium
-              uppercase tracking-[0.23em]
-              text-slate-500
-              md:pl-2"
+            <span
+              className="mt-3 text-center
+              text-[9px] font-medium uppercase
+              tracking-[0.24em] text-slate-500
+              sm:text-[10px]"
             >
               Artificial Intelligence
-            </p>
-
-          </div>
+            </span>
+          </Link>
 
           {/* Social media buttons */}
           <div
-            className="flex items-center
+            className="flex flex-wrap items-center
             justify-center gap-3 sm:gap-4"
           >
-
             {socialLinks.map((item) => {
               const Icon = item.icon;
 
@@ -268,32 +186,28 @@ export function Footer() {
                   rel="noopener noreferrer"
                   aria-label={item.label}
                   title={item.label}
-                  className="group flex
-                  h-11 w-11 items-center
-                  justify-center
-                  rounded-full
-                  border border-indigo-200
-                  bg-white
-                  text-indigo-800
-                  shadow-sm shadow-indigo-200/60
-                  transition-all
-                  duration-300 ease-out
+                  className="inline-flex h-12 w-12
+                  items-center justify-center
+                  rounded-full border border-indigo-200
+                  bg-white text-indigo-700
+                  shadow-sm shadow-indigo-100/50
+                  transition-all duration-300
+                  ease-out
                   motion-safe:hover:-translate-y-1
-                  motion-safe:hover:scale-110
+                  motion-safe:hover:scale-105
                   hover:border-indigo-400
-                  hover:bg-white
-                  hover:text-indigo-600
-                  hover:shadow-lg
-                  hover:shadow-indigo-200/60
+                  hover:shadow-md
+                  hover:shadow-indigo-200/50
                   focus-visible:outline-none
                   focus-visible:ring-2
-                  focus-visible:ring-indigo-400
+                  focus-visible:ring-indigo-500
                   focus-visible:ring-offset-2
-                  sm:h-12 sm:w-12"
+                  sm:h-14 sm:w-14"
                 >
                   <Icon
-                    size={21}
-                    strokeWidth={1.8}
+                    size={20}
+                    strokeWidth={1.7}
+                    aria-hidden="true"
                   />
                 </a>
               );
@@ -302,43 +216,40 @@ export function Footer() {
             {/* Vertical divider */}
             <div
               aria-hidden="true"
-              className="mx-1 h-8 w-px
-              bg-indigo-200"
+              className="mx-1 h-9 w-px
+              bg-indigo-200 sm:mx-2"
             />
 
-            {/* Scroll to top button */}
+            {/* Back to top */}
             <button
               type="button"
               onClick={scrollToTop}
               aria-label="Back to top"
               title="Back to top"
-              className="group flex
-              h-11 w-11 items-center
-              justify-center rounded-full
-              border border-indigo-100
+              className="inline-flex h-12 w-12
+              items-center justify-center
+              rounded-full
               bg-gradient-to-br
               from-indigo-100 to-violet-200
               text-indigo-800
-              shadow-sm shadow-indigo-200/70
+              shadow-sm
               transition-all duration-300
               ease-out
-              motion-safe:hover:scale-110
-              hover:shadow-lg
-              hover:shadow-indigo-200/70
+              motion-safe:hover:-translate-y-1
+              motion-safe:hover:scale-105
+              hover:shadow-md
               focus-visible:outline-none
               focus-visible:ring-2
-              focus-visible:ring-indigo-400
-              sm:h-12 sm:w-12"
+              focus-visible:ring-indigo-500
+              focus-visible:ring-offset-2
+              sm:h-14 sm:w-14"
             >
               <ArrowUp
-                size={23}
-                strokeWidth={2}
-                className="transition-transform
-                duration-300 ease-out
-                motion-safe:group-hover:-translate-y-1"
+                size={21}
+                strokeWidth={1.8}
+                aria-hidden="true"
               />
             </button>
-
           </div>
         </div>
 
@@ -347,8 +258,7 @@ export function Footer() {
           aria-hidden="true"
           className="h-px w-full
           bg-gradient-to-r
-          from-indigo-200
-          via-violet-300
+          from-indigo-200 via-violet-300
           to-indigo-200"
         />
 
@@ -356,56 +266,44 @@ export function Footer() {
         <div
           className="flex flex-col items-center
           justify-between gap-3
-          py-6 sm:flex-row"
+          py-4 sm:flex-row"
         >
-
-          {/* Copyright */}
           <p
-            className="text-center
-            text-[13px] leading-6
-            text-slate-500"
+            className="text-center text-[11px]
+            leading-relaxed text-slate-500
+            sm:text-left sm:text-[12px]"
           >
             © {currentYear}{' '}
+
             <span className="font-medium text-slate-600">
               Zahra Hajizadeh.
             </span>
+
             {' '}All rights reserved.
           </p>
 
-          {/* Designed by GPT */}
           <div
-            className="group flex items-center
-            gap-2 text-[13px]
-            text-slate-500"
+            className="flex items-center gap-2
+            text-[11px] text-slate-500
+            sm:text-[12px]"
           >
             <Sparkles
-              size={17}
-              strokeWidth={1.8}
-              className="text-violet-500
-              transition-transform
-              duration-500 ease-out
-              motion-safe:group-hover:rotate-12
-              motion-safe:group-hover:scale-110"
+              size={16}
+              strokeWidth={1.6}
+              className="text-violet-500"
+              aria-hidden="true"
             />
 
             <span>
               Designed by{' '}
-              <span
-                className="bg-gradient-to-r
-                from-indigo-900
-                to-indigo-600
-                bg-clip-text
-                font-bold text-transparent"
-              >
+
+              <span className="font-semibold text-indigo-700">
                 GPT
               </span>
             </span>
           </div>
-
         </div>
       </div>
     </footer>
   );
 }
-
-export default Footer;
