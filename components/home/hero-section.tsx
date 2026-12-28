@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -18,6 +19,7 @@ export function HeroSection() {
         'My research interests include vision-language models, large language models, and computer vision, with a particular focus on multimodal learning.',
       projects: 'View Projects',
       about: 'About Me',
+      contact: 'Contact',
       language: 'فارسی',
     },
     fa: {
@@ -28,6 +30,7 @@ export function HeroSection() {
         'علاقه‌مند به پژوهش در حوزه مدل‌های بینایی‌ـ‌زبان، مدل‌های زبانی بزرگ و بینایی ماشین، با تمرکز ویژه بر یادگیری چندوجهی.',
       projects: 'مشاهده پروژه‌ها',
       about: 'درباره من',
+      contact: 'ارتباط با من',
       language: 'English',
     },
   };
@@ -38,11 +41,15 @@ export function HeroSection() {
     <section
       dir={isFa ? 'rtl' : 'ltr'}
       lang={isFa ? 'fa' : 'en'}
-      className="bg-background text-foreground"
+      className="relative min-h-[100svh]
+      bg-background text-foreground"
     >
-      <div className="mx-auto max-w-6xl px-6 md:px-12">
+      <div
+        className="mx-auto max-w-6xl
+        px-6 md:px-12"
+      >
 
-        {/* Language */}
+        {/* Language switch */}
         <div className="flex justify-end pt-4">
           <button
             type="button"
@@ -50,17 +57,21 @@ export function HeroSection() {
             className="inline-flex items-center gap-2
             rounded-md border border-border px-3 py-2
             text-sm text-muted-foreground
-            transition-colors hover:bg-muted"
+            transition-colors hover:bg-muted
+            hover:text-foreground"
           >
             <Languages size={16} />
             {t.language}
           </button>
         </div>
 
+        {/* Main content */}
         <div
           className="grid items-center gap-10
-          pb-16 pt-8 md:grid-cols-[1.5fr_1fr]
-          md:gap-12 md:pt-12 lg:gap-16"
+          pb-20 pt-12
+          md:grid-cols-[1.5fr_1fr]
+          md:gap-12 md:pt-20
+          lg:gap-16 lg:pt-24"
         >
 
           {/* Introduction */}
@@ -69,6 +80,8 @@ export function HeroSection() {
               isFa ? 'text-right' : 'text-left'
             }`}
           >
+
+            {/* Full name */}
             <h1
               className={`font-semibold
               text-slate-900 dark:text-slate-100 ${
@@ -80,19 +93,30 @@ export function HeroSection() {
               {t.name}
             </h1>
 
+            {/* Academic title */}
             <h2
               className="mt-4 text-[17px] font-medium
-              leading-7 text-slate-700 dark:text-slate-300"
+              leading-7 text-slate-700
+              dark:text-slate-300"
             >
               {t.title}
             </h2>
 
-            <p className="mt-1 text-[14px] text-muted-foreground">
+            {/* University */}
+            <p
+              className="mt-1 text-[14px]
+              text-muted-foreground"
+            >
               {t.university}
             </p>
 
-            <div className="my-5 h-px w-10 bg-slate-400/50" />
+            {/* Minimal divider */}
+            <div
+              className="my-5 h-px w-10
+              bg-slate-400/50"
+            />
 
+            {/* Research description */}
             <p
               className="max-w-[470px] text-[15px]
               leading-7 text-muted-foreground"
@@ -100,7 +124,7 @@ export function HeroSection() {
               {t.description}
             </p>
 
-            {/* Buttons */}
+            {/* Action buttons */}
             <div className="mt-7 flex flex-wrap gap-3">
 
               <Link
@@ -108,8 +132,10 @@ export function HeroSection() {
                 className="rounded-md bg-slate-900
                 px-5 py-2.5 text-[14px] font-medium
                 text-white transition-colors
-                hover:bg-slate-700 dark:bg-slate-100
-                dark:text-slate-900 dark:hover:bg-slate-300"
+                hover:bg-slate-700
+                dark:bg-slate-100
+                dark:text-slate-900
+                dark:hover:bg-slate-300"
               >
                 {t.projects}
               </Link>
@@ -143,25 +169,33 @@ export function HeroSection() {
 
               <Link
                 href="/contact"
-                aria-label="Contact"
+                aria-label={t.contact}
                 className="transition-colors
                 hover:text-foreground"
               >
                 <Mail size={20} strokeWidth={1.6} />
               </Link>
+
             </div>
           </div>
 
-          {/* Profile photo */}
-          <div className="order-1 flex justify-center
-            md:order-2 md:justify-end">
-
+          {/* Circular profile photo */}
+          <div
+            className="order-1 flex justify-center
+            md:order-2 md:justify-end"
+          >
             <div
-              className="relative aspect-[4/5]
-              w-full max-w-[270px] overflow-hidden
-              rounded-xl bg-slate-100
-              dark:bg-slate-800 lg:max-w-[320px]"
+              className="relative aspect-square
+              w-full max-w-[250px]
+              overflow-hidden rounded-full
+              border border-slate-200
+              bg-slate-100
+              dark:border-slate-700
+              dark:bg-slate-800
+              md:max-w-[280px]
+              lg:max-w-[320px]"
             >
+
               {!imageError ? (
                 <Image
                   src="/images/profile.jpg"
@@ -169,22 +203,30 @@ export function HeroSection() {
                   fill
                   priority
                   unoptimized
-                  sizes="(max-width: 768px) 85vw, 320px"
+                  sizes="(max-width: 768px) 250px, (max-width: 1024px) 280px, 320px"
                   className="object-cover object-center"
+                  style={{
+                    imageRendering: 'auto',
+                  }}
                   onError={() => setImageError(true)}
                 />
               ) : (
-                <div className="flex h-full w-full
-                  items-center justify-center">
-                  <span className="text-5xl font-light
-                    text-slate-400">
+                <div
+                  className="flex h-full w-full
+                  items-center justify-center"
+                >
+                  <span
+                    className="text-5xl font-light
+                    text-slate-400"
+                  >
                     ZH
                   </span>
                 </div>
               )}
-            </div>
 
+            </div>
           </div>
+
         </div>
       </div>
     </section>
