@@ -3,18 +3,21 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Global light color palette */
+/* =========================================
+   Global light color palette
+   ========================================= */
+
 :root {
   color-scheme: light;
 
   --foreground-rgb: 30, 41, 59;
-  --background-start-rgb: 248, 250, 252;
+  --background-start-rgb: 250, 251, 255;
   --background-end-rgb: 255, 255, 255;
 }
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
+    --background: 228 100% 99%;
     --foreground: 215 28% 17%;
 
     --card: 0 0% 100%;
@@ -57,7 +60,7 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 80px;
+    scroll-padding-top: 110px;
   }
 
   body {
@@ -79,14 +82,20 @@
   }
 }
 
-/* Page container */
+/* =========================================
+   Page container
+   ========================================= */
+
 @layer components {
   .container {
     @apply px-4 md:px-6 lg:px-8 mx-auto max-w-[1400px];
   }
 }
 
-/* Smooth entry animation */
+/* =========================================
+   Smooth entry animation
+   ========================================= */
+
 .animate-in {
   animation: animateIn 0.35s ease-out;
 }
@@ -103,7 +112,10 @@
   }
 }
 
-/* Skill progress bars */
+/* =========================================
+   Skill progress bars
+   ========================================= */
+
 .skill-bar {
   @apply relative h-2 bg-muted rounded-full overflow-hidden;
 }
@@ -119,12 +131,18 @@
   );
 }
 
-/* Three.js canvas */
+/* =========================================
+   Three.js canvas
+   ========================================= */
+
 .canvas-container {
   @apply h-[50vh] w-full sm:h-[70vh] md:h-[80vh] lg:h-screen;
 }
 
-/* Navigation */
+/* =========================================
+   Navigation
+   ========================================= */
+
 .nav-link {
   @apply relative transition-colors duration-300;
 }
@@ -143,7 +161,10 @@
   @apply w-full;
 }
 
-/* Subtle card hover effect */
+/* =========================================
+   Subtle card hover effect
+   ========================================= */
+
 .card-gradient {
   @apply relative overflow-hidden;
 
@@ -178,7 +199,10 @@
   @apply opacity-100;
 }
 
-/* Elegant blue-purple text gradient */
+/* =========================================
+   Elegant blue-purple text gradient
+   ========================================= */
+
 .text-gradient {
   background: linear-gradient(
     110deg,
@@ -194,7 +218,10 @@
   color: transparent;
 }
 
-/* Section headings */
+/* =========================================
+   Section headings
+   ========================================= */
+
 .section-title {
   @apply text-3xl font-bold mb-8 inline-block;
 
@@ -216,7 +243,10 @@
   );
 }
 
-/* Image mask */
+/* =========================================
+   Image mask
+   ========================================= */
+
 .mask-image {
   -webkit-mask-image: linear-gradient(
     to top,
@@ -231,14 +261,17 @@
   );
 }
 
-/* Minimal scrollbar */
+/* =========================================
+   Minimal scrollbar
+   ========================================= */
+
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f8fafc;
+  background: #fafbff;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -250,7 +283,10 @@
   background: #a5b4fc;
 }
 
-/* Accessibility: reduced motion */
+/* =========================================
+   Accessibility: reduced motion
+   ========================================= */
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
