@@ -119,7 +119,7 @@ export function HeroSection() {
       flex w-full min-h-0 items-center
       overflow-hidden bg-[#fafbff]
       text-slate-800
-      md:min-h-[calc(80svh_-_30px)]"
+      md:min-h-[calc(80svh_-_14px)]"
       style={{
         borderBottomLeftRadius: 'clamp(24px, 4vw, 64px)',
         borderBottomRightRadius: 'clamp(24px, 4vw, 64px)',
@@ -209,7 +209,7 @@ export function HeroSection() {
       <div
         className="mx-auto w-full max-w-[1200px]
         px-6 pb-12 pt-[120px] sm:px-12
-        md:pb-[77px] md:pt-[115px] lg:px-16"
+        md:pb-[77px] md:pt-[131px] lg:px-16"
       >
         <div
           className="grid items-center gap-9
