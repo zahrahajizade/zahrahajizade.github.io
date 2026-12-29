@@ -3,29 +3,13 @@ import {
   MapPin,
   Award,
   Check,
-  Camera,
-  MessageCircleMore,
-  Layers3,
+  Github,
+  ArrowUpRight,
 } from 'lucide-react';
-
-const courses = [
-  {
-    title: 'Computer Vision',
-    icon: Camera,
-  },
-  {
-    title: 'Large Language Models',
-    icon: MessageCircleMore,
-  },
-  {
-    title: 'Research Seminar',
-    icon: Layers3,
-  },
-];
 
 /* Background waves */
 
-function AcademicWaves() {
+function AcademicWaves({ id }: { id: string }) {
   return (
     <svg
       aria-hidden="true"
@@ -38,7 +22,7 @@ function AcademicWaves() {
       sm:h-[110px] md:h-[140px]"
     >
       <defs>
-        <linearGradient id="eduWaveGradient">
+        <linearGradient id={id}>
           <stop offset="0%" stopColor="#818cf8" />
           <stop offset="50%" stopColor="#c4b5fd" />
           <stop offset="100%" stopColor="#6366f1" />
@@ -54,7 +38,7 @@ function AcademicWaves() {
             680 ${115 + i * 1.8}
           S 1100 ${210 - i * 3.2},
             1540 ${45 + i * 3.5}`}
-          stroke="url(#eduWaveGradient)"
+          stroke={`url(#${id})`}
           strokeWidth="0.8"
           opacity="0.22"
         />
@@ -629,7 +613,7 @@ export default function EducationPage() {
             -z-10 h-full w-screen
             -translate-x-1/2"
           >
-            <AcademicWaves />
+            <AcademicWaves id="eduTopWave" />
           </div>
         </header>
 
@@ -753,133 +737,32 @@ export default function EducationPage() {
                 </span>
               </div>
 
-              {/* Academic details */}
-
-              <div
-                className="relative mt-6
-                space-y-5 pl-5
-                sm:pl-6"
-              >
-                {/* Vertical timeline */}
-
+              <div className="relative mt-5 space-y-4 pl-4 sm:pl-5">
                 <div
                   aria-hidden="true"
-                  className="edu-timeline
-                  absolute bottom-1 left-0
-                  top-2 w-px
-                  bg-gradient-to-b
-                  from-indigo-400
-                  to-indigo-200"
+                  className="edu-timeline absolute inset-y-1 left-0 w-px bg-indigo-200"
+                  style={{ animationDelay: '0.92s' }}
                 />
-
-                {/* Research interests */}
-
+                <p
+                  className="edu-reveal flex flex-wrap items-center gap-2 text-[13px] text-slate-600 sm:text-sm"
+                  style={{ animationDelay: '0.92s' }}
+                >
+                  <Award size={18} strokeWidth={1.6} className="text-indigo-600" aria-hidden="true" />
+                  Current GPA
+                  <strong className="font-semibold tabular-nums text-indigo-700">19.23 / 20</strong>
+                </p>
                 <div
-                  className="edu-reveal relative"
+                  className="edu-reveal flex flex-col items-start gap-3 md:flex-row md:items-center md:justify-between md:gap-6"
                   style={{ animationDelay: '1.05s' }}
                 >
-                  <span
-                    aria-hidden="true"
-                    className="absolute
-                    -left-[23px] top-[7px]
-                    h-[7px] w-[7px]
-                    rounded-full bg-indigo-500
-                    ring-[3px] ring-white
-                    sm:-left-[27px]"
-                  />
-
-                  <h3
-                    className="text-[13px]
-                    font-semibold
-                    tracking-[-0.015em]
-                    text-slate-800
-                    sm:text-[14px]"
-                  >
-                    Research interests
-                  </h3>
-
-                  <p
-                    className="mt-1
-                    text-[13px] leading-6
-                    text-slate-600
-                    sm:text-[14px]"
-                  >
-                    Vision-language models and
-                    multimodal learning
-                  </p>
-                </div>
-
-                {/* Selected coursework */}
-
-                <div
-                  className="edu-reveal relative"
-                  style={{ animationDelay: '1.18s' }}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="absolute
-                    -left-[23px] top-[7px]
-                    h-[7px] w-[7px]
-                    rounded-full bg-indigo-500
-                    ring-[3px] ring-white
-                    sm:-left-[27px]"
-                  />
-
-                  <h3
-                    className="text-[13px]
-                    font-semibold
-                    tracking-[-0.015em]
-                    text-slate-800
-                    sm:text-[14px]"
-                  >
-                    Selected coursework
-                  </h3>
-
-                  <ul
-                    className="mt-3 flex
-                    flex-col gap-3
-                    sm:flex-row
-                    sm:flex-wrap
-                    sm:items-center
-                    sm:gap-x-6
-                    sm:gap-y-4"
-                  >
-                    {courses.map((course, index) => {
-                      const Icon = course.icon;
-
-                      return (
-                        <li
-                          key={course.title}
-                          className="edu-reveal"
-                          style={{
-                            animationDelay:
-                              `${1.28 + index * 0.1}s`,
-                          }}
-                        >
-                          <div
-                            className="edu-course
-                            flex items-center
-                            gap-2.5 text-[12px]
-                            font-normal
-                            text-slate-600
-                            sm:text-[13px]"
-                          >
-                            <Icon
-                              size={19}
-                              strokeWidth={1.5}
-                              aria-hidden="true"
-                              className="shrink-0
-                              text-indigo-500"
-                            />
-
-                            <span>
-                              {course.title}
-                            </span>
-                          </div>
-                        </li>
-                      );
-                    })}
-                  </ul>
+                  <div className="min-w-0">
+                    <h3 className="text-[13px] font-semibold text-slate-800 sm:text-sm">
+                      Research interests
+                    </h3>
+                    <p className="mt-1 text-[13px] leading-6 text-slate-600 sm:text-sm">
+                      Vision-language models and multimodal learning
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1006,41 +889,49 @@ export default function EducationPage() {
                 </span>
               </div>
 
-              {/* GPA */}
-
-              <div
-                className="edu-reveal
-                mt-5 flex flex-wrap
-                items-center gap-2
-                border-l border-indigo-200
-                py-1 pl-5
-                text-[13px] text-slate-600
-                sm:pl-6 sm:text-[14px]"
-                style={{ animationDelay: '1.65s' }}
-              >
-                <Award
-                  size={19}
-                  strokeWidth={1.6}
+              <div className="relative mt-5 space-y-4 pl-4 sm:pl-5">
+                <div
                   aria-hidden="true"
-                  className="text-indigo-500"
+                  className="edu-timeline absolute inset-y-1 left-0 w-px bg-indigo-200"
+                  style={{ animationDelay: '1.45s' }}
                 />
-
-                <span>GPA</span>
-
-                <span
-                  className="font-semibold
-                  tabular-nums text-indigo-700"
-                  title="Original GPA: 16.48 out of 20"
+                <p
+                  className="edu-reveal flex flex-wrap items-center gap-2 text-[13px] text-slate-600 sm:text-sm"
+                  style={{ animationDelay: '1.45s' }}
                 >
-                  3.30 / 4.00
-                </span>
-
-                <span
-                  className="text-[11px]
-                  text-slate-500"
+                  <Award size={18} strokeWidth={1.6} className="text-indigo-600" aria-hidden="true" />
+                  GPA
+                  <strong className="font-semibold tabular-nums text-indigo-700">16.48 / 20</strong>
+                </p>
+                <div
+                  className="edu-reveal flex flex-col items-start gap-3 md:flex-row md:items-center md:justify-between md:gap-6"
+                  style={{ animationDelay: '1.58s' }}
                 >
-                  (linear estimate)
-                </span>
+                  <div className="min-w-0">
+                    <h3 className="text-[13px] font-semibold text-slate-800 sm:text-sm">
+                      Bachelor’s final project
+                    </h3>
+                    <p className="mt-1 text-[13px] leading-6 text-slate-600 sm:text-sm">
+                      IoT-Based Environmental Monitoring and Temperature Forecasting
+                    </p>
+                  </div>
+                  <a
+                    href="https://github.com/zahrahajizade/final_project"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View the bachelor’s project on GitHub (opens in a new tab)"
+                    className="inline-flex min-h-[44px] shrink-0 items-center gap-2
+                      rounded-xl border border-indigo-200 bg-white px-4 py-2
+                      text-[13px] font-medium text-indigo-700 shadow-sm
+                      transition duration-300 hover:border-indigo-400 hover:shadow-md
+                      motion-safe:hover:-translate-y-0.5 focus-visible:ring-2
+                      focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+                  >
+                    <Github size={17} strokeWidth={1.7} aria-hidden="true" />
+                    GitHub
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                </div>
               </div>
             </div>
           </article>
@@ -1057,7 +948,7 @@ export default function EducationPage() {
         -z-10 h-[100px]
         opacity-70"
       >
-        <AcademicWaves />
+        <AcademicWaves id="eduBottomWave" />
       </div>
 
       {/* Animation styles */}
@@ -1272,17 +1163,6 @@ export default function EducationPage() {
             box-shadow 0.35s ease;
         }
 
-        /* Course icons */
-
-        .edu-course {
-          transition: color 0.3s ease;
-        }
-
-        .edu-course svg {
-          transition:
-            transform 0.35s var(--edu-ease);
-        }
-
         @media (hover: hover) {
           .edu-degree-icon:hover {
             transform: translateY(-3px)
@@ -1295,14 +1175,10 @@ export default function EducationPage() {
               rgba(99, 102, 241, 0.12);
           }
 
-          .edu-course:hover {
-            color: #4338ca;
-          }
+        }
 
-          .edu-course:hover svg {
-            transform: translateY(-2px)
-              scale(1.12);
-          }
+        .edu-reveal:focus-within {
+          animation: none;
         }
 
         /* Active degree indicator */
@@ -1377,8 +1253,7 @@ export default function EducationPage() {
             stroke-dashoffset: 0;
           }
 
-          .edu-degree-icon:hover,
-          .edu-course:hover svg {
+          .edu-degree-icon:hover {
             transform: none;
           }
         }
