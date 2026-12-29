@@ -1,3 +1,6 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
 import {
   GraduationCap,
   MapPin,
@@ -513,8 +516,40 @@ function UniversityIllustration() {
 /* Education page */
 
 export default function EducationPage() {
+  const page = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const root = page.current;
+    if (!root || !('IntersectionObserver' in window)) return;
+
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motion.matches) return;
+
+    const degrees = root.querySelectorAll('article');
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('edu-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+
+    degrees.forEach((degree) => {
+      degree.classList.add('edu-watch');
+      observer.observe(degree);
+    });
+
+    return () => {
+      observer.disconnect();
+      degrees.forEach((degree) => {
+        degree.classList.remove('edu-watch', 'edu-visible');
+      });
+    };
+  }, []);
+
   return (
     <div
+      ref={page}
       lang="en"
       dir="ltr"
       className="edu-page relative isolate
@@ -534,11 +569,11 @@ export default function EducationPage() {
           <div className="edu-intro">
             <small>
               <span aria-hidden="true" className="edu-heading-line" />
-              <span className="edu-reveal" style={{ animationDelay: '0.32s' }}>
+              <span className="edu-reveal">
                 Academic Background
               </span>
             </small>
-            <h1 className="edu-reveal" style={{ animationDelay: '0.42s' }}>
+            <h1 className="edu-reveal">
               Education<span>.</span>
             </h1>
           </div>
@@ -568,7 +603,6 @@ export default function EducationPage() {
             flex items-start
             gap-4 sm:gap-6
             md:gap-7"
-            style={{ animationDelay: '0.75s' }}
           >
             {/* Degree icon */}
 
@@ -674,11 +708,9 @@ export default function EducationPage() {
                 <div
                   aria-hidden="true"
                   className="edu-timeline absolute inset-y-1 left-0 w-px bg-indigo-200"
-                  style={{ animationDelay: '0.92s' }}
                 />
                 <p
                   className="edu-reveal flex flex-wrap items-center gap-2 text-[13px] text-slate-600 sm:text-sm"
-                  style={{ animationDelay: '0.92s' }}
                 >
                   <Award size={18} strokeWidth={1.6} className="text-indigo-600" aria-hidden="true" />
                   Current GPA
@@ -686,7 +718,6 @@ export default function EducationPage() {
                 </p>
                 <div
                   className="edu-reveal flex flex-col items-start gap-3 md:flex-row md:items-center md:justify-between md:gap-6"
-                  style={{ animationDelay: '1.05s' }}
                 >
                   <div className="min-w-0">
                     <h3 className="text-[13px] font-semibold text-slate-800 sm:text-sm">
@@ -721,7 +752,6 @@ export default function EducationPage() {
             group relative flex
             items-start gap-4
             sm:gap-6 md:gap-7"
-            style={{ animationDelay: '1.4s' }}
           >
             {/* Degree icon */}
 
@@ -826,11 +856,9 @@ export default function EducationPage() {
                 <div
                   aria-hidden="true"
                   className="edu-timeline absolute inset-y-1 left-0 w-px bg-indigo-200"
-                  style={{ animationDelay: '1.45s' }}
                 />
                 <p
                   className="edu-reveal flex flex-wrap items-center gap-2 text-[13px] text-slate-600 sm:text-sm"
-                  style={{ animationDelay: '1.45s' }}
                 >
                   <Award size={18} strokeWidth={1.6} className="text-indigo-600" aria-hidden="true" />
                   GPA
@@ -838,7 +866,6 @@ export default function EducationPage() {
                 </p>
                 <div
                   className="edu-reveal flex flex-col items-start gap-3 md:flex-row md:items-center md:justify-between md:gap-6"
-                  style={{ animationDelay: '1.58s' }}
                 >
                   <div className="min-w-0">
                     <h3 className="text-[13px] font-semibold text-slate-800 sm:text-sm">
@@ -977,282 +1004,79 @@ export default function EducationPage() {
               #fdfdff 100%
             );
 
-          animation:
-            eduGlassDown 0.7s
-            var(--edu-ease) both;
         }
-
-        @keyframes eduGlassDown {
-          from {
-            opacity: 0;
-            clip-path: inset(0 0 100% 0);
-          }
-
-          to {
-            opacity: 1;
-            clip-path: inset(0);
-          }
-        }
-
-        /* Smooth entrance */
-
-        .edu-reveal {
-          animation:
-            eduReveal 0.65s
-            var(--edu-ease) both;
-        }
-
-        @keyframes eduReveal {
-          from {
-            opacity: 0;
-            transform: translateY(14px);
-          }
-
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        /* Heading line */
-
-        .edu-heading-line {
-          transform-origin: left center;
-
-          animation:
-            eduDrawLine 0.55s
-            var(--edu-ease)
-            0.2s both;
-        }
-
-        @keyframes eduDrawLine {
-          from {
-            opacity: 0;
-            transform: scaleX(0);
-          }
-
-          to {
-            opacity: 1;
-            transform: scaleX(1);
-          }
-        }
-
-        /* University illustration */
-
-        .edu-architecture {
-          overflow: visible;
-
-          animation:
-            eduArchitectureEntrance 0.8s
-            var(--edu-ease)
-            0.4s both;
-        }
-
-        @keyframes eduArchitectureEntrance {
-          from {
-            opacity: 0;
-            transform: translateY(8px);
-          }
-
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        /* Architectural drawing */
-
-        .edu-sketch path {
-          stroke-dasharray: 1;
-          stroke-dashoffset: 0;
-
-          animation:
-            eduSketchDraw 1.65s
-            cubic-bezier(0.45, 0, 0.2, 1)
-            0.45s both;
-        }
-
-        .edu-sketch path:nth-child(3n) {
-          animation-delay: 0.6s;
-        }
-
-        .edu-sketch path:nth-child(4n) {
-          animation-delay: 0.72s;
-        }
-
-        .edu-sketch path:nth-child(5n) {
-          animation-delay: 0.82s;
-        }
-
-        @keyframes eduSketchDraw {
-          from {
-            stroke-dashoffset: 1;
-          }
-
-          to {
-            stroke-dashoffset: 0;
-          }
-        }
-
-        /* Trees and architecture fill */
-
-        .edu-trees {
-          animation:
-            eduFade 0.9s
-            ease-out 1s both;
-        }
-
-        .edu-building-fill {
-          animation:
-            eduFade 0.9s
-            ease-out 1.15s both;
-        }
-
-        @keyframes eduFade {
-          from {
-            opacity: 0;
-          }
-
-          to {
-            opacity: 1;
-          }
-        }
-
-        /* Vertical timeline */
-
-        .edu-timeline {
-          transform-origin: top center;
-
-          animation:
-            eduTimeline 0.85s
-            var(--edu-ease)
-            0.95s both;
-        }
-
-        @keyframes eduTimeline {
-          from {
-            opacity: 0;
-            transform: scaleY(0);
-          }
-
-          to {
-            opacity: 1;
-            transform: scaleY(1);
-          }
-        }
-
-        /* Degree separator */
-
-        .edu-separator {
-          transform-origin: left center;
-
-          animation:
-            eduDrawLine 0.9s
-            var(--edu-ease)
-            1.2s both;
-        }
-
-        /* Degree icon */
 
         .edu-degree-icon {
-          transition:
-            transform 0.4s var(--edu-ease),
-            background-color 0.35s ease,
-            box-shadow 0.35s ease;
+          transition: transform .35s ease, background-color .35s ease,
+            box-shadow .35s ease;
         }
 
         @media (hover: hover) {
           .edu-degree-icon:hover {
-            transform: translateY(-3px)
-              scale(1.07);
-
             background-color: #e0e7ff;
-
-            box-shadow:
-              0 8px 20px
-              rgba(99, 102, 241, 0.12);
-          }
-
-        }
-
-        .edu-reveal:focus-within {
-          animation: none;
-        }
-
-        /* Active degree indicator */
-
-        .edu-status-dot {
-          animation:
-            eduPulse 3s ease-in-out
-            2s infinite;
-        }
-
-        @keyframes eduPulse {
-          0%, 100% {
-            box-shadow:
-              0 0 0 0
-              rgba(99, 102, 241, 0);
-          }
-
-          50% {
-            box-shadow:
-              0 0 0 4px
-              rgba(99, 102, 241, 0.13);
+            box-shadow: 0 8px 20px rgba(99,102,241,.12);
           }
         }
 
-        /* Soft wave movement */
-
-        .edu-waves {
-          animation:
-            eduWaveFlow 18s
-            ease-in-out infinite;
-        }
-
-        @keyframes eduWaveFlow {
-          0%, 100% {
-            transform:
-              translate3d(-2%, 0, 0);
+        @media (prefers-reduced-motion: no-preference) {
+          @keyframes eduEnter {
+            from { opacity: 0; transform: translateY(10px); }
           }
 
-          50% {
-            transform:
-              translate3d(2%, 4px, 0);
+          @keyframes eduDraw {
+            from { stroke-dashoffset: 1; }
           }
-        }
 
-        /* Mobile optimization */
+          @keyframes eduFlow {
+            to { transform: translate(1%, 4px); }
+          }
 
-        @media (max-width: 767px) {
+          .edu-hero {
+            animation: eduEnter .55s ease-out backwards;
+          }
+
+          .edu-hero h1 {
+            animation: eduEnter .55s .14s backwards;
+          }
+
+          .edu-sketch path[pathLength] {
+            stroke-dasharray: 1;
+            animation: eduDraw 1.4s ease-out backwards;
+          }
+
           .edu-waves {
-            animation-duration: 25s;
+            animation: eduFlow 15s ease-in-out infinite alternate;
           }
 
-          .edu-sketch path {
-            animation-duration: 1.3s;
+          .edu-page article.edu-watch:not(.edu-visible):not(:focus-within) {
+            opacity: 0;
           }
 
-          .edu-reveal {
-            animation-duration: 0.5s;
+          .edu-page article.edu-visible:not(:focus-within) {
+            animation: eduEnter .6s ease-out backwards;
+          }
+
+          .edu-page article.edu-visible:focus-within {
+            animation: none;
+            opacity: 1;
+          }
+
+          .edu-page article a svg {
+            transition: transform .35s ease;
+          }
+
+          @media (hover: hover) {
+            .edu-degree-icon:hover { transform: scale(1.035); }
+            .edu-page article a:hover svg:last-child {
+              transform: translate(2px, -2px);
+            }
           }
         }
-
-        /* Accessibility */
 
         @media (prefers-reduced-motion: reduce) {
-          .edu-page *,
-          .edu-page *::before,
-          .edu-page *::after {
+          .edu-page *, .edu-page *::before, .edu-page *::after {
             animation: none !important;
             transition: none !important;
-          }
-
-          .edu-sketch path {
-            stroke-dashoffset: 0;
-          }
-
-          .edu-degree-icon:hover {
-            transform: none;
           }
         }
       `}</style>
