@@ -916,20 +916,36 @@ export default function EducationPage() {
       <style>{`
         .edu-page {
           --edu-ease: cubic-bezier(0.22, 1, 0.36, 1);
+          color: #161939;
+          overflow: clip;
         }
+
+        /* Main layout */
 
         .edu-wrap {
           width: min(1040px, 90%);
           margin-inline: auto;
           padding-top: 118px;
         }
+
+        /* Hero */
+
         .edu-hero {
           position: relative;
           display: grid;
-          grid-template-columns: 41% 59%;
+          grid-template-columns: 44% 56%;
           align-items: center;
           padding: 0 2% 54px;
         }
+
+        .edu-intro {
+          min-width: 0;
+          font-size: 17px;
+          padding-bottom: 3.3em;
+        }
+
+        /* Academic background label */
+
         .edu-intro small {
           display: flex;
           align-items: center;
@@ -941,11 +957,16 @@ export default function EducationPage() {
           font-weight: 600;
           line-height: 1.6;
         }
-        .edu-intro .edu-heading-line {
+
+        .edu-heading-line {
+          display: block;
           flex: 0 0 36px;
           height: 2px;
           background: #6553ed;
         }
+
+        /* Page title */
+
         .edu-intro h1 {
           color: #161939;
           font-size: clamp(42px, 5.3vw, 64px);
@@ -954,15 +975,38 @@ export default function EducationPage() {
           letter-spacing: -.043em;
           margin: 18px 0 14px;
         }
-        .edu-intro h1 span { color: #583bea; }
-        /* Match the Articles illustration row without stretching the gate. */
-        .edu-art {
-          display: grid;
-          place-items: center end;
-          aspect-ratio: 855.5 / 363.63;
-          width: 100%;
+
+        .edu-intro h1 span {
+          color: #583bea;
         }
-        .edu-art .edu-architecture { width: 95%; }
+
+        /* University illustration */
+
+        .edu-art {
+          position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          justify-self: end;
+          width: 100%;
+          max-width: 490px;
+          min-width: 0;
+          min-height: 0;
+          aspect-ratio: 500 / 288;
+          pointer-events: none;
+          user-select: none;
+        }
+
+        .edu-art .edu-architecture {
+          display: block;
+          width: 100%;
+          max-width: 100%;
+          height: auto;
+          flex-shrink: 0;
+        }
+
+        /* Decorative waves */
+
         .edu-wave-wrap {
           position: absolute;
           left: 50%;
@@ -973,110 +1017,322 @@ export default function EducationPage() {
           pointer-events: none;
           z-index: -1;
         }
-        .edu-wave-wrap .edu-waves { height: 100%; }
-        @media (max-width: 650px) {
-          .edu-wrap { padding-top: 94px; }
-          .edu-hero { grid-template-columns: 1fr; gap: 12px; padding-bottom: 36px; }
-          .edu-intro small { font-size: 10px; letter-spacing: .1em; }
-          .edu-art { aspect-ratio: auto; max-width: 390px; justify-self: center; place-items: center; }
-          .edu-art .edu-architecture { width: 100%; }
-          .edu-wave-wrap { height: 56px; }
+
+        .edu-wave-wrap .edu-waves {
+          height: 100%;
         }
 
-        /* Glass background */
+        /* Soft background */
 
         .edu-background {
           background:
             radial-gradient(
-              ellipse at 85% 12%,
-              rgba(224, 231, 255, 0.36),
-              transparent 42%
-            ),
-            radial-gradient(
-              ellipse at 8% 68%,
-              rgba(238, 242, 255, 0.4),
-              transparent 38%
+              ellipse at 86% 0%,
+              #ecebff,
+              transparent 36%
             ),
             linear-gradient(
               180deg,
               #fafbff 0%,
-              #ffffff 48%,
+              #ffffff 40%,
               #fdfdff 100%
             );
-
         }
+
+        /* Academic qualifications */
+
+        .edu-page article {
+          min-width: 0;
+        }
+
+        .edu-page article h2 {
+          color: #161939;
+          text-wrap: balance;
+          overflow-wrap: anywhere;
+        }
+
+        .edu-page article h3 {
+          color: #20233f;
+        }
+
+        .edu-page article p {
+          overflow-wrap: anywhere;
+        }
+
+        .edu-page article strong {
+          font-variant-numeric: tabular-nums;
+          white-space: nowrap;
+        }
+
+        .edu-page article svg {
+          flex-shrink: 0;
+        }
+
+        /* Degree icons */
 
         .edu-degree-icon {
-          transition: transform .35s ease, background-color .35s ease,
+          transition:
+            transform .35s ease,
+            background-color .35s ease,
             box-shadow .35s ease;
         }
+
+        /* Project link */
+
+        .edu-page article a {
+          text-decoration: none;
+          min-height: 44px;
+        }
+
+        .edu-page article a:focus-visible {
+          outline: 2px solid #6366f1;
+          outline-offset: 4px;
+        }
+
+        /* Tablet */
+
+        @media (max-width: 850px) {
+          .edu-intro {
+            font-size: 15px;
+          }
+
+          .edu-intro small {
+            letter-spacing: .13em;
+          }
+        }
+
+        /* Mobile */
+
+        @media (max-width: 650px) {
+          .edu-wrap {
+            padding-top: 94px;
+          }
+
+          .edu-hero {
+            grid-template-columns: 1fr;
+            gap: 6px;
+            padding-bottom: 30px;
+          }
+
+          .edu-intro {
+            padding-bottom: 0;
+          }
+
+          .edu-intro small {
+            font-size: 10px;
+            letter-spacing: .1em;
+          }
+
+          .edu-art {
+            width: 100%;
+            max-width: 390px;
+            aspect-ratio: auto;
+            justify-self: center;
+            justify-content: center;
+          }
+
+          .edu-art .edu-architecture {
+            width: 100%;
+            height: auto;
+          }
+
+          .edu-wave-wrap {
+            height: 56px;
+          }
+
+          .edu-page article h2 {
+            text-wrap: pretty;
+          }
+        }
+
+        /* Small mobile screens */
+
+        @media (max-width: 380px) {
+          .edu-degree-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
+          }
+
+          .edu-degree-icon svg {
+            width: 21px;
+            height: 21px;
+          }
+
+          .edu-page article {
+            gap: 12px;
+          }
+
+          .edu-page article h2 {
+            font-size: 17px;
+            line-height: 1.4;
+          }
+
+          .edu-page article a {
+            padding-inline: 12px;
+          }
+        }
+
+        /* Hover effects */
 
         @media (hover: hover) {
           .edu-degree-icon:hover {
             background-color: #e0e7ff;
-            box-shadow: 0 8px 20px rgba(99,102,241,.12);
+            box-shadow:
+              0 8px 20px rgba(99, 102, 241, .12);
           }
         }
 
+        /* Animations */
+
         @media (prefers-reduced-motion: no-preference) {
+
           @keyframes eduEnter {
-            from { opacity: 0; transform: translateY(10px); }
+            from {
+              opacity: 0;
+              transform: translateY(10px);
+            }
+
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
           }
 
           @keyframes eduDraw {
-            from { stroke-dashoffset: 1; }
+            from {
+              stroke-dashoffset: 1;
+            }
+
+            to {
+              stroke-dashoffset: 0;
+            }
           }
 
           @keyframes eduFlow {
-            to { transform: translate(1%, 4px); }
+            from {
+              transform: translate3d(0, 0, 0);
+            }
+
+            to {
+              transform: translate3d(1%, 4px, 0);
+            }
           }
 
+          /* Header entrance */
+
           .edu-hero {
-            animation: eduEnter .55s ease-out backwards;
+            animation:
+              eduEnter .55s ease-out backwards;
           }
 
           .edu-hero h1 {
-            animation: eduEnter .55s .14s backwards;
+            animation:
+              eduEnter .55s .14s ease-out backwards;
+          }
+
+          /* Illustration entrance */
+
+          .edu-art {
+            animation:
+              eduEnter .55s .24s ease-out backwards;
           }
 
           .edu-sketch path[pathLength] {
             stroke-dasharray: 1;
-            animation: eduDraw 1.4s ease-out backwards;
+            stroke-dashoffset: 0;
+
+            animation:
+              eduDraw 1.4s ease-out .24s backwards;
           }
 
+          /* Wave movement */
+
           .edu-waves {
-            animation: eduFlow 15s ease-in-out infinite alternate;
+            animation:
+              eduFlow 15s ease-in-out
+              infinite alternate;
           }
+
+          /* Scroll reveal */
 
           .edu-page article.edu-watch:not(.edu-visible):not(:focus-within) {
             opacity: 0;
           }
 
           .edu-page article.edu-visible:not(:focus-within) {
-            animation: eduEnter .6s ease-out backwards;
+            animation:
+              eduEnter .6s ease-out backwards;
           }
 
-          .edu-page article.edu-visible:focus-within {
+          .edu-page article:focus-within {
             animation: none;
             opacity: 1;
+            transform: none;
           }
 
+          /* Interactive elements */
+
           .edu-page article a svg {
-            transition: transform .35s ease;
+            transition:
+              transform .35s ease;
           }
 
           @media (hover: hover) {
-            .edu-degree-icon:hover { transform: scale(1.035); }
+            .edu-degree-icon:hover {
+              transform: scale(1.035);
+            }
+
             .edu-page article a:hover svg:last-child {
               transform: translate(2px, -2px);
             }
           }
         }
 
+        /* Accessibility */
+
         @media (prefers-reduced-motion: reduce) {
-          .edu-page *, .edu-page *::before, .edu-page *::after {
+          .edu-page *,
+          .edu-page *::before,
+          .edu-page *::after {
             animation: none !important;
             transition: none !important;
+          }
+
+          .edu-page article,
+          .edu-page .edu-reveal {
+            opacity: 1 !important;
+            transform: none !important;
+          }
+
+          .edu-sketch path[pathLength] {
+            stroke-dashoffset: 0;
+          }
+        }
+
+        /* Print */
+
+        @media print {
+          .edu-page *,
+          .edu-page *::before,
+          .edu-page *::after {
+            animation: none !important;
+            transition: none !important;
+          }
+
+          .edu-page article {
+            opacity: 1 !important;
+            transform: none !important;
+            break-inside: avoid;
+          }
+
+          .edu-wrap {
+            padding-top: 24px;
+          }
+
+          .edu-wave-wrap,
+          .edu-waves {
+            display: none;
           }
         }
       `}</style>
