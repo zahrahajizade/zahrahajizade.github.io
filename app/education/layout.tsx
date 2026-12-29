@@ -1,37 +1,36 @@
+
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
+const title = 'Education — Zahra Hajizadeh';
+
+const description =
+  'Academic background of Zahra Hajizadeh, M.Sc. student in Artificial Intelligence at the University of Kashan and B.Sc. graduate in Computer Engineering from Yasouj University, with research interests in Vision-Language Models and Multimodal Learning.';
+
 export const metadata: Metadata = {
   title: {
-    absolute: 'Education — Zahra Hajizadeh',
+    absolute: title,
   },
 
-  description:
-    'Academic background of Zahra Hajizadeh, M.Sc. student in Artificial Intelligence at the University of Kashan and B.Sc. graduate in Computer Engineering from Yasouj University.',
+  description,
+
+  alternates: {
+    canonical: '/education/',
+  },
 
   openGraph: {
-    title: 'Education — Zahra Hajizadeh',
-
-    description:
-      'Academic background in Artificial Intelligence and Computer Engineering, with research interests in vision-language models and multimodal learning.',
-
     type: 'website',
-
+    locale: 'en_US',
     siteName: 'Zahra Hajizadeh',
+    title,
+    description,
+    url: '/education/',
   },
 
   twitter: {
     card: 'summary',
-
-    title: 'Education — Zahra Hajizadeh',
-
-    description:
-      'Academic background and research interests of Zahra Hajizadeh in Artificial Intelligence and Computer Engineering.',
-  },
-
-  robots: {
-    index: true,
-    follow: true,
+    title,
+    description,
   },
 };
 
