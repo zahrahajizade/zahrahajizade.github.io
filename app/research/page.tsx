@@ -19,38 +19,23 @@ const papers = [
     author: 'Radford et al. · 2021',
     link: 'https://arxiv.org/abs/2103.00020',
     question: 'Which caption best matches the image?',
+
     notes: [
-      'CLIP learns to match photographs with descriptions by comparing many image–text pairs.',
+      'CLIP learns to align images and text in a shared embedding space, where semantically related images and descriptions are close to each other.',
 
-      'Two encoders map images and text into a shared space. Contrastive training favors matching pairs over other pairings in the batch.',
+      'CLIP can perform zero-shot classification and image–text retrieval without additional task-specific training.',
 
-      'At prediction time, CLIP can rank new captions by cosine similarity to the image. A label can be a phrase the model never saw as a fixed class.',
+      'CLIP uses separate image and text encoders to generate embeddings. Through contrastive learning, it uses cosine similarity and symmetric cross-entropy loss to bring matching pairs closer and push non-matching pairs apart.',
 
-      'The two captions here differ in both the animal and the action. What changes if we keep the dog and replace “running” with “sleeping”?',
-    ],
-  },
-  {
-    name: 'Flamingo',
-    topic: 'Visual question answering',
-    author: 'Alayrac et al. · 2022',
-    link: 'https://arxiv.org/abs/2204.14198',
-    question: 'Can a model answer a question about this image?',
-    notes: [
-      'Flamingo generates text from prompts that can mix images, video and text. A few examples can demonstrate the task.',
-
-      'A resampler condenses visual features into a fixed number of tokens. Gated cross-attention layers let a frozen language model use those tokens as it writes.',
-
-      'The prompt can demonstrate a new answer format without updating the model weights. Here the answer describes a location instead of ranking captions.',
-
-      'Would the answer still describe the grass if the prompt included several examples of dogs running on beaches?',
+      'What I find interesting about CLIP is its flexibility to recognize new categories through natural language. However, it cannot generate captions on its own and relies on image–text similarity to select the best match.',
     ],
   },
 ];
 
 const headings = [
   'Main Idea',
-  'How It Works',
   'Key Takeaways',
+  'How It Works',
   'My Thoughts',
 ];
 
@@ -233,9 +218,9 @@ function Notebook() {
   );
 }
 
-/* Paper visual examples */
+/* CLIP visual example */
 
-function Example({ clip }: { clip: boolean }) {
+function Example() {
   return (
     <div className="rn-demo">
 
@@ -266,45 +251,31 @@ function Example({ clip }: { clip: boolean }) {
       </svg>
 
       <div className="rn-options">
-        {clip ? (
-          <>
-            <div className="rn-highlight rn-match">
-              <span>
-                A dog running
 
-                <span className="sr-only">
-                  {' '}(correct match)
-                </span>
-              </span>
+        <div className="rn-highlight rn-match">
+          <span>
+            A dog running
 
-              <Check
-                size={17}
-                aria-hidden="true"
-              />
-            </div>
-
-            <div>A cat sleeping</div>
-
-            <span
-              className="rn-result"
-              aria-hidden="true"
-            >
-              Correct match
+            <span className="sr-only">
+              {' '}(correct match)
             </span>
-          </>
-        ) : (
-          <>
-            <div>
-              <small>Question</small>
-              Where is the dog running?
-            </div>
+          </span>
 
-            <div className="rn-highlight">
-              <small>Answer</small>
-              In a grassy field.
-            </div>
-          </>
-        )}
+          <Check
+            size={17}
+            aria-hidden="true"
+          />
+        </div>
+
+        <div>A cat sleeping</div>
+
+        <span
+          className="rn-result"
+          aria-hidden="true"
+        >
+          Correct match
+        </span>
+
       </div>
     </div>
   );
@@ -439,7 +410,9 @@ export default function ResearchPage() {
                 <div className="rn-info">
 
                   <small>
-                    0{i + 1}　/　{paper.topic}
+                    {String(i + 1).padStart(2, '0')}
+                    {'　/　'}
+                    {paper.topic}
                   </small>
 
                   <h3>{paper.name}</h3>
@@ -498,9 +471,7 @@ export default function ResearchPage() {
 
                 {/* Visual illustration */}
 
-                <Example
-                  clip={paper.name === 'CLIP'}
-                />
+                <Example />
 
               </div>
 
@@ -533,7 +504,7 @@ export default function ResearchPage() {
         })}
 
         <p className="rn-caption">
-          Illustrative examples with preset answers.
+          Illustrative example with a preset answer.
         </p>
 
       </div>
@@ -847,11 +818,6 @@ const styles = `
     flex-shrink: 0;
   }
 
-  .rn-options small {
-    font-size: 10px;
-    margin-bottom: 3px;
-  }
-
   .rn-options .rn-highlight {
     font-weight: 550;
 
@@ -1024,10 +990,6 @@ const styles = `
     .rn-options > div {
       font-size: 12px;
       padding: 9px;
-    }
-
-    .rn-options small {
-      font-size: 9px;
     }
 
     .rn-result {
@@ -1230,57 +1192,3 @@ const styles = `
   }
 
 `;
-
-/* Embedded photograph — keep this section */
-
-const photo = 'data:image/webp;base64,' + `
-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
-`.replace(/\s/g, '');
