@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import {
   GraduationCap,
+  CalendarDays,
   MapPin,
   Award,
   Check,
@@ -704,6 +705,11 @@ export default function EducationPage() {
                 </span>
               </div>
 
+              <p className="mt-2 flex flex-wrap items-center gap-1.5 text-[13px] text-slate-600 sm:text-sm">
+                <CalendarDays size={15} strokeWidth={1.7} aria-hidden="true" className="text-indigo-600" />
+                <span><time dateTime="2025">2025</time> – Present</span>
+              </p>
+
               <div className="relative mt-5 space-y-4 pl-4 sm:pl-5">
                 <div
                   aria-hidden="true"
@@ -851,6 +857,11 @@ export default function EducationPage() {
                   Yasouj, Iran
                 </span>
               </div>
+
+              <p className="mt-2 flex flex-wrap items-center gap-1.5 text-[13px] text-slate-600 sm:text-sm">
+                <CalendarDays size={15} strokeWidth={1.7} aria-hidden="true" className="text-indigo-600" />
+                <span><time dateTime="2020">2020</time> – <time dateTime="2024">2024</time></span>
+              </p>
 
               <div className="relative mt-5 space-y-4 pl-4 sm:pl-5">
                 <div
