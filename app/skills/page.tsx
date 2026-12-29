@@ -17,61 +17,49 @@ const skills = [
   {
     title: 'Machine Learning',
     icon: Brain,
-    items: [
-      'Scikit-learn',
-      'Classification',
-      'Regression',
+    lines: [
+      'Scikit-learn · Classification · Regression',
       'Ensemble Learning',
     ],
   },
   {
     title: 'Deep Learning',
     icon: Network,
-    items: [
-      'PyTorch',
-      'Transfer Learning',
-      'CNNs',
-      'RNNs',
-      'GRU',
-      'LSTM',
+    lines: [
+      'PyTorch · Transfer Learning',
+      'CNNs · RNNs · GRU · LSTM',
     ],
   },
   {
     title: 'Computer Vision',
     icon: Eye,
-    items: [
-      'OpenCV',
-      'Image Processing',
-      'Object Detection',
-      'Image Classification',
+    lines: [
+      'OpenCV · Image Processing',
+      'Object Detection · Image Classification',
     ],
   },
   {
     title: 'NLP & LLMs',
     icon: MessageSquareText,
-    items: [
+    lines: [
       'Retrieval-Augmented Generation (RAG)',
-      'FAISS',
-      'Sentence Transformers',
+      'FAISS · Sentence Transformers',
     ],
   },
   {
     title: 'Hugging Face Models',
     icon: Layers3,
-    items: [
-      'Multilingual-E5-Base',
-      'BERT-fa-base-uncased',
+    lines: [
+      'Multilingual-E5-Base · BERT-fa-base-uncased',
       'NLLB-200-Distilled-600M',
     ],
   },
   {
     title: 'Programming & Tools',
     icon: Code2,
-    items: [
-      'Python',
-      'Git',
-      'GitHub',
-      'Jupyter',
+    lines: [
+      'Python · Jupyter',
+      'Git · GitHub',
     ],
   },
 ];
@@ -98,8 +86,7 @@ const certifications = [
     href: 'https://www.coursera.org/account/accomplishments/records/74IW01RQ271Y',
   },
   {
-    title:
-      'An Intuitive Introduction to Probability',
+    title: 'An Intuitive Introduction to Probability',
     institution: 'University of Zurich',
     date: 'Aug 2025',
     href: 'https://www.coursera.org/account/accomplishments/records/K2189Q89DQWX',
@@ -112,67 +99,83 @@ function SkillsIllustration() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <div
+    <svg
+      className="sk-art"
+      viewBox="0 0 500 288"
+      fill="none"
       aria-hidden="true"
-      className="relative mx-auto w-full max-w-[440px]"
     >
-      <div
-        className="absolute inset-[15%]
-        rounded-full bg-violet-200/30 blur-3xl"
-      />
+      <defs>
+        <linearGradient
+          id="skLayer"
+          x1="0%"
+          y1="0%"
+          x2="100%"
+          y2="100%"
+        >
+          <stop offset="0%" stopColor="#ffffff" />
+          <stop offset="50%" stopColor="#f3f1ff" />
+          <stop offset="100%" stopColor="#dcd6ff" />
+        </linearGradient>
 
-      <svg
-        viewBox="0 0 460 280"
-        fill="none"
-        className="relative h-auto w-full overflow-visible"
-      >
-        <defs>
-          <linearGradient
-            id="skillsLayer"
-            x1="0%"
-            y1="0%"
-            x2="100%"
-            y2="100%"
-          >
-            <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="50%" stopColor="#f3f1ff" />
-            <stop offset="100%" stopColor="#dcd6ff" />
-          </linearGradient>
+        <linearGradient
+          id="skEdge"
+          x1="0%"
+          y1="0%"
+          x2="100%"
+          y2="100%"
+        >
+          <stop offset="0%" stopColor="#c4b5fd" />
+          <stop offset="100%" stopColor="#818cf8" />
+        </linearGradient>
 
-          <linearGradient
-            id="skillsEdge"
-            x1="0%"
-            y1="0%"
-            x2="100%"
-            y2="100%"
-          >
-            <stop offset="0%" stopColor="#c4b5fd" />
-            <stop offset="100%" stopColor="#818cf8" />
-          </linearGradient>
+        <linearGradient
+          id="skCode"
+          x1="0%"
+          y1="0%"
+          x2="100%"
+          y2="100%"
+        >
+          <stop offset="0%" stopColor="#4338ca" />
+          <stop offset="100%" stopColor="#8b5cf6" />
+        </linearGradient>
 
-          <linearGradient
-            id="skillsCode"
-            x1="0%"
-            y1="0%"
-            x2="100%"
-            y2="100%"
-          >
-            <stop offset="0%" stopColor="#4338ca" />
-            <stop offset="100%" stopColor="#8b5cf6" />
-          </linearGradient>
+        <radialGradient id="skGlow">
+          <stop
+            offset="0%"
+            stopColor="#ddd6fe"
+            stopOpacity="0.6"
+          />
+          <stop
+            offset="100%"
+            stopColor="#ede9fe"
+            stopOpacity="0"
+          />
+        </radialGradient>
 
-          <filter
-            id="skillsShadow"
-            x="-50%"
-            y="-50%"
-            width="200%"
-            height="200%"
-          >
-            <feGaussianBlur stdDeviation="9" />
-          </filter>
-        </defs>
+        <filter
+          id="skShadow"
+          x="-50%"
+          y="-50%"
+          width="200%"
+          height="200%"
+        >
+          <feGaussianBlur stdDeviation="9" />
+        </filter>
+      </defs>
 
-        {/* Background orbital lines */}
+      <g transform="translate(20 2)">
+        {/* Background glow */}
+
+        <ellipse
+          cx="230"
+          cy="145"
+          rx="220"
+          ry="135"
+          fill="url(#skGlow)"
+        />
+
+        {/* Orbital lines */}
 
         <ellipse
           cx="230"
@@ -197,7 +200,7 @@ function SkillsIllustration() {
           opacity="0.8"
         />
 
-        {/* Ground shadow */}
+        {/* Shadow */}
 
         <ellipse
           cx="230"
@@ -206,7 +209,7 @@ function SkillsIllustration() {
           ry="13"
           fill="#a5b4fc"
           opacity="0.3"
-          filter="url(#skillsShadow)"
+          filter="url(#skShadow)"
         />
 
         {/* Bottom layer */}
@@ -235,7 +238,7 @@ function SkillsIllustration() {
                Q230 261 220 256
                L113 206
                Q105 202 105 197 Z"
-            fill="url(#skillsEdge)"
+            fill="url(#skEdge)"
             stroke="#8b80ea"
             strokeWidth="1.2"
           />
@@ -250,7 +253,7 @@ function SkillsIllustration() {
                Q230 250 220 245
                L113 195
                Q97 187 113 179 Z"
-            fill="url(#skillsLayer)"
+            fill="url(#skLayer)"
             stroke="#8174e9"
             strokeWidth="1.5"
           />
@@ -261,8 +264,6 @@ function SkillsIllustration() {
             stroke="#b8aff9"
             strokeWidth="0.9"
           />
-
-          {/* Circuit lines */}
 
           {Array.from({ length: 7 }, (_, index) => (
             <path
@@ -305,7 +306,7 @@ function SkillsIllustration() {
                Q230 208 220 203
                L113 153
                Q105 149 105 144 Z"
-            fill="url(#skillsEdge)"
+            fill="url(#skEdge)"
             stroke="#8b80ea"
             strokeWidth="1.2"
           />
@@ -320,7 +321,7 @@ function SkillsIllustration() {
                Q230 197 220 192
                L113 142
                Q97 134 113 126 Z"
-            fill="url(#skillsLayer)"
+            fill="url(#skLayer)"
             stroke="#8174e9"
             strokeWidth="1.5"
           />
@@ -405,7 +406,7 @@ function SkillsIllustration() {
                  Q230 155 220 150
                  L113 100
                  Q105 96 105 91 Z"
-              fill="url(#skillsEdge)"
+              fill="url(#skEdge)"
               stroke="#8b80ea"
               strokeWidth="1.2"
             />
@@ -420,7 +421,7 @@ function SkillsIllustration() {
                  Q230 144 220 139
                  L113 89
                  Q97 81 113 73 Z"
-              fill="url(#skillsLayer)"
+              fill="url(#skLayer)"
               stroke="#7566e8"
               strokeWidth="1.6"
             />
@@ -438,7 +439,7 @@ function SkillsIllustration() {
               d="M201 68 L173 81 L201 94
                  M259 68 L287 81 L259 94
                  M241 57 L219 105"
-              stroke="url(#skillsCode)"
+              stroke="url(#skCode)"
               strokeWidth="5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -470,9 +471,7 @@ function SkillsIllustration() {
             animate={
               reduceMotion
                 ? {}
-                : {
-                    opacity: [0.35, 1, 0.35],
-                  }
+                : { opacity: [0.35, 1, 0.35] }
             }
             transition={{
               duration: 3,
@@ -496,7 +495,7 @@ function SkillsIllustration() {
           </motion.g>
         ))}
 
-        {/* Small orbital dots */}
+        {/* Orbital dots */}
 
         {[
           [40, 176],
@@ -514,54 +513,8 @@ function SkillsIllustration() {
             opacity="0.8"
           />
         ))}
-      </svg>
-    </div>
-  );
-}
-
-/* Decorative waves */
-
-function SkillsWaves() {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute
-      inset-x-0 bottom-0 overflow-hidden"
-    >
-      <svg
-        viewBox="0 0 1440 150"
-        preserveAspectRatio="none"
-        fill="none"
-        className="skills-waves
-        h-[60px] w-[110%]
-        -ml-[5%] md:h-[90px]"
-      >
-        <defs>
-          <linearGradient id="skillsWaveGradient">
-            <stop offset="0%" stopColor="#a5b4fc" />
-            <stop offset="50%" stopColor="#c4b5fd" />
-            <stop offset="100%" stopColor="#818cf8" />
-          </linearGradient>
-        </defs>
-
-        {Array.from({ length: 32 }, (_, index) => (
-          <path
-            key={index}
-            d={`M -100 ${20 + index * 2.5}
-                C 180 ${10 + index * 4},
-                  270 ${155 - index * 2},
-                  540 ${86 - index}
-                S 840 ${10 + index * 3},
-                  1050 ${70 + index}
-                S 1350 ${135 - index * 3},
-                  1540 ${5 + index * 2}`}
-            stroke="url(#skillsWaveGradient)"
-            strokeWidth="0.8"
-            opacity="0.19"
-          />
-        ))}
-      </svg>
-    </div>
+      </g>
+    </svg>
   );
 }
 
@@ -571,335 +524,67 @@ export default function SkillsPage() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <div
-      lang="en"
-      dir="ltr"
-      className="skills-page min-h-screen
-      overflow-hidden bg-white text-[#17213d]"
-    >
-      {/* Header */}
+    <div className="sk" lang="en" dir="ltr">
+      <div className="sk-wrap">
 
-      <section
-        className="relative isolate overflow-hidden"
-        style={{
-          background:
-            'radial-gradient(ellipse at 82% 35%, #f2f0ff 0%, transparent 48%), linear-gradient(160deg, #fafbff 0%, #ffffff 78%)',
-        }}
-      >
-        <div
-          className="relative z-10 mx-auto
-          w-full max-w-[1200px]
-          px-6 pb-12 pt-[120px]
-          sm:px-12
-          md:pb-14 md:pt-[112px]
-          lg:px-16"
-        >
-          <div
-            className="grid items-center
-            gap-5 md:min-h-[220px]
-            md:grid-cols-[0.85fr_1.15fr]
-            md:gap-8"
-          >
-            {/* Page title */}
+        {/* Page header */}
 
-            <div className="relative z-10">
-              <motion.div
-                initial={
-                  reduceMotion
-                    ? false
-                    : { opacity: 0, x: -12 }
-                }
-                animate={{ opacity: 1, x: 0 }}
-                transition={{
-                  duration: 0.65,
-                  delay: 0.15,
-                  ease: 'easeOut',
-                }}
-                className="mb-4 flex
-                items-center gap-3"
-              >
-                <motion.span
-                  aria-hidden="true"
-                  initial={
-                    reduceMotion
-                      ? false
-                      : { scaleX: 0 }
-                  }
-                  animate={{ scaleX: 1 }}
-                  transition={{
-                    duration: 0.65,
-                    delay: 0.2,
-                  }}
-                  className="h-[2px] w-9
-                  origin-left rounded-full
-                  bg-indigo-500"
-                />
+        <header className="sk-hero">
 
-                <span
-                  className="text-[10px]
-                  font-semibold uppercase
-                  tracking-[0.2em]
-                  text-indigo-600
-                  sm:text-[11px]"
-                >
-                  Technical Toolkit
-                </span>
-              </motion.div>
+          <div className="sk-heading">
+            <small>Technical Toolkit</small>
 
-              <motion.h1
-                initial={
-                  reduceMotion
-                    ? false
-                    : { opacity: 0, y: 14 }
-                }
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.75,
-                  delay: 0.3,
-                  ease: 'easeOut',
-                }}
-                className="text-[42px]
-                font-bold leading-[1.1]
-                tracking-[-0.045em]
-                text-[#151a38]
-                sm:text-[48px]
-                lg:text-[54px]"
-              >
-                Skills
-                <span className="text-indigo-600">
-                  .
-                </span>
-              </motion.h1>
-            </div>
-
-            {/* Illustration */}
-
-            <motion.div
-              initial={
-                reduceMotion
-                  ? false
-                  : { opacity: 0, scale: 0.96 }
-              }
-              animate={{
-                opacity: 1,
-                scale: 1,
-              }}
-              transition={{
-                duration: 0.8,
-                delay: 0.15,
-              }}
-              className="relative mx-auto
-              w-full max-w-[290px]
-              sm:max-w-[350px]
-              md:max-w-[390px]
-              lg:max-w-[440px]"
-            >
-              <SkillsIllustration />
-            </motion.div>
+            <h1>
+              Skills<span>.</span>
+            </h1>
           </div>
-        </div>
 
-        <SkillsWaves />
-      </section>
+          <SkillsIllustration />
 
-      {/* Technical skills */}
+          {/* Background waves */}
 
-      <section
-        aria-label="Technical skills"
-        className="mx-auto w-full
-        max-w-[1200px]
-        px-6 pb-8 pt-5
-        sm:px-12
-        md:pb-12 md:pt-8
-        lg:px-16"
-      >
-        <div
-          className="relative grid
-          grid-cols-1 md:grid-cols-2
-          md:gap-x-16 lg:gap-x-24"
-        >
-          {/* Vertical separator */}
-
-          <div
+          <svg
+            className="sk-waves"
             aria-hidden="true"
-            className="absolute bottom-5
-            left-1/2 top-5 hidden
-            w-px -translate-x-1/2
-            bg-gradient-to-b
-            from-transparent
-            via-indigo-200
-            to-transparent md:block"
-          />
+            viewBox="0 0 1000 100"
+            preserveAspectRatio="none"
+          >
+            {Array.from({ length: 18 }, (_, i) => (
+              <path
+                key={i}
+                d={`M0 ${35 + i * 2}
+                    C230 ${-45 + i * 6}
+                    310 ${142 - i * 6}
+                    540 ${55 + i}
+                    S820 ${-15 + i * 5}
+                    1000 ${55 - i}`}
+                fill="none"
+                stroke="#998cf8"
+                strokeOpacity=".16"
+                strokeWidth=".7"
+              />
+            ))}
+          </svg>
 
+        </header>
+
+        {/* Technical skills */}
+
+        <section
+          className="sk-grid"
+          aria-label="Technical skills"
+        >
           {skills.map((skill, index) => {
             const Icon = skill.icon;
 
             return (
               <motion.article
                 key={skill.title}
+                className="sk-item"
                 initial={
                   reduceMotion
                     ? false
-                    : { opacity: 0, y: 16 }
-                }
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                viewport={{
-                  once: true,
-                  amount: 0.2,
-                }}
-                transition={{
-                  duration: 0.6,
-                  delay: (index % 2) * 0.12 + 0.1,
-                  ease: 'easeOut',
-                }}
-                className={`group relative
-                flex min-w-0 items-start
-                gap-4 py-6
-                md:py-7
-                ${
-                  index < skills.length - 1
-                    ? 'border-b border-indigo-100/80'
-                    : ''
-                }
-                ${
-                  index === skills.length - 2
-                    ? 'md:border-b-0'
-                    : ''
-                }`}
-              >
-                {/* Skill icon */}
-
-                <div
-                  className="flex h-11 w-11
-                  shrink-0 items-center
-                  justify-center
-                  rounded-2xl
-                  border border-indigo-100/60
-                  bg-[#f2f0ff]
-                  text-indigo-600
-                  transition-all duration-300
-                  group-hover:bg-indigo-100
-                  group-hover:text-indigo-700
-                  motion-safe:group-hover:-translate-y-1
-                  sm:h-12 sm:w-12"
-                >
-                  <Icon
-                    size={22}
-                    strokeWidth={1.6}
-                    aria-hidden="true"
-                  />
-                </div>
-
-                {/* Skill details */}
-
-                <div className="min-w-0 flex-1">
-                  <h2
-                    className="mb-2
-                    text-[16px] font-semibold
-                    leading-snug
-                    tracking-[-0.025em]
-                    text-[#17213d]
-                    transition-colors duration-300
-                    group-hover:text-indigo-700
-                    sm:text-[18px]"
-                  >
-                    {skill.title}
-                  </h2>
-
-                  <ul
-                    className="flex flex-wrap
-                    items-center gap-y-1
-                    text-[13px]
-                    leading-[1.8]
-                    text-slate-600
-                    sm:text-[14px]"
-                  >
-                    {skill.items.map(
-                      (item, itemIndex) => (
-                        <li
-                          key={item}
-                          className="inline-flex
-                          max-w-full items-center"
-                        >
-                          {itemIndex > 0 && (
-                            <span
-                              aria-hidden="true"
-                              className="mx-2
-                              text-indigo-400"
-                            >
-                              ·
-                            </span>
-                          )}
-
-                          <span className="break-words">
-                            {item}
-                          </span>
-                        </li>
-                      )
-                    )}
-                  </ul>
-                </div>
-              </motion.article>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Certifications */}
-
-      <section
-        aria-labelledby="certifications-title"
-        className="mx-auto w-full
-        max-w-[1200px]
-        px-6 pb-14 pt-2
-        sm:px-12
-        md:pb-20 md:pt-5
-        lg:px-16"
-      >
-        <motion.div
-          initial={
-            reduceMotion
-              ? false
-              : { opacity: 0, y: 14 }
-          }
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{ once: true }}
-          transition={{
-            duration: 0.65,
-            ease: 'easeOut',
-          }}
-          className="mb-6"
-        >
-          <h2
-            id="certifications-title"
-            className="text-[24px]
-            font-semibold
-            tracking-[-0.035em]
-            text-[#151a38]
-            sm:text-[28px]"
-          >
-            Selected certifications
-            <span className="text-indigo-600">
-              .
-            </span>
-          </h2>
-        </motion.div>
-
-        <div className="border-t border-indigo-100">
-          {certifications.map(
-            (certificate, index) => (
-              <motion.article
-                key={certificate.title}
-                initial={
-                  reduceMotion
-                    ? false
-                    : { opacity: 0, y: 15 }
+                    : { opacity: 0, y: 14 }
                 }
                 whileInView={{
                   opacity: 1,
@@ -910,186 +595,876 @@ export default function SkillsPage() {
                   amount: 0.15,
                 }}
                 transition={{
-                  duration: 0.55,
-                  delay: index * 0.07,
+                  duration: 0.6,
+                  delay: (index % 2) * 0.12,
                   ease: 'easeOut',
                 }}
-                className="group relative
-                border-b border-indigo-100/80
-                py-5 last:border-b-0
-                md:py-6"
               >
-                <div
-                  className="grid grid-cols-1
-                  items-center gap-4
-                  md:grid-cols-[1fr_auto_auto]
-                  md:gap-8 lg:gap-12"
+                <div className="sk-icon">
+                  <Icon
+                    size={21}
+                    strokeWidth={1.6}
+                    aria-hidden="true"
+                  />
+                </div>
+
+                <div className="sk-content">
+                  <h2>{skill.title}</h2>
+
+                  <div className="sk-lines">
+                    {skill.lines.map((line) => (
+                      <p key={line}>{line}</p>
+                    ))}
+                  </div>
+                </div>
+              </motion.article>
+            );
+          })}
+        </section>
+
+        {/* Selected certifications */}
+
+        <section
+          className="sk-certifications"
+          aria-labelledby="sk-cert-title"
+        >
+          <motion.h2
+            id="sk-cert-title"
+            className="sk-cert-title"
+            initial={
+              reduceMotion
+                ? false
+                : { opacity: 0, y: 14 }
+            }
+            whileInView={{
+              opacity: 1,
+              y: 0,
+            }}
+            viewport={{ once: true }}
+            transition={{
+              duration: 0.65,
+              ease: 'easeOut',
+            }}
+          >
+            Selected certifications<span>.</span>
+          </motion.h2>
+
+          <div className="sk-cert-list">
+
+            {certifications.map(
+              (certificate, index) => (
+                <motion.article
+                  key={certificate.title}
+                  className="sk-cert-row"
+                  initial={
+                    reduceMotion
+                      ? false
+                      : { opacity: 0, y: 12 }
+                  }
+                  whileInView={{
+                    opacity: 1,
+                    y: 0,
+                  }}
+                  viewport={{
+                    once: true,
+                    amount: 0.15,
+                  }}
+                  transition={{
+                    duration: 0.55,
+                    delay: index * 0.06,
+                    ease: 'easeOut',
+                  }}
                 >
-                  {/* Certificate details */}
+                  {/* Certificate icon */}
 
-                  <div
-                    className="flex min-w-0
-                    items-start gap-4"
-                  >
-                    <div
-                      className="flex h-10 w-10
-                      shrink-0 items-center
-                      justify-center
-                      rounded-full
-                      bg-indigo-50/80
-                      text-indigo-500
-                      transition-all duration-300
-                      group-hover:bg-indigo-100
-                      group-hover:text-indigo-700
-                      motion-safe:group-hover:scale-105"
-                    >
-                      <Award
-                        size={23}
-                        strokeWidth={1.5}
-                        aria-hidden="true"
-                      />
-                    </div>
-
-                    <div className="min-w-0">
-                      <h3
-                        className="text-[14px]
-                        font-medium
-                        leading-[1.6]
-                        tracking-[-0.015em]
-                        text-[#17213d]
-                        transition-colors duration-300
-                        group-hover:text-indigo-700
-                        sm:text-[16px]"
-                      >
-                        {certificate.title}
-                      </h3>
-
-                      <p
-                        className="mt-1
-                        text-[13px]
-                        leading-relaxed
-                        text-slate-500
-                        sm:text-[14px]"
-                      >
-                        {certificate.institution}
-                      </p>
-                    </div>
+                  <div className="sk-cert-icon">
+                    <Award
+                      size={23}
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                    />
                   </div>
 
-                  {/* Desktop date */}
+                  {/* Certificate details */}
 
-                  <span
-                    className="hidden
-                    whitespace-nowrap
-                    text-[13px]
-                    text-slate-500
-                    md:block"
-                  >
+                  <div className="sk-cert-info">
+                    <h3>{certificate.title}</h3>
+                    <p>{certificate.institution}</p>
+                  </div>
+
+                  {/* Date */}
+
+                  <span className="sk-date">
                     {certificate.date}
                   </span>
 
                   {/* Credential link */}
 
-                  <div
-                    className="flex items-center
-                    justify-between gap-3
-                    pl-14 md:pl-0"
+                  <a
+                    className="sk-link"
+                    href={certificate.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View credential for ${certificate.title}`}
                   >
-                    <span
-                      className="text-[12px]
-                      text-slate-500
-                      md:hidden"
-                    >
-                      {certificate.date}
-                    </span>
+                    View credential
 
-                    <a
-                      href={certificate.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`View credential for ${certificate.title} on Coursera`}
-                      className="group/link
-                      inline-flex min-h-[42px]
-                      shrink-0 items-center
-                      justify-center gap-2
-                      whitespace-nowrap
-                      rounded-xl
-                      border border-indigo-200
-                      bg-white px-3 py-2.5
-                      text-[12px]
-                      font-medium
-                      text-indigo-700
-                      shadow-sm
-                      shadow-indigo-100/40
-                      transition-all duration-300
-                      hover:border-indigo-400
-                      hover:bg-indigo-50
-                      hover:shadow-md
-                      hover:shadow-indigo-100/70
-                      focus-visible:outline-none
-                      focus-visible:ring-2
-                      focus-visible:ring-indigo-500
-                      focus-visible:ring-offset-2
-                      motion-safe:hover:-translate-y-0.5
-                      sm:px-4 sm:text-[13px]"
-                    >
-                      View credential
+                    <ArrowUpRight
+                      size={15}
+                      strokeWidth={1.7}
+                      aria-hidden="true"
+                    />
+                  </a>
 
-                      <ArrowUpRight
-                        size={15}
-                        strokeWidth={1.7}
-                        aria-hidden="true"
-                        className="text-indigo-500
-                        transition-transform duration-300
-                        motion-safe:group-hover/link:-translate-y-0.5
-                        motion-safe:group-hover/link:translate-x-0.5"
-                      />
-                    </a>
-                  </div>
-                </div>
-              </motion.article>
-            )
-          )}
-        </div>
-      </section>
+                </motion.article>
+              )
+            )}
 
-      {/* Animation styles */}
+          </div>
+        </section>
+
+      </div>
 
       <style>{`
-        @keyframes skillsWaveFlow {
-          0% {
-            transform: translate3d(-2%, 0, 0);
-          }
 
-          50% {
-            transform: translate3d(2%, 4px, 0);
-          }
+        /* Page background */
 
-          100% {
-            transform: translate3d(-2%, 0, 0);
-          }
+        .sk {
+          color: #161939;
+
+          background:
+            radial-gradient(
+              ellipse at 86% 0%,
+              #ecebff,
+              transparent 36%
+            ),
+            linear-gradient(
+              #fafbff,
+              #ffffff 40%
+            );
+
+          overflow: clip;
         }
 
-        .skills-waves {
-          animation:
-            skillsWaveFlow 18s
-            ease-in-out infinite;
+        /* Same container as Research */
+
+        .sk-wrap {
+          width: min(1040px, 90%);
+          margin: auto;
+          padding: 118px 0 58px;
         }
 
-        @media (max-width: 767px) {
-          .skills-waves {
-            animation-duration: 24s;
-          }
+        /* Header */
+
+        .sk-hero {
+          position: relative;
+
+          display: grid;
+          grid-template-columns: 44% 56%;
+
+          align-items: center;
+
+          padding: 0 2% 54px;
         }
+
+        /* Title alignment */
+
+        .sk-heading {
+          position: relative;
+          z-index: 2;
+
+          padding-bottom: 56.1px;
+        }
+
+        .sk-hero small {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+
+          color: #5441cc;
+
+          text-transform: uppercase;
+          letter-spacing: .21em;
+
+          font-size: 11px;
+          font-weight: 600;
+          line-height: 1.6;
+        }
+
+        .sk-hero small::before {
+          content: '';
+
+          width: 36px;
+          height: 2px;
+
+          flex-shrink: 0;
+
+          background: #6553ed;
+        }
+
+        .sk-hero h1 {
+          font-size: clamp(42px, 5.3vw, 64px);
+          font-weight: 650;
+
+          line-height: 1.15;
+          letter-spacing: -.043em;
+
+          margin: 18px 0 14px;
+
+          color: #161939;
+        }
+
+        .sk-hero h1 span,
+        .sk-cert-title span {
+          color: #583bea;
+        }
+
+        /* Illustration */
+
+        .sk-art {
+          position: relative;
+
+          width: 100%;
+          max-width: 490px;
+
+          height: auto;
+
+          justify-self: end;
+
+          overflow: visible;
+
+          color: #6053be;
+        }
+
+        /* Waves */
+
+        .sk-waves {
+          position: absolute;
+
+          bottom: 0;
+          left: 50%;
+
+          transform: translateX(-50%);
+
+          width: 100vw;
+          height: 95px;
+
+          pointer-events: none;
+        }
+
+        /* Skills grid */
+
+        .sk-grid {
+          position: relative;
+
+          display: grid;
+          grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1fr);
+
+          column-gap: 80px;
+
+          margin-top: 20px;
+        }
+
+        /* Center divider */
+
+        .sk-grid::before {
+          content: '';
+
+          position: absolute;
+
+          top: 24px;
+          bottom: 24px;
+          left: 50%;
+
+          width: 1px;
+
+          background: #e7e5f7;
+
+          pointer-events: none;
+        }
+
+        /* Skill items */
+
+        .sk-item {
+          display: grid;
+
+          grid-template-columns:
+            48px minmax(0, 1fr);
+
+          align-items: start;
+          gap: 18px;
+
+          min-width: 0;
+          min-height: 132px;
+
+          padding: 26px 0;
+
+          border-bottom: 1px solid #e9e9f5;
+        }
+
+        .sk-item:nth-last-child(-n+2) {
+          border-bottom: none;
+        }
+
+        /* Skill icons */
+
+        .sk-icon {
+          width: 48px;
+          height: 48px;
+
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          border-radius: 15px;
+
+          color: #6250df;
+          background: #f3f1ff;
+
+          border: 1px solid #ebe8ff;
+
+          transition:
+            transform .3s ease,
+            background .3s ease,
+            color .3s ease;
+        }
+
+        .sk-item:hover .sk-icon {
+          transform: translateY(-3px);
+
+          background: #eae7ff;
+          color: #4338ca;
+        }
+
+        /* Skill text */
+
+        .sk-content {
+          min-width: 0;
+        }
+
+        .sk-content h2 {
+          margin: 0 0 8px;
+
+          font-size: 17px;
+          font-weight: 600;
+
+          line-height: 1.4;
+          letter-spacing: -.025em;
+
+          color: #171d3b;
+
+          transition: color .3s ease;
+        }
+
+        .sk-item:hover h2 {
+          color: #5040ca;
+        }
+
+        .sk-lines {
+          display: flex;
+          flex-direction: column;
+
+          gap: 2px;
+        }
+
+        .sk-lines p {
+          margin: 0;
+
+          font-size: 14px;
+          font-weight: 400;
+
+          line-height: 1.8;
+          letter-spacing: -.005em;
+
+          color: #596079;
+
+          overflow-wrap: anywhere;
+        }
+
+        /* Certifications */
+
+        .sk-certifications {
+          margin-top: 56px;
+        }
+
+        .sk-cert-title {
+          margin: 0 0 25px;
+
+          font-size: clamp(23px, 2.5vw, 28px);
+          font-weight: 600;
+
+          line-height: 1.3;
+          letter-spacing: -.035em;
+
+          color: #161939;
+        }
+
+        .sk-cert-list {
+          border-top: 1px solid #e6e5f4;
+        }
+
+        /* Certificate rows */
+
+        .sk-cert-row {
+          display: grid;
+
+          grid-template-columns:
+            44px
+            minmax(0, 1fr)
+            95px
+            158px;
+
+          align-items: center;
+
+          column-gap: 24px;
+
+          min-height: 100px;
+
+          padding: 22px 0;
+
+          border-bottom: 1px solid #e9e9f5;
+        }
+
+        .sk-cert-row:last-child {
+          border-bottom: none;
+        }
+
+        /* Certificate icon */
+
+        .sk-cert-icon {
+          display: flex;
+
+          align-items: center;
+          justify-content: center;
+
+          width: 44px;
+          height: 44px;
+
+          color: #7060e5;
+
+          background: #f5f4ff;
+
+          border-radius: 50%;
+
+          transition:
+            transform .3s ease,
+            background .3s ease;
+        }
+
+        .sk-cert-row:hover .sk-cert-icon {
+          background: #ebe8ff;
+          transform: scale(1.05);
+        }
+
+        /* Certificate information */
+
+        .sk-cert-info {
+          min-width: 0;
+        }
+
+        .sk-cert-info h3 {
+          margin: 0;
+
+          font-size: 15px;
+          font-weight: 550;
+
+          line-height: 1.6;
+          letter-spacing: -.015em;
+
+          color: #17213d;
+
+          transition: color .3s ease;
+        }
+
+        .sk-cert-row:hover h3 {
+          color: #5040ca;
+        }
+
+        .sk-cert-info p {
+          margin: 4px 0 0;
+
+          font-size: 14px;
+          font-weight: 400;
+
+          line-height: 1.6;
+
+          color: #697087;
+        }
+
+        /* Certificate date */
+
+        .sk-date {
+          font-size: 13px;
+          font-weight: 400;
+
+          color: #697087;
+
+          text-align: center;
+          white-space: nowrap;
+
+          font-variant-numeric: tabular-nums;
+        }
+
+        /* Credential button */
+
+        .sk-link {
+          display: inline-flex;
+
+          align-items: center;
+          justify-content: center;
+
+          gap: 8px;
+
+          width: 158px;
+          max-width: 100%;
+          min-height: 44px;
+
+          padding: 10px 12px;
+
+          border: 1px solid #d5d0fa;
+          border-radius: 12px;
+
+          background: #ffffff;
+
+          color: #5141cc;
+
+          font-size: 13px;
+          font-weight: 500;
+
+          text-decoration: none;
+          white-space: nowrap;
+
+          box-shadow:
+            0 2px 5px rgba(79,70,229,.035);
+
+          transition:
+            transform .3s ease,
+            background .3s ease,
+            border-color .3s ease,
+            box-shadow .3s ease;
+        }
+
+        .sk-link svg {
+          color: #7866ed;
+
+          transition: transform .3s ease;
+        }
+
+        .sk-link:hover {
+          transform: translateY(-2px);
+
+          background: #f5f3ff;
+
+          border-color: #a99df5;
+
+          box-shadow:
+            0 5px 16px rgba(79,70,229,.09);
+        }
+
+        .sk-link:hover svg {
+          transform: translate(2px, -2px);
+        }
+
+        .sk-link:focus-visible {
+          outline: 2px solid #6553ed;
+          outline-offset: 4px;
+        }
+
+        /* Tablet */
+
+        @media (max-width: 1000px) {
+
+          .sk-grid {
+            column-gap: 48px;
+          }
+
+          .sk-item {
+            grid-template-columns:
+              44px minmax(0, 1fr);
+
+            gap: 14px;
+          }
+
+          .sk-icon {
+            width: 44px;
+            height: 44px;
+          }
+
+          .sk-content h2 {
+            font-size: 16px;
+          }
+
+          .sk-lines p {
+            font-size: 13px;
+          }
+
+          .sk-cert-row {
+            column-gap: 16px;
+          }
+
+        }
+
+        @media (max-width: 850px) {
+
+          .sk-heading {
+            padding-bottom: 49.5px;
+          }
+
+          .sk-grid {
+            grid-template-columns: 1fr;
+          }
+
+          .sk-grid::before {
+            display: none;
+          }
+
+          .sk-item {
+            min-height: auto;
+            padding: 23px 0;
+          }
+
+          .sk-item:nth-last-child(2) {
+            border-bottom: 1px solid #e9e9f5;
+          }
+
+          .sk-item:last-child {
+            border-bottom: none;
+          }
+
+          .sk-lines p {
+            font-size: 14px;
+          }
+
+          .sk-cert-row {
+            grid-template-columns:
+              40px
+              minmax(0, 1fr)
+              80px
+              145px;
+
+            column-gap: 14px;
+          }
+
+          .sk-link {
+            width: 145px;
+            font-size: 12px;
+          }
+
+        }
+
+        /* Mobile */
+
+        @media (max-width: 650px) {
+
+          .sk-wrap {
+            padding: 94px 0 38px;
+          }
+
+          .sk-hero {
+            grid-template-columns: 1fr;
+
+            padding-bottom: 30px;
+          }
+
+          .sk-heading {
+            padding-bottom: 0;
+          }
+
+          .sk-hero small {
+            font-size: 10px;
+            letter-spacing: .1em;
+          }
+
+          .sk-art {
+            justify-self: center;
+
+            max-width: 310px;
+
+            margin-top: 6px;
+          }
+
+          .sk-waves {
+            height: 56px;
+          }
+
+          .sk-grid {
+            margin-top: 12px;
+          }
+
+          .sk-item {
+            grid-template-columns:
+              42px minmax(0, 1fr);
+
+            gap: 14px;
+
+            padding: 21px 0;
+          }
+
+          .sk-icon {
+            width: 42px;
+            height: 42px;
+
+            border-radius: 13px;
+          }
+
+          .sk-icon svg {
+            width: 20px;
+            height: 20px;
+          }
+
+          .sk-content h2 {
+            font-size: 16px;
+
+            margin-bottom: 6px;
+          }
+
+          .sk-lines p {
+            font-size: 13px;
+
+            line-height: 1.8;
+          }
+
+          .sk-certifications {
+            margin-top: 36px;
+          }
+
+          .sk-cert-title {
+            margin-bottom: 20px;
+          }
+
+          .sk-cert-row {
+            grid-template-columns:
+              38px minmax(0, 1fr) auto;
+
+            grid-template-areas:
+              "icon info info"
+              ". date link";
+
+            align-items: center;
+
+            gap: 14px 12px;
+
+            padding: 22px 0;
+          }
+
+          .sk-cert-icon {
+            grid-area: icon;
+
+            align-self: start;
+
+            width: 38px;
+            height: 38px;
+          }
+
+          .sk-cert-icon svg {
+            width: 21px;
+            height: 21px;
+          }
+
+          .sk-cert-info {
+            grid-area: info;
+          }
+
+          .sk-cert-info h3 {
+            font-size: 14px;
+          }
+
+          .sk-cert-info p {
+            font-size: 13px;
+          }
+
+          .sk-date {
+            grid-area: date;
+
+            text-align: left;
+            font-size: 12px;
+          }
+
+          .sk-link {
+            grid-area: link;
+
+            width: 142px;
+            min-height: 42px;
+
+            font-size: 12px;
+          }
+
+        }
+
+        /* Small mobile screens */
+
+        @media (max-width: 350px) {
+
+          .sk-cert-row {
+            grid-template-columns:
+              36px minmax(0, 1fr);
+
+            grid-template-areas:
+              "icon info"
+              ". date"
+              ". link";
+          }
+
+          .sk-link {
+            justify-self: start;
+          }
+
+        }
+
+        /* Entrance animation */
+
+        @keyframes skEnter {
+
+          from {
+            opacity: 0;
+            transform: translateY(14px);
+          }
+
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+
+          .sk-hero {
+            animation:
+              skEnter .55s
+              ease-out backwards;
+          }
+
+          .sk-hero h1 {
+            animation:
+              skEnter .55s
+              .14s backwards;
+          }
+
+        }
+
+        /* Accessibility */
 
         @media (prefers-reduced-motion: reduce) {
-          .skills-page *,
-          .skills-page *::before,
-          .skills-page *::after {
+
+          .sk *,
+          .sk *::before,
+          .sk *::after {
             animation: none !important;
             transition: none !important;
           }
+
+          .sk-link:hover,
+          .sk-link:hover svg,
+          .sk-item:hover .sk-icon,
+          .sk-cert-row:hover .sk-cert-icon {
+            transform: none;
+          }
+
         }
+
       `}</style>
     </div>
   );
