@@ -75,8 +75,6 @@ function Notebook() {
 }
 
 function Example({ clip }: { clip: boolean }) {
-  const [choice, setChoice] = useState<number | null>(null);
-  const [answer, setAnswer] = useState(false);
   return (
     <div className="rn-demo">
       <Image src={photo} alt="Golden retriever running through a grassy field"
@@ -87,32 +85,17 @@ function Example({ clip }: { clip: boolean }) {
       <div className="rn-options">
         {clip ? (
           <>
-            {['A dog running', 'A cat sleeping'].map((text,i) => (
-              <button type="button" key={text} aria-pressed={choice === i}
-                onClick={() => setChoice(i)}>
-                {text}
-                {choice === i && (i === 0 ? <Check size={17} aria-hidden="true"/> : '×')}
-              </button>
-            ))}
-            <span className="rn-result" role="status">
-              {choice === null ? 'Pick a caption' : choice === 0 ? 'Correct match' : 'Try again'}
-            </span>
+            <div className="rn-highlight rn-match">
+              <span>A dog running<span className="sr-only"> (correct match)</span></span>
+              <Check size={17} aria-hidden="true"/>
+            </div>
+            <div>A cat sleeping</div>
+            <span className="rn-result" aria-hidden="true">Correct match</span>
           </>
         ) : (
           <>
             <div><small>Question</small>Where is the dog running?</div>
-            <button type="button" aria-expanded={answer} onClick={() => setAnswer(!answer)}>
-              {answer ? <span><small>Answer</small>
-                <span><span className="sr-only">In a grassy field.</span>
-                  {'In a grassy field.'.split(' ').map((word,i) => (
-                    <span key={i} aria-hidden="true" style={{whiteSpace:'nowrap'}}>
-                      {i > 0 && ' '}{word.split('').map((letter,j) => (
-                        <span className="rn-letter" key={j} style={{animationDelay: ([0,3,5,12][i]+j)*32+'ms'}}>{letter}</span>
-                      ))}
-                    </span>
-                  ))}
-                </span></span> : 'Show answer ↓'}
-            </button>
+            <div className="rn-highlight"><small>Answer</small>In a grassy field.</div>
           </>
         )}
       </div>
@@ -198,7 +181,7 @@ export default function ResearchPage() {
             </article>
           );
         })}
-        <p className="rn-caption">Interactive examples use preset answers. No model runs in your browser.</p>
+        <p className="rn-caption">Illustrative examples with preset answers.</p>
       </div>
       <style>{styles}</style>
     </div>
@@ -236,10 +219,10 @@ const styles = `
 .rn-demo img{width:100%;height:auto;border-radius:20px}
 .rn-demo>svg{width:100%;height:100%;max-height:172px}
 .rn-options{display:grid;gap:20px;position:relative}
-.rn-options>div,.rn-options button{background:#fff;border:1px solid #d4cbff;padding:13px;border-radius:14px;text-align:left;line-height:1.45;color:#242342;font-size:14px}
-.rn-options button{display:flex;align-items:center;justify-content:space-between}
+.rn-options>div{background:#fff;border:1px solid #d4cbff;padding:13px;border-radius:14px;text-align:left;line-height:1.45;color:#242342;font-size:14px}
+.rn-options .rn-match{display:flex;gap:4px;align-items:center;justify-content:space-between}
 .rn-options small{font-size:10px;margin-bottom:3px}
-.rn-options button[aria-pressed=true],.rn-options button[aria-expanded=true]{background:#eae7ff;border-color:#9384fc;color:#4033b0}
+.rn-options .rn-highlight{font-weight:550;background:#eae7ff;border-color:#9384fc;color:#4033b0}
 .rn-result{position:absolute;top:calc(100% + 6px);left:3px;color:#5d5a82;font-size:12px}
 .rn-panel{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .36s ease,opacity .28s}
 .rn-panel[aria-hidden=false]{grid-template-rows:1fr;opacity:1}
@@ -263,7 +246,7 @@ const styles = `
 .rn small{font-size:10px;letter-spacing:.1em}
 .rn article{border-radius:20px;padding:20px 16px}
 .rn-options{gap:10px}
-.rn-options>div,.rn-options button{font-size:12px;padding:9px}
+.rn-options>div{font-size:12px;padding:9px}
 .rn-options small{font-size:9px}
 .rn-demo{grid-template-columns:39% 9% 52%}
 .rn-demo img{border-radius:13px}
@@ -277,19 +260,18 @@ const styles = `
 .rn-hero p{animation:rnEnter .55s .24s backwards}
 .rn-waves{animation:rnFlow 15s ease-in-out infinite alternate}
 @keyframes rnFlow{to{transform:translate(-49%,4px)}}
-.rn article.rn-watch:not(.rn-visible):not(:focus-within){opacity:0}
-.rn article.rn-visible{animation:rnEnter .6s ease-out backwards}
+.rn article.rn-watch:not(.rn-visible):not(:focus-within) .rn-grid>div:first-child,.rn article.rn-watch:not(.rn-visible) .rn-demo{opacity:0}
+.rn article.rn-visible .rn-grid>div:first-child,.rn article.rn-visible .rn-demo img{animation:rnEnter .6s ease-out backwards}
 .rn-visible .rn-demo>svg path{stroke-dasharray:1;animation:rnDraw .85s .25s ease-out backwards}
-.rn-visible .rn-options>*{animation:rnEnter .45s .45s backwards}
-.rn-visible .rn-options>*:nth-child(2){animation-delay:.57s}
-.rn-letter{animation:rnLetter 1ms step-end backwards}
-@keyframes rnLetter{from{opacity:0}to{opacity:1}}
+.rn-visible .rn-options>div{animation:rnEnter .42s .48s ease-out backwards}
+.rn-visible .rn-options>div:nth-child(2){animation-delay:.7s}
+.rn-visible .rn-match svg,.rn-visible .rn-result{animation:rnEnter .32s .92s ease-out backwards}
 .rn-panel[aria-hidden=false] .rn-notes>div{animation:rnEnter .36s .08s backwards}
 .rn-panel[aria-hidden=false] .rn-notes>div:nth-child(even){animation-delay:.14s}
 .rn-demo img,.rn-actions svg{transition:transform .35s ease}
 .rn-demo img:hover{transform:scale(1.035)}
 .rn-actions a:hover svg{transform:translate(2px,-2px)}
-.rn-options button[aria-pressed=true] svg{animation:rnEnter .22s}
+
 .rn-line{stroke-dasharray:1;animation:rnDraw 1.4s ease-out backwards}
 @keyframes rnEnter{from{transform:translateY(10px);opacity:0}}
 @keyframes rnDraw{from{stroke-dashoffset:1}}
