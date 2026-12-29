@@ -10,6 +10,8 @@ import {
   Check,
 } from 'lucide-react';
 
+/* Research papers */
+
 const papers = [
   {
     name: 'CLIP',
@@ -27,7 +29,6 @@ const papers = [
       'The two captions here differ in both the animal and the action. What changes if we keep the dog and replace “running” with “sleeping”?',
     ],
   },
-
   {
     name: 'Flamingo',
     topic: 'Visual question answering',
@@ -53,7 +54,7 @@ const headings = [
   'My Thoughts',
 ];
 
-/* Research notebook illustration */
+/* Animated research notebook */
 
 function Notebook() {
   return (
@@ -107,14 +108,14 @@ function Notebook() {
         />
 
         <path
-          d="M7 68 45 39 61 51 84 23
-          117 58V81H7Z"
+          d="M7 68 45 39 61 51
+          84 23 117 58V81H7Z"
           fill="#e1dfff"
         />
 
         <path
-          d="M46 63 84 23 75 43 90 38
-          107 65 M7 71 Q56 50 117 70"
+          d="M46 63 84 23 75 43
+          90 38 107 65 M7 71 Q56 50 117 70"
         />
 
         {Array.from({ length: 8 }, (_, i) => (
@@ -169,7 +170,7 @@ function Notebook() {
         />
       ))}
 
-      {/* Animated book */}
+      {/* Book pages */}
 
       {[0, 1].map((side) => (
         <g
@@ -238,17 +239,17 @@ function Example({ clip }: { clip: boolean }) {
   return (
     <div className="rn-demo">
 
-      {/* Dog photograph */}
+      {/* Embedded dog photograph */}
 
       <Image
-        src="/images/research-dog.webp"
+        src={photo}
         alt="Golden retriever running through a grassy field"
         unoptimized
-        width={440}
-        height={440}
+        width={156}
+        height={156}
       />
 
-      {/* Connecting lines */}
+      {/* Animated connecting lines */}
 
       <svg
         viewBox="0 0 64 160"
@@ -263,8 +264,6 @@ function Example({ clip }: { clip: boolean }) {
           fill="none"
         />
       </svg>
-
-      {/* Captions and answers */}
 
       <div className="rn-options">
         {clip ? (
@@ -376,6 +375,7 @@ export default function ResearchPage() {
         {/* Page header */}
 
         <header className="rn-hero">
+
           <div>
             <small>Research notebook</small>
 
@@ -415,9 +415,10 @@ export default function ResearchPage() {
               />
             ))}
           </svg>
+
         </header>
 
-        {/* Paper notes */}
+        {/* Research papers */}
 
         <h2>Paper notes</h2>
 
@@ -449,9 +450,10 @@ export default function ResearchPage() {
 
                   <p>{paper.question}</p>
 
-                  {/* Paper actions */}
+                  {/* Paper buttons */}
 
                   <div className="rn-actions">
+
                     <button
                       type="button"
                       aria-expanded={active}
@@ -490,17 +492,19 @@ export default function ResearchPage() {
                         aria-hidden="true"
                       />
                     </a>
+
                   </div>
                 </div>
 
-                {/* Paper image */}
+                {/* Visual illustration */}
 
                 <Example
                   clip={paper.name === 'CLIP'}
                 />
+
               </div>
 
-              {/* Expandable notes */}
+              {/* Expandable research notes */}
 
               <div
                 id={paper.name}
@@ -523,6 +527,7 @@ export default function ResearchPage() {
                   </div>
                 </div>
               </div>
+
             </article>
           );
         })}
@@ -534,11 +539,12 @@ export default function ResearchPage() {
       </div>
 
       <style>{styles}</style>
+
     </div>
   );
 }
 
-/* Styles */
+/* Page styles */
 
 const styles = `
 
@@ -708,7 +714,7 @@ const styles = `
     margin-bottom: 12px;
   }
 
-  /* Buttons */
+  /* Paper buttons */
 
   .rn-actions {
     display: flex;
@@ -785,8 +791,13 @@ const styles = `
   }
 
   .rn-demo img {
+    display: block;
+
     width: 100%;
     height: auto;
+
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
 
     border-radius: 20px;
   }
@@ -861,7 +872,7 @@ const styles = `
     font-size: 12px;
   }
 
-  /* Expandable notes */
+  /* Expandable research notes */
 
   .rn-panel {
     display: grid;
@@ -943,7 +954,7 @@ const styles = `
 
   }
 
-  /* Mobile */
+  /* Mobile layout */
 
   @media (max-width: 650px) {
 
@@ -981,11 +992,8 @@ const styles = `
       padding: 20px 16px;
     }
 
-    /* Mobile card layout */
-
     .rn-grid {
       grid-template-columns: minmax(0, 1fr);
-
       row-gap: 0;
     }
 
@@ -993,7 +1001,7 @@ const styles = `
       display: contents;
     }
 
-    /* Image below the question */
+    /* Image below paper description */
 
     .rn-grid > .rn-demo {
       order: 1;
@@ -1008,8 +1016,6 @@ const styles = `
     .rn-demo img {
       border-radius: 13px;
     }
-
-    /* Visual captions */
 
     .rn-options {
       gap: 10px;
@@ -1033,7 +1039,7 @@ const styles = `
       line-height: 1.4;
     }
 
-    /* Buttons below the image */
+    /* Buttons below photograph */
 
     .rn-grid .rn-actions {
       order: 2;
@@ -1045,7 +1051,7 @@ const styles = `
 
       flex-wrap: wrap;
 
-      gap: 12px;
+      gap: 14px 10px;
 
       margin-top: 20px;
       margin-bottom: 0;
@@ -1056,12 +1062,12 @@ const styles = `
     }
 
     .rn-actions button {
-      padding: 10px 13px;
+      padding: 10px;
     }
 
   }
 
-  /* Animations */
+  /* Entrance animations */
 
   @media (prefers-reduced-motion: no-preference) {
 
@@ -1095,8 +1101,6 @@ const styles = `
       }
     }
 
-    /* Card entrance */
-
     .rn article.rn-watch:not(.rn-visible):not(:focus-within)
     .rn-grid {
       opacity: 0;
@@ -1119,7 +1123,7 @@ const styles = `
         ease-out backwards;
     }
 
-    /* Caption entrance */
+    /* Caption animation */
 
     .rn-visible .rn-options > div {
       animation:
@@ -1138,7 +1142,7 @@ const styles = `
         ease-out backwards;
     }
 
-    /* Notes entrance */
+    /* Notes animation */
 
     .rn-panel[aria-hidden=false]
     .rn-notes > div {
@@ -1166,7 +1170,7 @@ const styles = `
       transform: translate(2px, -2px);
     }
 
-    /* Notebook drawing */
+    /* Animated notebook */
 
     .rn-line {
       stroke-dasharray: 1;
@@ -1191,7 +1195,7 @@ const styles = `
 
   }
 
-  /* Mobile entrance animation */
+  /* Mobile animations */
 
   @media (max-width: 650px)
   and (prefers-reduced-motion: no-preference) {
@@ -1226,3 +1230,57 @@ const styles = `
   }
 
 `;
+
+/* Embedded photograph — keep this section */
+
+const photo = 'data:image/webp;base64,' + `
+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
+`.replace(/\s/g, '');
