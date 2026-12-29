@@ -529,90 +529,23 @@ export default function EducationPage() {
         inset-0 -z-10"
       />
 
-      <div
-        className="relative mx-auto
-        w-full max-w-[1100px]
-        px-6 sm:px-10 lg:px-14"
-      >
-        {/* Page heading */}
-
-        <header
-          className="relative grid
-          items-center gap-2
-          pt-[105px] pb-5
-          sm:pt-[120px]
-          md:grid-cols-[0.85fr_1.15fr]
-          md:gap-8 md:pt-[132px]
-          md:pb-7"
-        >
-          <div className="relative z-10">
-
-            {/* Small heading */}
-
-            <div
-              className="mb-4 flex
-              items-center gap-3"
-            >
-              <span
-                aria-hidden="true"
-                className="edu-heading-line
-                h-[2px] w-8 rounded-full
-                bg-indigo-500"
-              />
-
-              <span
-                className="edu-reveal
-                text-[10px] font-semibold
-                uppercase tracking-[0.22em]
-                text-indigo-600
-                sm:text-[11px]"
-                style={{ animationDelay: '0.32s' }}
-              >
+      <div className="edu-wrap">
+        <header className="edu-hero">
+          <div className="edu-intro">
+            <small>
+              <span aria-hidden="true" className="edu-heading-line" />
+              <span className="edu-reveal" style={{ animationDelay: '0.32s' }}>
                 Academic Background
               </span>
-            </div>
-
-            {/* Main title */}
-
-            <h1
-              className="edu-reveal
-              text-[36px] font-semibold
-              leading-[1.12]
-              tracking-[-0.045em]
-              text-[#17213d]
-              sm:text-[42px]
-              lg:text-[48px]"
-              style={{ animationDelay: '0.42s' }}
-            >
-              Education
-              <span className="text-indigo-600">
-                .
-              </span>
+            </small>
+            <h1 className="edu-reveal" style={{ animationDelay: '0.42s' }}>
+              Education<span>.</span>
             </h1>
           </div>
-
-          {/* University illustration */}
-
-          <div
-            className="relative z-10
-            mx-auto flex w-full
-            max-w-[340px] justify-center
-            sm:max-w-[400px]
-            md:max-w-none
-            md:justify-end"
-          >
+          <div className="edu-art">
             <UniversityIllustration />
           </div>
-
-          {/* Decorative waves */}
-
-          <div
-            aria-hidden="true"
-            className="pointer-events-none
-            absolute bottom-0 left-1/2
-            -z-10 h-full w-screen
-            -translate-x-1/2"
-          >
+          <div aria-hidden="true" className="edu-wave-wrap">
             <AcademicWaves id="eduTopWave" />
           </div>
         </header>
@@ -956,6 +889,71 @@ export default function EducationPage() {
       <style>{`
         .edu-page {
           --edu-ease: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .edu-wrap {
+          width: min(1040px, 90%);
+          margin-inline: auto;
+          padding-top: 118px;
+        }
+        .edu-hero {
+          position: relative;
+          display: grid;
+          grid-template-columns: 41% 59%;
+          align-items: center;
+          padding: 0 2% 54px;
+        }
+        .edu-intro small {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          color: #5441cc;
+          text-transform: uppercase;
+          letter-spacing: .21em;
+          font-size: 11px;
+          font-weight: 600;
+          line-height: 1.6;
+        }
+        .edu-intro .edu-heading-line {
+          flex: 0 0 36px;
+          height: 2px;
+          background: #6553ed;
+        }
+        .edu-intro h1 {
+          color: #161939;
+          font-size: clamp(42px, 5.3vw, 64px);
+          font-weight: 650;
+          line-height: 1.15;
+          letter-spacing: -.043em;
+          margin: 18px 0 14px;
+        }
+        .edu-intro h1 span { color: #583bea; }
+        /* Match the Articles illustration row without stretching the gate. */
+        .edu-art {
+          display: grid;
+          place-items: center end;
+          aspect-ratio: 855.5 / 363.63;
+          width: 100%;
+        }
+        .edu-art .edu-architecture { width: 95%; }
+        .edu-wave-wrap {
+          position: absolute;
+          left: 50%;
+          bottom: 0;
+          transform: translateX(-50%);
+          width: 100vw;
+          height: 95px;
+          pointer-events: none;
+          z-index: -1;
+        }
+        .edu-wave-wrap .edu-waves { height: 100%; }
+        @media (max-width: 650px) {
+          .edu-wrap { padding-top: 94px; }
+          .edu-hero { grid-template-columns: 1fr; gap: 12px; padding-bottom: 36px; }
+          .edu-intro small { font-size: 10px; letter-spacing: .1em; }
+          .edu-art { aspect-ratio: auto; max-width: 390px; justify-self: center; place-items: center; }
+          .edu-art .edu-architecture { width: 100%; }
+          .edu-wave-wrap { height: 56px; }
         }
 
         /* Glass background */
