@@ -1,8 +1,29 @@
 import type { Metadata } from 'next';
 
+const title = 'Skills — Zahra Hajizadeh';
+
+const description =
+  'Technical skills and selected certifications of Zahra Hajizadeh in Machine Learning, Deep Learning, Computer Vision, NLP, Large Language Models, Python, PyTorch, and Retrieval-Augmented Generation (RAG).';
+
 export const metadata: Metadata = {
-  title: { absolute: 'Skills — Zahra Hajizadeh' },
-  description: 'Technical skills and selected certifications of Zahra Hajizadeh in machine learning, deep learning, computer vision and NLP.',
+  title: { absolute: title },
+  description,
+  alternates: {
+    canonical: '/skills/',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    siteName: 'Zahra Hajizadeh',
+    title,
+    description,
+    url: '/skills/',
+  },
+  twitter: {
+    card: 'summary',
+    title,
+    description,
+  },
 };
 
 import {
