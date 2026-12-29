@@ -1,5 +1,3 @@
-'use client';
-
 import Link from 'next/link';
 import { Caveat } from 'next/font/google';
 
@@ -38,16 +36,6 @@ const socialLinks = [
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      ).matches
-        ? 'auto'
-        : 'smooth',
-    });
-  };
 
   return (
     <footer
@@ -171,7 +159,7 @@ export function Footer() {
           >
             <span
               className={`${signatureFont.className}
-              block whitespace-nowrap
+              block text-center
               text-[30px] leading-[1.12]
               text-[#19234d]
               transition-colors duration-300
@@ -185,7 +173,7 @@ export function Footer() {
 
             <span
               className="mt-1
-              whitespace-nowrap
+              text-center
               text-[9px] font-medium
               uppercase leading-[1.4]
               tracking-[0.23em]
@@ -200,7 +188,7 @@ export function Footer() {
 
           <div
             className="flex items-center
-            justify-center gap-2.5
+            justify-center gap-2.5 flex-wrap
             sm:gap-3"
           >
             {socialLinks.map((item) => {
@@ -212,10 +200,10 @@ export function Footer() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={item.label}
+                  aria-label={`${item.label} (opens in a new tab)`}
                   title={item.label}
                   className="group
-                  inline-flex h-[40px] w-[40px]
+                  inline-flex h-[44px] w-[44px]
                   shrink-0 items-center
                   justify-center
                   rounded-full
@@ -260,13 +248,12 @@ export function Footer() {
 
             {/* Back to top */}
 
-            <button
-              type="button"
-              onClick={scrollToTop}
+            <a
+              href="#"
               aria-label="Back to top"
               title="Back to top"
               className="group
-              inline-flex h-[40px] w-[40px]
+              inline-flex h-[44px] w-[44px]
               shrink-0 items-center
               justify-center
               rounded-full
@@ -295,7 +282,7 @@ export function Footer() {
                 duration-300
                 motion-safe:group-hover:-translate-y-0.5"
               />
-            </button>
+            </a>
           </div>
         </div>
 
@@ -315,7 +302,7 @@ export function Footer() {
         <div
           className="flex flex-wrap
           items-center justify-between
-          gap-x-3 gap-y-1
+          zh-footer-credit gap-x-3 gap-y-1
           py-[10px]
           md:py-[11px]"
         >
@@ -413,8 +400,7 @@ export function Footer() {
         }
 
         @media (max-width: 340px) {
-          .zh-footer > div:last-of-type
-          > div:last-child {
+          .zh-footer .zh-footer-credit {
             justify-content: center;
           }
         }
@@ -427,6 +413,7 @@ export function Footer() {
           .zh-footer *::after {
             animation: none !important;
             transition: none !important;
+            scroll-behavior: auto !important;
           }
         }
       `}</style>
