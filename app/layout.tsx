@@ -1,3 +1,4 @@
+
 import './globals.css';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
@@ -10,6 +11,12 @@ const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
 });
+
+const siteUrl = 'https://zahrahajizade.github.io';
+const siteName = 'Zahra Hajizadeh';
+
+const siteDescription =
+  'Academic portfolio of Zahra Hajizadeh, M.Sc. student in Artificial Intelligence at the University of Kashan, with research interests in Vision-Language Models, Multimodal Learning, Computer Vision, and Large Language Models.';
 
 const favicon = `data:image/svg+xml,${encodeURIComponent(`
   <svg
@@ -58,10 +65,68 @@ const favicon = `data:image/svg+xml,${encodeURIComponent(`
 `)}`;
 
 export const metadata: Metadata = {
-  title: 'Zahra Hajizadeh — Artificial Intelligence',
+  metadataBase: new URL(siteUrl),
 
-  description:
-    'Academic portfolio of Zahra Hajizadeh, M.Sc. Student in Artificial Intelligence at the University of Kashan.',
+  title: {
+    default: 'Zahra Hajizadeh — Artificial Intelligence',
+    template: '%s — Zahra Hajizadeh',
+  },
+
+  description: siteDescription,
+
+  applicationName: siteName,
+
+  authors: [
+    {
+      name: siteName,
+      url: siteUrl,
+    },
+  ],
+
+  creator: siteName,
+
+  publisher: siteName,
+
+  keywords: [
+    'Zahra Hajizadeh',
+    'Artificial Intelligence',
+    'Vision-Language Models',
+    'VLM',
+    'Multimodal Learning',
+    'Computer Vision',
+    'Large Language Models',
+    'LLM',
+    'Deep Learning',
+    'Machine Learning',
+    'University of Kashan',
+    'Academic Portfolio',
+  ],
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
+
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    siteName,
+    title: 'Zahra Hajizadeh — Artificial Intelligence',
+    description: siteDescription,
+  },
+
+  twitter: {
+    card: 'summary',
+    title: 'Zahra Hajizadeh — Artificial Intelligence',
+    description: siteDescription,
+  },
 
   icons: {
     icon: [
@@ -73,6 +138,68 @@ export const metadata: Metadata = {
   },
 };
 
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+
+  '@id': `${siteUrl}/#person`,
+
+  name: 'Zahra Hajizadeh',
+
+  url: `${siteUrl}/`,
+
+  image: `${siteUrl}/images/profile.webp`,
+
+  description: siteDescription,
+
+  jobTitle: 'M.Sc. Student in Artificial Intelligence',
+
+  affiliation: {
+    '@type': 'CollegeOrUniversity',
+    name: 'University of Kashan',
+  },
+
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Yasouj University',
+  },
+
+  knowsAbout: [
+    'Artificial Intelligence',
+    'Vision-Language Models',
+    'Multimodal Learning',
+    'Computer Vision',
+    'Large Language Models',
+    'Natural Language Processing',
+    'Deep Learning',
+    'Machine Learning',
+  ],
+
+  sameAs: [
+    'https://github.com/zahrahajizade',
+    'https://www.linkedin.com/in/zahra-hajizadeh-67b819274/',
+  ],
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+
+  '@id': `${siteUrl}/#website`,
+
+  url: `${siteUrl}/`,
+
+  name: siteName,
+
+  description: siteDescription,
+
+  inLanguage: 'en',
+
+  publisher: {
+    '@id': `${siteUrl}/#person`,
+  },
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -81,6 +208,27 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.className} bg-[#fafbff]`}>
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personSchema).replace(
+              /</g,
+              '\\u003c'
+            ),
+          }}
+        />
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(websiteSchema).replace(
+              /</g,
+              '\\u003c'
+            ),
+          }}
+        />
+
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
