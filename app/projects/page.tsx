@@ -110,7 +110,8 @@ function LaptopIllustration() {
       className="zp-illustration"
       aria-hidden="true"
     >
-      {/* Background glow */}
+
+      {/* Soft glow */}
 
       <div className="zp-glow" />
 
@@ -269,8 +270,7 @@ function LaptopIllustration() {
                 (_, i) => (
                   <path
                     key={i}
-                    d={`M12 ${10 + i * 6}
-                    H428`}
+                    d={`M12 ${10 + i * 6} H428`}
                     stroke="#a5b4fc"
                     strokeWidth="0.5"
                     opacity="0.22"
@@ -387,8 +387,7 @@ function LaptopIllustration() {
                     (_, i) => (
                       <path
                         key={i}
-                        d={`M${x} ${30 + i * 5}
-                        h5`}
+                        d={`M${x} ${30 + i * 5} h5`}
                         stroke="#9185d2"
                         strokeWidth="1"
                       />
@@ -417,11 +416,11 @@ function LaptopIllustration() {
 
           </div>
 
-          {/* Animated screen hinge */}
+          {/* Animated laptop lid */}
 
           <div className="zp-lid">
 
-            {/* Back of the laptop */}
+            {/* Back of the screen */}
 
             <div className="zp-lid-back">
               <svg
@@ -444,8 +443,7 @@ function LaptopIllustration() {
                   (_, i) => (
                     <path
                       key={i}
-                      d={`M15 ${12 + i * 7}
-                      H425`}
+                      d={`M15 ${12 + i * 7} H425`}
                       stroke="#a5b4fc"
                       strokeWidth="0.6"
                       opacity="0.25"
@@ -540,7 +538,7 @@ function LaptopIllustration() {
                   fill="#a5b4fc"
                 />
 
-                {/* Editor window */}
+                {/* Code editor */}
 
                 <g className="zp-editor">
 
@@ -636,7 +634,7 @@ function LaptopIllustration() {
                     </g>
                   ))}
 
-                  {/* Typing cursor */}
+                  {/* Cursor */}
 
                   <rect
                     className="zp-cursor"
@@ -647,7 +645,7 @@ function LaptopIllustration() {
                     fill="#e0e7ff"
                   />
 
-                  {/* Editor scrollbar */}
+                  {/* Scrollbar */}
 
                   <rect
                     x="419"
@@ -657,6 +655,7 @@ function LaptopIllustration() {
                     rx="1"
                     fill="#69629d"
                   />
+
                 </g>
 
                 {/* Bottom bezel */}
@@ -677,7 +676,7 @@ function LaptopIllustration() {
   );
 }
 
-/* Decorative background waves */
+/* Decorative waves */
 
 function ProjectWaves() {
   return (
@@ -753,7 +752,11 @@ export default function ProjectsPage() {
 
           </div>
 
+          {/* Laptop illustration */}
+
           <LaptopIllustration />
+
+          {/* Animated waves */}
 
           <ProjectWaves />
 
@@ -841,14 +844,11 @@ export default function ProjectsPage() {
                 </a>
 
               </div>
-
             </article>
           ))}
         </section>
 
       </div>
-
-      {/* Page styles and animations */}
 
       <style>{`
         .zp {
@@ -870,32 +870,44 @@ export default function ProjectsPage() {
             );
         }
 
-        /* Same container as Research */
+        /* Page container */
 
         .zp-wrap {
-          width: min(1040px, 90%);
+          width: min(86%, 1160px);
           margin: auto;
-          padding: 118px 0 70px;
+
+          padding:
+            clamp(112px, 9vw, 142px)
+            0
+            60px;
         }
 
-        /* Header layout */
+        /* Updated header alignment */
 
         .zp-hero {
           position: relative;
 
           display: grid;
-          grid-template-columns: 41% 59%;
-          align-items: center;
 
-          padding: 0 2% 54px;
+          grid-template-columns:
+            35% 65%;
+
+          align-items: start;
+
+          padding: 0 0 55px;
         }
+
+        /* Independent title positioning */
 
         .zp-intro {
           position: relative;
           z-index: 2;
+
+          padding-left: 3%;
+          padding-top: clamp(40px, 7vw, 95px);
         }
 
-        /* Same heading typography */
+        /* Header typography */
 
         .zp small {
           display: block;
@@ -924,6 +936,8 @@ export default function ProjectsPage() {
           width: 36px;
           height: 2px;
 
+          flex-shrink: 0;
+
           background: #6553ed;
           border-radius: 999px;
 
@@ -938,6 +952,7 @@ export default function ProjectsPage() {
           letter-spacing: -0.043em;
 
           color: #161939;
+
           margin: 18px 0 14px;
         }
 
@@ -945,16 +960,20 @@ export default function ProjectsPage() {
           color: #583bea;
         }
 
-        /* Laptop illustration */
+        /* Updated laptop position */
 
         .zp-illustration {
           position: relative;
 
           width: 100%;
-          max-width: 520px;
+          max-width: 440px;
+
           aspect-ratio: 1.6;
 
           justify-self: end;
+
+          margin-top: 40px;
+          margin-right: 4%;
 
           pointer-events: none;
         }
@@ -1001,7 +1020,6 @@ export default function ProjectsPage() {
             rgba(99, 102, 241, 0.16);
 
           border-radius: 50%;
-
           filter: blur(15px);
 
           transform: rotate(7deg);
@@ -1097,6 +1115,7 @@ export default function ProjectsPage() {
         .zp-lid-back svg,
         .zp-display {
           display: block;
+
           width: 100%;
           height: 100%;
         }
@@ -1109,7 +1128,7 @@ export default function ProjectsPage() {
           opacity: 0;
         }
 
-        /* Decorative waves */
+        /* Background waves */
 
         .zp-waves {
           position: absolute;
@@ -1129,7 +1148,7 @@ export default function ProjectsPage() {
         /* Projects section */
 
         .zp-projects {
-          margin-top: 20px;
+          margin-top: 12px;
         }
 
         .zp-project {
@@ -1138,13 +1157,12 @@ export default function ProjectsPage() {
           display: grid;
 
           grid-template-columns:
-            minmax(0, 1fr) 285px;
+            minmax(0, 1fr) 300px;
 
           align-items: center;
-
           gap: 50px;
 
-          padding: 36px 0;
+          padding: 32px 0;
 
           border-bottom:
             1px solid #e0e3f2;
@@ -1158,7 +1176,7 @@ export default function ProjectsPage() {
           min-width: 0;
         }
 
-        /* Project category */
+        /* Category */
 
         .zp-category {
           color: #5441cc;
@@ -1186,10 +1204,11 @@ export default function ProjectsPage() {
           line-height: 1.4;
 
           color: #161939;
+
           text-wrap: balance;
         }
 
-        /* Project date */
+        /* Date */
 
         .zp-date {
           margin-top: 8px;
@@ -1200,7 +1219,7 @@ export default function ProjectsPage() {
           color: #71768c;
         }
 
-        /* Project description */
+        /* Description */
 
         .zp-project p {
           max-width: 650px;
@@ -1215,7 +1234,7 @@ export default function ProjectsPage() {
           color: #525972;
         }
 
-        /* Project actions */
+        /* Technologies and repository */
 
         .zp-actions {
           display: flex;
@@ -1226,8 +1245,6 @@ export default function ProjectsPage() {
 
           gap: 22px;
         }
-
-        /* Technology tags */
 
         .zp-technologies {
           display: flex;
@@ -1250,7 +1267,7 @@ export default function ProjectsPage() {
           align-items: center;
           justify-content: center;
 
-          padding: 5px 12px;
+          padding: 5px 11px;
 
           border: 1px solid #e5e3fc;
           border-radius: 9px;
@@ -1333,18 +1350,34 @@ export default function ProjectsPage() {
           outline-offset: 4px;
         }
 
-        /* Tablet */
+        /* Tablet and medium desktops */
 
-        @media (max-width: 900px) {
-          .zp-project {
-            grid-template-columns:
-              minmax(0, 1fr) 220px;
-
-            gap: 30px;
+        @media (max-width: 980px) {
+          .zp-wrap {
+            width: 91%;
           }
 
           .zp-hero {
-            grid-template-columns: 40% 60%;
+            grid-template-columns: 35% 65%;
+          }
+
+          .zp-intro {
+            padding-top: 45px;
+            padding-left: 3.65%;
+          }
+
+          .zp-illustration {
+            max-width: 390px;
+
+            margin-top: 38px;
+            margin-right: 0;
+          }
+
+          .zp-project {
+            grid-template-columns:
+              minmax(0, 1fr) 225px;
+
+            gap: 30px;
           }
 
           .zp-project p {
@@ -1359,8 +1392,9 @@ export default function ProjectsPage() {
 
         /* Mobile */
 
-        @media (max-width: 650px) {
+        @media (max-width: 700px) {
           .zp-wrap {
+            width: 90%;
             padding: 94px 0 38px;
           }
 
@@ -1369,7 +1403,11 @@ export default function ProjectsPage() {
 
             gap: 17px;
 
-            padding-bottom: 35px;
+            padding: 0 2% 35px;
+          }
+
+          .zp-intro {
+            padding: 0;
           }
 
           .zp small {
@@ -1381,7 +1419,10 @@ export default function ProjectsPage() {
             justify-self: center;
 
             width: 100%;
-            max-width: 390px;
+            max-width: 350px;
+
+            margin-top: 25px;
+            margin-right: 0;
           }
 
           .zp-waves {
@@ -1473,7 +1514,7 @@ export default function ProjectsPage() {
               ease-out 0.15s backwards;
           }
 
-          /* Laptop opening */
+          /* Opening laptop */
 
           .zp-lid {
             animation:
@@ -1510,7 +1551,7 @@ export default function ProjectsPage() {
               ease-out 0.95s backwards;
           }
 
-          /* Code appearance */
+          /* Animated code */
 
           .zp-code-line {
             animation-name: zpTypeCode;
@@ -1588,7 +1629,7 @@ export default function ProjectsPage() {
             animation-fill-mode: backwards;
           }
 
-          /* Background waves */
+          /* Wave movement */
 
           .zp-waves {
             animation:
@@ -1641,7 +1682,7 @@ export default function ProjectsPage() {
           }
         }
 
-        /* Reduced motion accessibility */
+        /* Accessibility */
 
         @media (prefers-reduced-motion: reduce) {
           .zp *,
