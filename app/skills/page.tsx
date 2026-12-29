@@ -1,6 +1,9 @@
-'use client';
+import type { Metadata } from 'next';
 
-import { motion, useReducedMotion } from 'framer-motion';
+export const metadata: Metadata = {
+  title: { absolute: 'Skills — Zahra Hajizadeh' },
+  description: 'Technical skills and selected certifications of Zahra Hajizadeh in machine learning, deep learning, computer vision and NLP.',
+};
 
 import {
   Brain,
@@ -73,13 +76,6 @@ const certifications = [
   },
   {
     title:
-      'Supervised Machine Learning: Regression and Classification',
-    institution: 'Stanford University',
-    date: 'Jul 2025',
-    href: 'https://www.coursera.org/account/accomplishments/records/KC873DNXCYHU',
-  },
-  {
-    title:
       'Mathematics for Machine Learning: Linear Algebra',
     institution: 'Imperial College London',
     date: 'Sep 2025',
@@ -91,12 +87,18 @@ const certifications = [
     date: 'Aug 2025',
     href: 'https://www.coursera.org/account/accomplishments/records/K2189Q89DQWX',
   },
+  {
+    title:
+      'Supervised Machine Learning: Regression and Classification',
+    institution: 'Stanford University',
+    date: 'Jul 2025',
+    href: 'https://www.coursera.org/account/accomplishments/records/KC873DNXCYHU',
+  },
 ];
 
 /* Skills illustration */
 
 function SkillsIllustration() {
-  const reduceMotion = useReducedMotion();
 
   return (
     <svg
@@ -214,19 +216,7 @@ function SkillsIllustration() {
 
         {/* Bottom layer */}
 
-        <motion.g
-          initial={
-            reduceMotion
-              ? false
-              : { opacity: 0, y: 18 }
-          }
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: 0.8,
-            delay: 0.25,
-            ease: 'easeOut',
-          }}
-        >
+        <g className="sk-layer-bottom">
           <path
             d="M105 186
                L220 132
@@ -278,23 +268,11 @@ function SkillsIllustration() {
               strokeLinecap="round"
             />
           ))}
-        </motion.g>
+        </g>
 
         {/* Middle layer */}
 
-        <motion.g
-          initial={
-            reduceMotion
-              ? false
-              : { opacity: 0, y: 24 }
-          }
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: 0.85,
-            delay: 0.45,
-            ease: 'easeOut',
-          }}
-        >
+        <g className="sk-layer-middle">
           <path
             d="M105 133
                L220 79
@@ -365,36 +343,12 @@ function SkillsIllustration() {
               />
             ))
           )}
-        </motion.g>
+        </g>
 
         {/* Top floating layer */}
 
-        <motion.g
-          initial={
-            reduceMotion
-              ? false
-              : { opacity: 0, y: 28 }
-          }
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: 0.9,
-            delay: 0.65,
-            ease: 'easeOut',
-          }}
-        >
-          <motion.g
-            animate={
-              reduceMotion
-                ? {}
-                : { y: [0, -6, 0] }
-            }
-            transition={{
-              duration: 5,
-              delay: 1.6,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
-          >
+        <g className="sk-layer-top">
+          <g className="sk-layer-float">
             <path
               d="M105 80
                  L220 26
@@ -435,7 +389,7 @@ function SkillsIllustration() {
 
             {/* Code symbol */}
 
-            <motion.path
+            <path
               d="M201 68 L173 81 L201 94
                  M259 68 L287 81 L259 94
                  M241 57 L219 105"
@@ -443,20 +397,10 @@ function SkillsIllustration() {
               strokeWidth="5"
               strokeLinecap="round"
               strokeLinejoin="round"
-              initial={
-                reduceMotion
-                  ? false
-                  : { pathLength: 0 }
-              }
-              animate={{ pathLength: 1 }}
-              transition={{
-                duration: 1,
-                delay: 1.15,
-                ease: 'easeInOut',
-              }}
+              className="sk-code-symbol"
             />
-          </motion.g>
-        </motion.g>
+          </g>
+        </g>
 
         {/* Decorative stars */}
 
@@ -466,20 +410,7 @@ function SkillsIllustration() {
           { x: 402, y: 197, size: 6 },
           { x: 148, y: 239, size: 5 },
         ].map((star, index) => (
-          <motion.g
-            key={index}
-            animate={
-              reduceMotion
-                ? {}
-                : { opacity: [0.35, 1, 0.35] }
-            }
-            transition={{
-              duration: 3,
-              delay: index * 0.6,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
-          >
+          <g className="sk-star" key={index}>
             <path
               d={`M ${star.x} ${star.y - star.size}
                   Q ${star.x + 1} ${star.y - 1}
@@ -492,7 +423,7 @@ function SkillsIllustration() {
                     ${star.x} ${star.y - star.size}`}
               fill="#8b5cf6"
             />
-          </motion.g>
+          </g>
         ))}
 
         {/* Orbital dots */}
@@ -521,7 +452,6 @@ function SkillsIllustration() {
 /* Main page */
 
 export default function SkillsPage() {
-  const reduceMotion = useReducedMotion();
 
   return (
     <div className="sk" lang="en" dir="ltr">
@@ -574,31 +504,13 @@ export default function SkillsPage() {
           className="sk-grid"
           aria-label="Technical skills"
         >
-          {skills.map((skill, index) => {
+          {skills.map((skill) => {
             const Icon = skill.icon;
 
             return (
-              <motion.article
+              <article
                 key={skill.title}
                 className="sk-item"
-                initial={
-                  reduceMotion
-                    ? false
-                    : { opacity: 0, y: 14 }
-                }
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                viewport={{
-                  once: true,
-                  amount: 0.15,
-                }}
-                transition={{
-                  duration: 0.6,
-                  delay: (index % 2) * 0.12,
-                  ease: 'easeOut',
-                }}
               >
                 <div className="sk-icon">
                   <Icon
@@ -617,7 +529,7 @@ export default function SkillsPage() {
                     ))}
                   </div>
                 </div>
-              </motion.article>
+              </article>
             );
           })}
         </section>
@@ -628,53 +540,21 @@ export default function SkillsPage() {
           className="sk-certifications"
           aria-labelledby="sk-cert-title"
         >
-          <motion.h2
+          <h2
             id="sk-cert-title"
             className="sk-cert-title"
-            initial={
-              reduceMotion
-                ? false
-                : { opacity: 0, y: 14 }
-            }
-            whileInView={{
-              opacity: 1,
-              y: 0,
-            }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 0.65,
-              ease: 'easeOut',
-            }}
-          >
+              >
             Selected certifications<span>.</span>
-          </motion.h2>
+          </h2>
 
           <div className="sk-cert-list">
 
             {certifications.map(
-              (certificate, index) => (
-                <motion.article
+              (certificate) => (
+                <article
                   key={certificate.title}
                   className="sk-cert-row"
-                  initial={
-                    reduceMotion
-                      ? false
-                      : { opacity: 0, y: 12 }
-                  }
-                  whileInView={{
-                    opacity: 1,
-                    y: 0,
-                  }}
-                  viewport={{
-                    once: true,
-                    amount: 0.15,
-                  }}
-                  transition={{
-                    duration: 0.55,
-                    delay: index * 0.06,
-                    ease: 'easeOut',
-                  }}
-                >
+              >
                   {/* Certificate icon */}
 
                   <div className="sk-cert-icon">
@@ -716,7 +596,7 @@ export default function SkillsPage() {
                     />
                   </a>
 
-                </motion.article>
+                </article>
               )
             )}
 
@@ -743,6 +623,7 @@ export default function SkillsPage() {
               #ffffff 40%
             );
 
+          overflow: hidden;
           overflow: clip;
         }
 
@@ -760,7 +641,7 @@ export default function SkillsPage() {
           position: relative;
 
           display: grid;
-          grid-template-columns: 44% 56%;
+          grid-template-columns: minmax(0, 44%) minmax(0, 56%);
 
           align-items: center;
 
@@ -773,7 +654,8 @@ export default function SkillsPage() {
           position: relative;
           z-index: 2;
 
-          padding-bottom: 56.1px;
+          font-size: 17px;
+          padding-bottom: 3.3em;
         }
 
         .sk-hero small {
@@ -1074,6 +956,7 @@ export default function SkillsPage() {
           letter-spacing: -.015em;
 
           color: #17213d;
+          overflow-wrap: anywhere;
 
           transition: color .3s ease;
         }
@@ -1209,7 +1092,7 @@ export default function SkillsPage() {
         @media (max-width: 850px) {
 
           .sk-heading {
-            padding-bottom: 49.5px;
+            font-size: 15px;
           }
 
           .sk-grid {
@@ -1386,7 +1269,7 @@ export default function SkillsPage() {
             grid-area: link;
 
             width: 142px;
-            min-height: 42px;
+            min-height: 44px;
 
             font-size: 12px;
           }
@@ -1445,6 +1328,33 @@ export default function SkillsPage() {
 
         }
 
+        /* CSS animations remain functional without JavaScript. */
+        @keyframes skLayerEnter {
+          from { opacity: 0; transform: translateY(18px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes skFloat {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-6px); }
+        }
+        @keyframes skTwinkle {
+          0%, 100% { opacity: .35; }
+          50% { opacity: 1; }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          .sk-layer-bottom { animation: skLayerEnter .8s .25s ease-out backwards; }
+          .sk-layer-middle { animation: skLayerEnter .85s .45s ease-out backwards; }
+          .sk-layer-top { animation: skLayerEnter .9s .65s ease-out backwards; }
+          .sk-layer-float { animation: skFloat 5s 1.6s ease-in-out infinite; }
+          .sk-star { animation: skTwinkle 3s ease-in-out infinite; }
+          .sk-star:nth-of-type(even) { animation-delay: .6s; }
+          .sk-item, .sk-cert-row, .sk-cert-title { animation: skEnter .55s ease-out; }
+          .sk-cert-row:focus-within { animation: none; }
+        }
+        @media print {
+          .sk *, .sk *::before, .sk *::after { animation: none !important; transition: none !important; }
+          .sk-item, .sk-cert-row { break-inside: avoid; }
+        }
         /* Accessibility */
 
         @media (prefers-reduced-motion: reduce) {
