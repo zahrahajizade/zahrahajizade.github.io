@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -23,9 +24,11 @@ import {
 const navItems = [
   { title: 'Home', href: '/' },
   { title: 'Education', href: '/education' },
-  { title: 'Skills', href: '/skills' },
-  { title: 'Experience', href: '/experience' },
+  { title: 'Research', href: '/research' },
+  { title: 'Articles', href: '/articles' },
   { title: 'Projects', href: '/projects' },
+  { title: 'Experience', href: '/experience' },
+  { title: 'Skills', href: '/skills' },
 ];
 
 export function Navbar() {
@@ -65,12 +68,13 @@ export function Navbar() {
           aria-label="Main navigation"
           className="zh-navbar-entrance
           pointer-events-auto hidden
-          items-center justify-center gap-2
+          items-center justify-center
+          gap-1 lg:gap-2
           rounded-full
           border border-indigo-100
           bg-white px-3 py-2
           shadow-md shadow-indigo-100/40
-          md:flex lg:gap-3"
+          md:flex"
         >
           {navItems.map((item, index) => {
             const active = isActive(item.href);
@@ -94,8 +98,10 @@ export function Navbar() {
                   justify-center
                   whitespace-nowrap
                   rounded-full
-                  px-5 py-3
-                  text-[14px]
+                  px-3 py-3
+                  text-[13px]
+                  lg:px-5 lg:text-[14px]
+                  xl:px-6
                   transition-colors
                   duration-300 ease-out
                   hover:text-indigo-700
@@ -103,7 +109,6 @@ export function Navbar() {
                   focus-visible:ring-2
                   focus-visible:ring-indigo-400
                   focus-visible:ring-offset-2
-                  lg:px-6
                   ${
                     active
                       ? 'font-semibold text-indigo-700'
@@ -223,6 +228,7 @@ export function Navbar() {
             <SheetContent
               side="right"
               className="w-[280px] max-w-full
+              overflow-y-auto
               border-indigo-100
               bg-white p-6
               text-slate-800"
