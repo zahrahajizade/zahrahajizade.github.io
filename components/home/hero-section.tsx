@@ -461,7 +461,7 @@ function ProfilePhotograph() {
             >
               {!imageError ? (
                 <Image
-                  src="/images/profile.jpg"
+                  src="/images/profile.webp"
                   alt="Zahra Hajizadeh"
                   fill
                   priority
