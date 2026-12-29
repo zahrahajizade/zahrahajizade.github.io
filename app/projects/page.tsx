@@ -754,7 +754,9 @@ export default function ProjectsPage() {
 
           {/* Laptop illustration */}
 
-          <LaptopIllustration />
+          <div className="zp-art-slot">
+            <LaptopIllustration />
+          </div>
 
           {/* Animated waves */}
 
@@ -870,41 +872,44 @@ export default function ProjectsPage() {
             );
         }
 
-        /* Page container */
-
+        /* Match the Research grid and its book illustration footprint. */
         .zp-wrap {
-          width: min(86%, 1160px);
+          width: min(1040px, 90%);
           margin: auto;
-
-          padding:
-            clamp(112px, 9vw, 142px)
-            0
-            60px;
+          padding: 118px 0 58px;
         }
-
-        /* Updated header alignment */
 
         .zp-hero {
           position: relative;
-
           display: grid;
-
-          grid-template-columns:
-            35% 65%;
-
-          align-items: start;
-
-          padding: 0 0 55px;
+          grid-template-columns: 44% 56%;
+          align-items: center;
+          padding: 0 2% 54px;
         }
-
-        /* Independent title positioning */
 
         .zp-intro {
           position: relative;
           z-index: 2;
+        }
 
-          padding-left: 3%;
-          padding-top: clamp(40px, 7vw, 95px);
+        /* Mirror the height and wrapping of the Research subtitle. */
+        .zp-intro::after {
+          content: 'Notes on how machines connect images and language.';
+          display: block;
+          visibility: hidden;
+          user-select: none;
+          pointer-events: none;
+          max-width: 355px;
+          font-size: 17px;
+          line-height: 1.65;
+        }
+
+        .zp-art-slot {
+          position: relative;
+          justify-self: end;
+          width: 100%;
+          max-width: 490px;
+          aspect-ratio: 500 / 288;
         }
 
         /* Header typography */
@@ -960,21 +965,13 @@ export default function ProjectsPage() {
           color: #583bea;
         }
 
-        /* Updated laptop position */
-
+        /* The laptop moves independently of the heading. */
         .zp-illustration {
-          position: relative;
-
-          width: 100%;
-          max-width: 440px;
-
+          position: absolute;
+          width: 83%;
           aspect-ratio: 1.6;
-
-          justify-self: end;
-
-          margin-top: 40px;
-          margin-right: 4%;
-
+          top: 14%;
+          right: 6%;
           pointer-events: none;
         }
 
@@ -1353,26 +1350,6 @@ export default function ProjectsPage() {
         /* Tablet and medium desktops */
 
         @media (max-width: 980px) {
-          .zp-wrap {
-            width: 91%;
-          }
-
-          .zp-hero {
-            grid-template-columns: 35% 65%;
-          }
-
-          .zp-intro {
-            padding-top: 45px;
-            padding-left: 3.65%;
-          }
-
-          .zp-illustration {
-            max-width: 390px;
-
-            margin-top: 38px;
-            margin-right: 0;
-          }
-
           .zp-project {
             grid-template-columns:
               minmax(0, 1fr) 225px;
@@ -1390,24 +1367,24 @@ export default function ProjectsPage() {
           }
         }
 
-        /* Mobile */
+        @media (max-width: 850px) {
+          .zp-intro::after {
+            font-size: 15px;
+          }
+        }
 
-        @media (max-width: 700px) {
+        @media (max-width: 650px) {
           .zp-wrap {
-            width: 90%;
             padding: 94px 0 38px;
           }
 
           .zp-hero {
             grid-template-columns: 1fr;
-
-            gap: 17px;
-
-            padding: 0 2% 35px;
+            padding-bottom: 30px;
           }
 
-          .zp-intro {
-            padding: 0;
+          .zp-intro::after {
+            display: none;
           }
 
           .zp small {
@@ -1415,20 +1392,24 @@ export default function ProjectsPage() {
             letter-spacing: 0.1em;
           }
 
-          .zp-illustration {
+          .zp-art-slot {
             justify-self: center;
-
-            width: 100%;
             max-width: 350px;
-
+            aspect-ratio: 1.6;
             margin-top: 25px;
-            margin-right: 0;
+          }
+
+          .zp-illustration {
+            inset: 0;
+            width: 100%;
           }
 
           .zp-waves {
             height: 56px;
           }
+        }
 
+        @media (max-width: 700px) {
           .zp-projects {
             margin-top: 8px;
           }
