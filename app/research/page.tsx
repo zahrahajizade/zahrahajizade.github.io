@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 
 import {
   ArrowDown,
@@ -19,15 +18,24 @@ const papers = [
     author: 'Radford et al. · 2021',
     link: 'https://arxiv.org/abs/2103.00020',
     question: 'Which caption best matches the image?',
-
     notes: [
       'CLIP learns to align images and text in a shared embedding space, where semantically related images and descriptions are close to each other.',
-
       'CLIP can perform zero-shot classification and image–text retrieval without additional task-specific training.',
-
       'CLIP uses separate image and text encoders to generate embeddings. Through contrastive learning, it uses cosine similarity and symmetric cross-entropy loss to bring matching pairs closer and push non-matching pairs apart.',
-
       'What I find interesting about CLIP is its flexibility to recognize new categories through natural language. However, it cannot generate captions on its own and relies on image–text similarity to select the best match.',
+    ],
+  },
+  {
+    name: 'Flamingo',
+    topic: 'Vision-language generation',
+    author: 'Alayrac et al. · 2022',
+    link: 'https://arxiv.org/abs/2204.14198',
+    question: 'Can a model generate an answer about this image?',
+    notes: [
+      'Flamingo connects visual and language models to generate natural language descriptions and answers based on images and videos.',
+      'Flamingo can perform image captioning, visual question answering, and other multimodal tasks using few-shot in-context learning without updating its model weights at inference time.',
+      'A vision encoder extracts visual features, and a Perceiver Resampler converts them into 64 visual tokens. Gated cross-attention layers let a frozen language model use these tokens as it generates text through next-token prediction.',
+      'I find Flamingo interesting because it goes beyond matching images with existing text, allowing a model to generate its own descriptions and answers by combining visual information with language generation.',
     ],
   },
 ];
@@ -218,23 +226,26 @@ function Notebook() {
   );
 }
 
-/* CLIP visual example */
+/* Paper visual examples */
 
-function Example() {
+function Example({ clip }: { clip: boolean }) {
+  // Flamingo photo source: https://www.behance.net/gallery/149360849/Flamant-rose-Camargue
+  const imageSrc = clip
+    ? photo
+    : 'https://mir-s3-cdn-cf.behance.net/project_modules/1400/ed49fe149360849.62e6581651126.jpg';
+
   return (
     <div className="rn-demo">
-
-      {/* Embedded dog photograph */}
-
-      <Image
-        src={photo}
-        alt="Golden retriever running through a grassy field"
-        unoptimized
+      <img
+        src={imageSrc}
+        alt={
+          clip
+            ? 'Golden retriever running through a grassy field'
+            : 'Pink flamingo standing in shallow water'
+        }
         width={156}
         height={156}
       />
-
-      {/* Animated connecting lines */}
 
       <svg
         viewBox="0 0 64 160"
@@ -251,31 +262,29 @@ function Example() {
       </svg>
 
       <div className="rn-options">
-
-        <div className="rn-highlight rn-match">
-          <span>
-            A dog running
-
-            <span className="sr-only">
-              {' '}(correct match)
+        {clip ? (
+          <>
+            <div className="rn-highlight rn-match">
+              <span>A dog running</span>
+              <Check size={17} aria-hidden="true" />
+            </div>
+            <div>A cat sleeping</div>
+            <span className="rn-result" aria-hidden="true">
+              Correct match
             </span>
-          </span>
-
-          <Check
-            size={17}
-            aria-hidden="true"
-          />
-        </div>
-
-        <div>A cat sleeping</div>
-
-        <span
-          className="rn-result"
-          aria-hidden="true"
-        >
-          Correct match
-        </span>
-
+          </>
+        ) : (
+          <>
+            <div>
+              <small>Question</small>
+              What is the bird doing?
+            </div>
+            <div className="rn-highlight">
+              <small>Answer</small>
+              Standing in shallow water.
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
@@ -471,7 +480,7 @@ export default function ResearchPage() {
 
                 {/* Visual illustration */}
 
-                <Example />
+                <Example clip={paper.name === 'CLIP'} />
 
               </div>
 
@@ -504,7 +513,7 @@ export default function ResearchPage() {
         })}
 
         <p className="rn-caption">
-          Illustrative example with a preset answer.
+          Illustrative examples with preset answers.
         </p>
 
       </div>
