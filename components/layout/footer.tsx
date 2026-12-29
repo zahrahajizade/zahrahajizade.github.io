@@ -1,8 +1,7 @@
-
 'use client';
 
 import Link from 'next/link';
-import { Allura } from 'next/font/google';
+import { Caveat } from 'next/font/google';
 
 import {
   Linkedin,
@@ -12,8 +11,8 @@ import {
   Sparkles,
 } from 'lucide-react';
 
-const signatureFont = Allura({
-  weight: '400',
+const signatureFont = Caveat({
+  weight: '600',
   subsets: ['latin'],
   display: 'swap',
 });
@@ -54,55 +53,86 @@ export function Footer() {
     <footer
       lang="en"
       dir="ltr"
-      className="relative isolate w-full
-      overflow-hidden border-t border-indigo-100
-      bg-gradient-to-br from-white
-      via-[#fafaff] to-[#f3f1ff]"
+      className="zh-footer relative isolate
+      w-full overflow-hidden
+      border-t border-indigo-100/80"
+      style={{
+        background:
+          'linear-gradient(115deg, #ffffff 0%, #fbfbff 45%, #f5f3ff 100%)',
+      }}
     >
-      {/* Decorative background waves */}
-      <svg
+      {/* Soft background glow */}
+
+      <div
         aria-hidden="true"
         className="pointer-events-none absolute
-        inset-x-0 top-0 -z-10
-        h-[170px] w-full"
-        viewBox="0 0 1440 240"
+        -right-20 -top-32 -z-10
+        h-[300px] w-[400px]
+        rounded-full bg-indigo-100/25
+        blur-3xl"
+      />
+
+      {/* Animated background waves */}
+
+      <svg
+        aria-hidden="true"
+        className="zh-footer-waves
+        pointer-events-none absolute
+        left-[-5%] top-0 -z-10
+        h-[115px] w-[110%]
+        md:h-[82px]"
+        viewBox="0 0 1440 180"
         preserveAspectRatio="none"
         fill="none"
       >
         <defs>
-          <linearGradient id="footerWaveGradient">
+          <linearGradient id="zhFooterWaveGradient">
             <stop
               offset="0%"
               stopColor="#c7d2fe"
-              stopOpacity="0.15"
+              stopOpacity="0.08"
+            />
+
+            <stop
+              offset="23%"
+              stopColor="#a5b4fc"
+              stopOpacity="0.22"
             />
 
             <stop
               offset="50%"
+              stopColor="#a78bfa"
+              stopOpacity="0.42"
+            />
+
+            <stop
+              offset="78%"
               stopColor="#818cf8"
-              stopOpacity="0.35"
+              stopOpacity="0.28"
             />
 
             <stop
               offset="100%"
               stopColor="#c4b5fd"
-              stopOpacity="0.15"
+              stopOpacity="0.12"
             />
           </linearGradient>
         </defs>
 
-        {Array.from({ length: 16 }, (_, i) => (
+        {Array.from({ length: 20 }, (_, i) => (
           <path
             key={i}
-            d={`M -100 ${110 + i * 4}
-            C 180 ${30 + i * 6},
-              300 ${240 - i * 2},
-              550 ${160 + i * 2}
-            S 750 ${-40 + i * 7},
-              1000 ${100 + i * 4}
-            S 1300 ${220 - i * 4},
-              1540 ${70 + i * 5}`}
-            stroke="url(#footerWaveGradient)"
+            d={`M -100 ${110 + i * 1.8}
+                C 140 ${145 - i * 3},
+                  260 ${35 + i * 3},
+                  420 ${85 + i * 1.5}
+                S 610 ${155 - i * 4},
+                  760 ${88 - i * 1.2}
+                S 950 ${20 + i * 4},
+                  1100 ${90 + i * 1.5}
+                S 1320 ${145 - i * 3},
+                  1540 ${45 + i * 2}`}
+            stroke="url(#zhFooterWaveGradient)"
             strokeWidth="0.8"
             opacity="0.65"
           />
@@ -110,60 +140,56 @@ export function Footer() {
       </svg>
 
       {/* Main footer container */}
+
       <div
-        className="relative mx-auto w-full
-        max-w-[1200px] px-6 sm:px-12 lg:px-16"
+        className="relative mx-auto
+        w-full max-w-[1200px]
+        px-6 sm:px-12 lg:px-16"
       >
         {/* Signature and social links */}
+
         <div
-          className="flex flex-col items-center
-          justify-between gap-6 py-6
-          md:flex-row md:py-8"
+          className="flex flex-col
+          items-center justify-between
+          gap-3 py-4
+          md:flex-row md:gap-6
+          md:py-[14px]"
         >
           {/* Personal signature */}
+
           <Link
             href="/"
             aria-label="Zahra Hajizadeh — Home"
-            className="group inline-flex flex-col
-            items-center md:items-start"
+            className="group inline-flex
+            flex-col items-center
+            rounded-md
+            focus-visible:outline-none
+            focus-visible:ring-2
+            focus-visible:ring-indigo-400
+            focus-visible:ring-offset-4
+            md:items-start"
           >
-            <div className="relative inline-block">
-              <span
-                className={`${signatureFont.className}
-                block whitespace-nowrap
-                text-[34px] leading-[1.35]
-                text-[#29236f]
-                transition-colors duration-300
-                group-hover:text-indigo-600
-                sm:text-[38px]`}
-              >
-                Zahra Hajizadeh
-              </span>
-
-              {/* Signature underline */}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 300 24"
-                preserveAspectRatio="none"
-                className="absolute -bottom-2
-                left-0 h-[17px] w-full"
-                fill="none"
-              >
-                <path
-                  d="M 2 22 C 70 -14,
-                  155 26, 298 4"
-                  stroke="#4338ca"
-                  strokeWidth="1.25"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </div>
+            <span
+              className={`${signatureFont.className}
+              block whitespace-nowrap
+              text-[30px] leading-[1.12]
+              text-[#19234d]
+              transition-colors duration-300
+              group-hover:text-indigo-700
+              sm:text-[33px]`}
+            >
+              Zahra Hajizadeh
+            </span>
 
             {/* Academic field */}
+
             <span
-              className="mt-3 text-center
-              text-[9px] font-medium uppercase
-              tracking-[0.24em] text-slate-500
+              className="mt-1
+              whitespace-nowrap
+              text-[9px] font-medium
+              uppercase leading-[1.4]
+              tracking-[0.23em]
+              text-[#59648a]
               sm:text-[10px]"
             >
               Artificial Intelligence
@@ -171,9 +197,11 @@ export function Footer() {
           </Link>
 
           {/* Social media buttons */}
+
           <div
-            className="flex flex-wrap items-center
-            justify-center gap-3 sm:gap-4"
+            className="flex items-center
+            justify-center gap-2.5
+            sm:gap-3"
           >
             {socialLinks.map((item) => {
               const Icon = item.icon;
@@ -186,124 +214,222 @@ export function Footer() {
                   rel="noopener noreferrer"
                   aria-label={item.label}
                   title={item.label}
-                  className="inline-flex h-12 w-12
-                  items-center justify-center
-                  rounded-full border border-indigo-200
-                  bg-white text-indigo-700
-                  shadow-sm shadow-indigo-100/50
+                  className="group
+                  inline-flex h-[40px] w-[40px]
+                  shrink-0 items-center
+                  justify-center
+                  rounded-full
+                  border border-indigo-200
+                  bg-white/90
+                  text-indigo-700
+                  shadow-sm shadow-indigo-100/40
                   transition-all duration-300
                   ease-out
-                  motion-safe:hover:-translate-y-1
-                  motion-safe:hover:scale-105
                   hover:border-indigo-400
+                  hover:bg-indigo-50
+                  hover:text-indigo-800
                   hover:shadow-md
-                  hover:shadow-indigo-200/50
+                  hover:shadow-indigo-100/70
+                  motion-safe:hover:-translate-y-1
                   focus-visible:outline-none
                   focus-visible:ring-2
                   focus-visible:ring-indigo-500
-                  focus-visible:ring-offset-2
-                  sm:h-14 sm:w-14"
+                  focus-visible:ring-offset-2"
                 >
                   <Icon
-                    size={20}
+                    size={17}
                     strokeWidth={1.7}
                     aria-hidden="true"
+                    className="transition-transform
+                    duration-300
+                    motion-safe:group-hover:scale-110"
                   />
                 </a>
               );
             })}
 
             {/* Vertical divider */}
+
             <div
               aria-hidden="true"
-              className="mx-1 h-9 w-px
-              bg-indigo-200 sm:mx-2"
+              className="mx-1
+              h-[28px] w-px
+              bg-indigo-200
+              sm:mx-2"
             />
 
             {/* Back to top */}
+
             <button
               type="button"
               onClick={scrollToTop}
               aria-label="Back to top"
               title="Back to top"
-              className="inline-flex h-12 w-12
-              items-center justify-center
+              className="group
+              inline-flex h-[40px] w-[40px]
+              shrink-0 items-center
+              justify-center
               rounded-full
+              border border-indigo-100
               bg-gradient-to-br
               from-indigo-100 to-violet-200
               text-indigo-800
-              shadow-sm
+              shadow-sm shadow-indigo-100/50
               transition-all duration-300
               ease-out
-              motion-safe:hover:-translate-y-1
-              motion-safe:hover:scale-105
+              hover:from-indigo-200
+              hover:to-violet-200
               hover:shadow-md
+              hover:shadow-indigo-200/50
+              motion-safe:hover:-translate-y-1
               focus-visible:outline-none
               focus-visible:ring-2
               focus-visible:ring-indigo-500
-              focus-visible:ring-offset-2
-              sm:h-14 sm:w-14"
+              focus-visible:ring-offset-2"
             >
               <ArrowUp
-                size={21}
+                size={18}
                 strokeWidth={1.8}
                 aria-hidden="true"
+                className="transition-transform
+                duration-300
+                motion-safe:group-hover:-translate-y-0.5"
               />
             </button>
           </div>
         </div>
 
         {/* Horizontal divider */}
+
         <div
           aria-hidden="true"
           className="h-px w-full
           bg-gradient-to-r
-          from-indigo-200 via-violet-300
+          from-indigo-200
+          via-violet-300/80
           to-indigo-200"
         />
 
         {/* Copyright and design credit */}
+
         <div
-          className="flex flex-col items-center
-          justify-between gap-3
-          py-4 sm:flex-row"
+          className="flex flex-wrap
+          items-center justify-between
+          gap-x-3 gap-y-1
+          py-[10px]
+          md:py-[11px]"
         >
           <p
-            className="text-center text-[11px]
-            leading-relaxed text-slate-500
-            sm:text-left sm:text-[12px]"
+            className="text-[10px]
+            font-normal
+            leading-[1.5]
+            text-slate-600
+            sm:text-[12px]"
           >
-            © {currentYear}{' '}
-
-            <span className="font-medium text-slate-600">
-              Zahra Hajizadeh.
-            </span>
-
-            {' '}All rights reserved.
+            © {currentYear} All rights reserved.
           </p>
 
+          {/* Designed by GPT */}
+
           <div
-            className="flex items-center gap-2
-            text-[11px] text-slate-500
+            className="flex items-center
+            gap-1.5 whitespace-nowrap
+            text-[10px]
+            font-normal
+            leading-[1.5]
+            text-slate-600
             sm:text-[12px]"
           >
             <Sparkles
-              size={16}
-              strokeWidth={1.6}
-              className="text-violet-500"
+              size={14}
+              strokeWidth={1.7}
+              className="zh-footer-sparkle
+              text-violet-500"
               aria-hidden="true"
             />
 
             <span>
               Designed by{' '}
 
-              <span className="font-semibold text-indigo-700">
+              <span
+                className="font-semibold
+                text-indigo-700"
+              >
                 GPT
               </span>
             </span>
           </div>
         </div>
       </div>
+
+      {/* Footer animations */}
+
+      <style>{`
+        @keyframes zhFooterWaveFlow {
+          0% {
+            transform: translate3d(-2%, 0, 0);
+          }
+
+          50% {
+            transform: translate3d(2%, 3px, 0);
+          }
+
+          100% {
+            transform: translate3d(-2%, 0, 0);
+          }
+        }
+
+        .zh-footer-waves {
+          animation:
+            zhFooterWaveFlow 22s
+            ease-in-out infinite;
+        }
+
+        @keyframes zhFooterSparkle {
+          0%, 100% {
+            opacity: 0.75;
+            transform: scale(1);
+          }
+
+          50% {
+            opacity: 1;
+            transform: scale(1.12);
+          }
+        }
+
+        .zh-footer-sparkle {
+          animation:
+            zhFooterSparkle 4s
+            ease-in-out infinite;
+        }
+
+        /* Mobile */
+
+        @media (max-width: 767px) {
+          .zh-footer-waves {
+            animation-duration: 28s;
+            opacity: 0.75;
+          }
+        }
+
+        @media (max-width: 340px) {
+          .zh-footer > div:last-of-type
+          > div:last-child {
+            justify-content: center;
+          }
+        }
+
+        /* Accessibility */
+
+        @media (prefers-reduced-motion: reduce) {
+          .zh-footer *,
+          .zh-footer *::before,
+          .zh-footer *::after {
+            animation: none !important;
+            transition: none !important;
+          }
+        }
+      `}</style>
     </footer>
   );
 }
