@@ -28,6 +28,13 @@ const socialLinks = [
   },
 ];
 
+const researchInterests = [
+  'Vision-Language Models',
+  'Multimodal Learning',
+  'Computer Vision',
+  'Natural Language Processing',
+];
+
 const firstName = 'Zahra';
 const lastName = 'Hajizadeh';
 
@@ -274,42 +281,48 @@ export function HeroSection() {
               from-indigo-500 to-violet-300"
             />
 
-            {/* Research introduction */}
+            {/* Research interests */}
 
-            <p
-              className="zh-reveal
-              max-w-[530px] text-[15px]
-              leading-[1.9] text-slate-600
-              sm:text-[17px]"
-              style={{
-                animationDelay: '1.67s',
-              }}
+            <ul
+              role="list"
+              aria-label="Research interests"
+              className="m-0 flex list-none
+              flex-col gap-[8px] p-0
+              text-[14px] font-normal
+              leading-[22px] text-slate-700
+              md:text-[15px]
+              md:leading-[24px]"
             >
-              My research interests lie at the intersection of{' '}
+              {researchInterests.map((interest, index) => (
+                <li
+                  key={interest}
+                  className="zh-reveal
+                  flex items-start gap-[10px]"
+                  style={{
+                    animationDelay: `${
+                      1670 + index * 65
+                    }ms`,
+                  }}
+                >
+                  {/* Minimal purple bullet */}
 
-              <span className="font-medium text-indigo-700">
-                computer vision
-              </span>
+                  <span
+                    aria-hidden="true"
+                    className="mt-[8.5px]
+                    h-[5px] w-[5px]
+                    shrink-0 rounded-full
+                    bg-indigo-600
+                    md:mt-[9.5px]"
+                  />
 
-              {' '}and{' '}
+                  {/* Research field */}
 
-              <span className="font-medium text-indigo-700">
-                natural language processing
-              </span>
-
-              , with a particular focus on{' '}
-
-              <span className="font-medium text-indigo-700">
-                vision-language models
-              </span>
-
-              {' '}and{' '}
-
-              <span className="font-medium text-indigo-700">
-                multimodal learning
-              </span>
-              .
-            </p>
+                  <span>
+                    {interest}
+                  </span>
+                </li>
+              ))}
+            </ul>
 
             {/* Social buttons */}
 
