@@ -3,11 +3,6 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 
-export const metadata = {
-  title: 'Projects — Zahra Hajizadeh',
-  description:
-    'Selected projects by Zahra Hajizadeh in Artificial Intelligence, Machine Learning and Computer Engineering.',
-};
 
 /* Project information */
 
