@@ -830,7 +830,7 @@ export function HeroSection() {
           display: grid;
           grid-template-columns: auto 1fr;
           gap: 22px clamp(16px, 3vw, 44px);
-          padding: 6px 0 0;
+          padding: 18px 0 0;
           margin: 0;
           color: #38415b;
           font-size: clamp(14px, 1.25vw, 17px);
