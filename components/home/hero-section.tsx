@@ -1136,7 +1136,164 @@ export function HeroSection() {
           }
 
         }
-
+        /* =========================================
+         Elegant two-column research interests
+         ========================================= */
+      
+      @media (min-width: 880px) {
+      
+        .zh-topics {
+          display: grid;
+      
+          grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1.14fr);
+      
+          gap: 20px clamp(14px, 1.8vw, 28px);
+      
+          font-size: clamp(13px, 1.42vw, 16px);
+          font-weight: 500;
+          letter-spacing: -.015em;
+          line-height: 1.5;
+      
+          color: #38415b;
+        }
+      
+        .zh-topics li {
+          display: flex;
+          align-items: center;
+      
+          min-width: 0;
+          gap: clamp(8px, 1vw, 12px);
+        }
+      
+        .zh-topics span {
+          overflow-wrap: anywhere;
+          text-wrap: balance;
+        }
+      
+        .zh-topics svg {
+          width: clamp(22px, 2.4vw, 27px);
+          height: auto;
+      
+          flex-shrink: 0;
+          color: #623ce0;
+        }
+      }
+      
+      /* Balanced tablet layout */
+      
+      @media (min-width: 880px) and (max-width: 1099px) {
+      
+        .zh-intro {
+          grid-template-columns:
+            minmax(0, 1.58fr)
+            minmax(0, 1fr);
+        }
+      }
+      
+      /* =========================================
+         Elegant contact card animations
+         ========================================= */
+      
+      @media (prefers-reduced-motion: no-preference) {
+      
+        /* Smooth glass card entrance */
+      
+        .zh-connect {
+          animation:
+            zhCardIn .85s
+            var(--zh-ease)
+            1.52s backwards;
+      
+          transition:
+            box-shadow .35s ease,
+            border-color .35s ease;
+        }
+      
+        @keyframes zhCardIn {
+      
+          from {
+            opacity: 0;
+      
+            transform:
+              translateY(26px)
+              scale(.988);
+          }
+      
+          to {
+            opacity: 1;
+            transform: none;
+          }
+        }
+      
+        /* Keyboard accessibility */
+      
+        .zh-connect:focus-within {
+          animation: none;
+          opacity: 1;
+          transform: none;
+        }
+      
+        /* Floating paper airplane */
+      
+        .zh-plane > g {
+          transform-box: fill-box;
+          transform-origin: center;
+      
+          animation:
+            zhFly 5s
+            ease-in-out
+            2.35s infinite;
+        }
+      
+        @keyframes zhFly {
+      
+          0%, 100% {
+            transform: none;
+          }
+      
+          50% {
+            transform:
+              translate(2px, -3px)
+              rotate(1.5deg);
+          }
+        }
+      
+        /* Animated dotted flight path */
+      
+        .zh-plane > path {
+          animation:
+            zhTrail 12s
+            linear infinite;
+        }
+      
+        @keyframes zhTrail {
+      
+          from {
+            stroke-dashoffset: 0;
+          }
+      
+          to {
+            stroke-dashoffset: -40;
+          }
+        }
+      }
+      
+      /* =========================================
+         Soft premium hover effect
+         ========================================= */
+      
+      @media (hover: hover) {
+      
+        .zh-connect:hover {
+          border-color: #b6acf8;
+      
+          box-shadow:
+            0 16px 42px #5641ab16,
+            0 4px 12px #6366f109;
+        }
+      }
         /* Accessibility */
 
         @media (prefers-reduced-motion: reduce) {
