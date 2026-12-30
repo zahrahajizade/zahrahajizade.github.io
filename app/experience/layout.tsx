@@ -8,9 +8,7 @@ const description =
   'Teaching and academic experience of Zahra Hajizadeh, including teaching assistant roles in Machine Learning and Pattern Recognition at the University of Kashan, Introduction to Programming at Yasouj University, and experience as a Python Instructor.';
 
 export const metadata: Metadata = {
-  title: {
-    absolute: title,
-  },
+  title: { absolute: title },
 
   description,
 
@@ -25,12 +23,19 @@ export const metadata: Metadata = {
     title,
     description,
     url: '/experience/',
+    images: [
+      {
+        url: '/images/social-preview.png',
+        alt: 'Zahra Hajizadeh — Academic Portfolio',
+      },
+    ],
   },
 
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title,
     description,
+    images: ['/images/social-preview.png'],
   },
 };
 
