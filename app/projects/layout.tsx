@@ -8,9 +8,7 @@ const description =
   'Explore academic and technical projects by Zahra Hajizadeh in Artificial Intelligence, Machine Learning, and Computer Engineering, including IoT-based environmental monitoring and LSTM-based temperature forecasting.';
 
 export const metadata: Metadata = {
-  title: {
-    absolute: title,
-  },
+  title: { absolute: title },
 
   description,
 
@@ -25,12 +23,19 @@ export const metadata: Metadata = {
     title,
     description,
     url: '/projects/',
+    images: [
+      {
+        url: '/images/social-preview.png',
+        alt: 'Zahra Hajizadeh — Academic Portfolio',
+      },
+    ],
   },
 
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title,
     description,
+    images: ['/images/social-preview.png'],
   },
 };
 
