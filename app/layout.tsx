@@ -1,4 +1,3 @@
-
 import './globals.css';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
@@ -12,11 +11,19 @@ const inter = Inter({
   display: 'swap',
 });
 
-const siteUrl = 'https://zahrahajizade.github.io';
+/* =========================================
+   Website information
+========================================= */
+
+const siteUrl = 'https://zahrahajizadeh.cv';
 const siteName = 'Zahra Hajizadeh';
 
 const siteDescription =
   'Academic portfolio of Zahra Hajizadeh, M.Sc. student in Artificial Intelligence at the University of Kashan, with research interests in Vision-Language Models, Multimodal Learning, Computer Vision, and Large Language Models.';
+
+/* =========================================
+   Favicon
+========================================= */
 
 const favicon = `data:image/svg+xml,${encodeURIComponent(`
   <svg
@@ -64,6 +71,10 @@ const favicon = `data:image/svg+xml,${encodeURIComponent(`
   </svg>
 `)}`;
 
+/* =========================================
+   Global SEO metadata
+========================================= */
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
 
@@ -105,6 +116,7 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+
     googleBot: {
       index: true,
       follow: true,
@@ -118,14 +130,29 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     siteName,
+
     title: 'Zahra Hajizadeh — Artificial Intelligence',
+
     description: siteDescription,
+
+    images: [
+      {
+        url: '/images/social-preview.png',
+        width: 1734,
+        height: 907,
+        alt: 'Zahra Hajizadeh — Academic Portfolio',
+      },
+    ],
   },
 
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
+
     title: 'Zahra Hajizadeh — Artificial Intelligence',
+
     description: siteDescription,
+
+    images: ['/images/social-preview.png'],
   },
 
   icons: {
@@ -138,13 +165,18 @@ export const metadata: Metadata = {
   },
 };
 
+/* =========================================
+   Person structured data
+========================================= */
+
 const personSchema = {
   '@context': 'https://schema.org',
+
   '@type': 'Person',
 
   '@id': `${siteUrl}/#person`,
 
-  name: 'Zahra Hajizadeh',
+  name: siteName,
 
   url: `${siteUrl}/`,
 
@@ -181,8 +213,13 @@ const personSchema = {
   ],
 };
 
+/* =========================================
+   Website structured data
+========================================= */
+
 const websiteSchema = {
   '@context': 'https://schema.org',
+
   '@type': 'WebSite',
 
   '@id': `${siteUrl}/#website`,
@@ -200,6 +237,10 @@ const websiteSchema = {
   },
 };
 
+/* =========================================
+   Root layout
+========================================= */
+
 export default function RootLayout({
   children,
 }: {
@@ -208,6 +249,8 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.className} bg-[#fafbff]`}>
+
+        {/* Person structured data */}
 
         <script
           type="application/ld+json"
@@ -218,6 +261,8 @@ export default function RootLayout({
             ),
           }}
         />
+
+        {/* Website structured data */}
 
         <script
           type="application/ld+json"
