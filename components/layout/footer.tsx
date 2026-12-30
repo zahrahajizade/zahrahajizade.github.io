@@ -28,7 +28,7 @@ const socialLinks = [
   },
   {
     label: 'Email',
-    href: 'https://mail.google.com/mail/?view=cm&fs=1&to=zahra.hajizadeh79ce@gmail.com',
+    href: 'mailto:zahra.hajizadeh79ce@gmail.com',
     icon: Mail,
   },
 ];
@@ -198,9 +198,13 @@ export function Footer() {
                 <a
                   key={item.label}
                   href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${item.label} (opens in a new tab)`}
+                  target={item.label === 'Email' ? undefined : '_blank'}
+                  rel={item.label === 'Email' ? undefined : 'noopener noreferrer'}
+                  aria-label={
+                    item.label === 'Email'
+                      ? 'Send an email to Zahra Hajizadeh'
+                      : `${item.label} (opens in a new tab)`
+                  }
                   title={item.label}
                   className="group
                   inline-flex h-[44px] w-[44px]
