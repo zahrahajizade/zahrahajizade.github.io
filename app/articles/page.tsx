@@ -38,12 +38,19 @@ export const metadata: Metadata = {
     title,
     description,
     url: '/articles/',
+    images: [
+      {
+        url: '/images/social-preview.png',
+        alt: 'Zahra Hajizadeh — Academic Portfolio',
+      },
+    ],
   },
 
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title,
     description,
+    images: ['/images/social-preview.png'],
   },
 };
 
