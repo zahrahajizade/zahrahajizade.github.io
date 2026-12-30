@@ -1,3 +1,4 @@
+import ContactLink from '../contact-link';
 import Link from 'next/link';
 import { Caveat } from 'next/font/google';
 
@@ -195,7 +196,7 @@ export function Footer() {
               const Icon = item.icon;
 
               return (
-                <a
+                <ContactLink
                   key={item.label}
                   href={item.href}
                   target={item.label === 'Email' ? undefined : '_blank'}
@@ -236,7 +237,7 @@ export function Footer() {
                     duration-300
                     motion-safe:group-hover:scale-110"
                   />
-                </a>
+                </ContactLink>
               );
             })}
 

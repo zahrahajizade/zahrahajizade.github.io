@@ -1,5 +1,6 @@
 'use client';
 
+import ContactLink from '../contact-link';
 import { useState } from 'react';
 import Image from 'next/image';
 
@@ -250,7 +251,7 @@ function SocialButtons() {
               }ms`,
             }}
           >
-            <a
+            <ContactLink href={item.href}
               target={item.label === 'Email' ? undefined : '_blank'}
               rel={item.label === 'Email' ? undefined : 'noopener noreferrer'}
               aria-label={
@@ -291,7 +292,7 @@ function SocialButtons() {
                 transition-transform
                 duration-300"
               />
-            </a>
+            </ContactLink>
           </div>
         );
       })}
