@@ -1,3 +1,4 @@
+
 'use client';
 
 import ContactLink from '../contact-link';
@@ -247,13 +248,22 @@ function SocialButtons() {
             className="zh-reveal"
             style={{
               animationDelay: `${
-                1880 + index * 100
+                2180 + index * 100
               }ms`,
             }}
           >
-            <ContactLink href={item.href}
-              target={item.label === 'Email' ? undefined : '_blank'}
-              rel={item.label === 'Email' ? undefined : 'noopener noreferrer'}
+            <ContactLink
+              href={item.href}
+              target={
+                item.label === 'Email'
+                  ? undefined
+                  : '_blank'
+              }
+              rel={
+                item.label === 'Email'
+                  ? undefined
+                  : 'noopener noreferrer'
+              }
               aria-label={
                 item.label === 'Email'
                   ? 'Send an email to Zahra Hajizadeh'
@@ -641,7 +651,53 @@ export function HeroSection() {
               )}
             </ul>
 
-            {/* Responsive social buttons */}
+            {/* Get in Touch section */}
+
+            <div className="zh-contact-section">
+
+              {/* Elegant separator */}
+
+              <div
+                aria-hidden="true"
+                className="zh-contact-divider"
+              />
+
+              {/* Contact heading */}
+
+              <h3
+                className="zh-reveal
+                text-[19px] font-semibold
+                tracking-tight text-[#27366b]
+                sm:text-[21px]"
+                style={{
+                  animationDelay: '1980ms',
+                }}
+              >
+                Get in Touch
+              </h3>
+
+              {/* Contact description */}
+
+              <p
+                className="zh-reveal
+                mt-2 max-w-[510px]
+                text-[13px] font-normal
+                leading-[1.8] text-slate-600
+                sm:text-[14px]
+                md:text-[14px]"
+                style={{
+                  animationDelay: '2070ms',
+                }}
+              >
+                I'm always open to discussing
+                research ideas, academic collaborations,
+                and opportunities in AI, particularly
+                Vision-Language Models and Multimodal Learning.
+              </p>
+
+            </div>
+
+            {/* Social and contact buttons */}
 
             <SocialButtons />
           </div>
@@ -720,6 +776,16 @@ export function HeroSection() {
 
         /* Typewriter animation */
 
+        @keyframes zahraNameAppear {
+          from {
+            opacity: 0;
+          }
+
+          to {
+            opacity: 1;
+          }
+        }
+
         .zahra-name-character {
           position: relative;
           display: inline-block;
@@ -729,16 +795,6 @@ export function HeroSection() {
           animation:
             zahraNameAppear 1ms
             step-end backwards;
-        }
-
-        @keyframes zahraNameAppear {
-          from {
-            opacity: 0;
-          }
-
-          to {
-            opacity: 1;
-          }
         }
 
         /* Typing cursor */
@@ -836,6 +892,33 @@ export function HeroSection() {
             zhDrawLine .5s
             var(--zh-ease)
             1.48s both;
+        }
+
+        /* Get in Touch separator */
+
+        .zh-contact-section {
+          margin-top: 24px;
+        }
+
+        .zh-contact-divider {
+          width: 100%;
+          max-width: 440px;
+          height: 1px;
+          margin-bottom: 17px;
+
+          background: linear-gradient(
+            90deg,
+            rgba(99, 102, 241, .55) 0%,
+            rgba(167, 139, 250, .3) 55%,
+            rgba(167, 139, 250, 0) 100%
+          );
+
+          transform-origin: left center;
+
+          animation:
+            zhDrawLine .6s
+            var(--zh-ease)
+            1.9s both;
         }
 
         /* Responsive social buttons */
@@ -1088,6 +1171,14 @@ export function HeroSection() {
 
           .zh-cursor {
             width: 1.5px;
+          }
+
+          .zh-contact-section {
+            margin-top: 21px;
+          }
+
+          .zh-contact-divider {
+            margin-bottom: 14px;
           }
         }
 
