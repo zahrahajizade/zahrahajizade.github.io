@@ -1,4 +1,3 @@
-
 'use client';
 
 import ContactLink from '../contact-link';
@@ -9,7 +8,7 @@ import {
   Github,
   Linkedin,
   Mail,
-  ArrowUpRight,
+  Layers, Network, Camera, MessageCircle,
 } from 'lucide-react';
 
 /* Social links */
@@ -43,6 +42,8 @@ const researchInterests = [
 
 /* Personal information */
 
+const interestIcons = [Layers, Network, Camera, MessageCircle];
+
 const firstName = 'Zahra';
 const lastName = 'Hajizadeh';
 
@@ -68,7 +69,7 @@ function AnimatedName() {
       leading-[1.08] tracking-tight
       text-[#17213d]
       sm:text-[52px]
-      md:text-[44px]
+      md:text-[40px]
       lg:text-[56px]
       xl:text-[64px]"
     >
@@ -248,7 +249,7 @@ function SocialButtons() {
             className="zh-reveal"
             style={{
               animationDelay: `${
-                2180 + index * 100
+                2080 + index * 70
               }ms`,
             }}
           >
@@ -293,15 +294,6 @@ function SocialButtons() {
 
               <span>{item.label}</span>
 
-              <ArrowUpRight
-                size={13}
-                strokeWidth={1.7}
-                aria-hidden="true"
-                className="zh-social-arrow
-                text-indigo-400
-                transition-transform
-                duration-300"
-              />
             </ContactLink>
           </div>
         );
@@ -537,20 +529,8 @@ export function HeroSection() {
     >
       <HeroBackground />
 
-      {/* Main layout */}
-
-      <div
-        className="mx-auto w-full max-w-[1200px]
-        px-6 pb-12 pt-[120px] sm:px-12
-        md:pb-[77px] md:pt-[195px]
-        lg:px-16"
-      >
-        <div
-          className="grid items-center gap-9
-          md:grid-cols-[1.4fr_1fr]
-          md:gap-10 lg:gap-20
-          md:-translate-y-[20px]"
-        >
+      <div className="zh-wrap">
+        <div className="zh-intro">
           {/* Introduction */}
 
           <div
@@ -612,100 +592,40 @@ export function HeroSection() {
               from-indigo-500 to-violet-300"
             />
 
-            {/* Research interests */}
-
-            <ul
-              role="list"
-              aria-label="Research interests"
-              className="m-0 flex list-none
-              flex-col gap-[8px] p-0
-              text-[14px] font-normal
-              leading-[22px] text-slate-700
-              md:text-[15px]
-              md:leading-[24px]"
-            >
-              {researchInterests.map(
-                (interest, index) => (
-                  <li
-                    key={interest}
-                    className="zh-reveal
-                    flex items-start gap-[10px]"
-                    style={{
-                      animationDelay: `${
-                        1670 + index * 65
-                      }ms`,
-                    }}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="mt-[8.5px]
-                      h-[5px] w-[5px]
-                      shrink-0 rounded-full
-                      bg-indigo-600
-                      md:mt-[9.5px]"
-                    />
-
+            <ul aria-label="Research interests" role="list" className="zh-topics">
+              {researchInterests.map((interest, index) => {
+                const Icon = interestIcons[index] ?? Layers;
+                return (
+                  <li key={interest} className="zh-reveal"
+                    style={{ animationDelay: (1670 + index * 65) + 'ms' }}>
+                    <Icon size={25} strokeWidth={1.7} aria-hidden="true" />
                     <span>{interest}</span>
                   </li>
-                )
-              )}
+                );
+              })}
             </ul>
-
-            {/* Get in Touch section */}
-
-            <div className="zh-contact-section">
-
-              {/* Elegant separator */}
-
-              <div
-                aria-hidden="true"
-                className="zh-contact-divider"
-              />
-
-              {/* Contact heading */}
-
-              <h3
-                className="zh-reveal
-                text-[19px] font-semibold
-                tracking-tight text-[#27366b]
-                sm:text-[21px]"
-                style={{
-                  animationDelay: '1980ms',
-                }}
-              >
-                Get in Touch
-              </h3>
-
-              {/* Contact description */}
-
-              <p
-                className="zh-reveal
-                mt-2 max-w-[510px]
-                text-[13px] font-normal
-                leading-[1.8] text-slate-600
-                sm:text-[14px]
-                md:text-[14px]"
-                style={{
-                  animationDelay: '2070ms',
-                }}
-              >
-                I'm always open to discussing
-                research ideas, academic collaborations,
-                and opportunities in AI, particularly
-                Vision-Language Models and Multimodal Learning.
-              </p>
-
-            </div>
-
-            {/* Social and contact buttons */}
-
-            <SocialButtons />
           </div>
-
-          {/* Profile photograph */}
-
           <ProfilePhotograph />
         </div>
+
+        <section className="zh-connect" aria-labelledby="zh-contact-title">
+          <svg aria-hidden="true" className="zh-plane" viewBox="0 0 160 100"
+            fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M3 88 C60 93 71 38 43 47 C15 56 70 115 108 53"
+              strokeWidth="1.5" strokeDasharray="3 5" />
+            <g strokeWidth="1.8">
+              <path d="M81 22 L153 6 L129 54 L100 32 Z" fill="#fafaff"/>
+              <path d="M100 32 L153 6 L109 39 L104 54 Z" fill="#ebe8ff"/>
+              <path d="M104 54 L116 44" />
+            </g>
+          </svg>
+          <div className="zh-note zh-reveal" style={{ animationDelay: '1940ms' }}>
+            <h2 id="zh-contact-title">Let’s <em>Connect</em></h2>
+            <p>I’m open to research collaborations and new opportunities in AI,
+              especially in vision-language models and multimodal learning.</p>
+          </div>
+          <SocialButtons />
+        </section>
       </div>
 
       {/* Styles and animations */}
@@ -894,31 +814,81 @@ export function HeroSection() {
             1.48s both;
         }
 
-        /* Get in Touch separator */
-
-        .zh-contact-section {
-          margin-top: 24px;
+        .zh-wrap {
+          width: min(94%, 1280px);
+          margin: auto;
+          padding: clamp(142px, 12vw, 178px) 0 60px;
         }
-
-        .zh-contact-divider {
-          width: 100%;
-          max-width: 440px;
-          height: 1px;
-          margin-bottom: 17px;
-
-          background: linear-gradient(
-            90deg,
-            rgba(99, 102, 241, .55) 0%,
-            rgba(167, 139, 250, .3) 55%,
-            rgba(167, 139, 250, 0) 100%
-          );
-
-          transform-origin: left center;
-
-          animation:
-            zhDrawLine .6s
-            var(--zh-ease)
-            1.9s both;
+        .zh-intro {
+          display: grid;
+          grid-template-columns: minmax(0, 1.53fr) minmax(0, 1fr);
+          align-items: center;
+          gap: 5%;
+          padding: 0 4%;
+        }
+        .zh-topics {
+          display: grid;
+          grid-template-columns: auto 1fr;
+          gap: 22px clamp(16px, 3vw, 44px);
+          padding: 6px 0 0;
+          margin: 0;
+          color: #38415b;
+          font-size: clamp(14px, 1.25vw, 17px);
+          font-weight: 500;
+        }
+        .zh-topics li {display:flex;align-items:center;gap:12px}
+        .zh-topics svg {color:#6041de;flex:none}
+        .zh-connect {
+          display: flex;
+          align-items: center;
+          gap: clamp(18px, 2.2vw, 34px);
+          margin-top: clamp(65px, 7vw, 104px);
+          padding: clamp(24px, 2.6vw, 40px);
+          border: 1px solid #c9c4fa;
+          border-radius: 30px;
+          background: linear-gradient(110deg,#ffffffed,#fcfcffdb);
+          box-shadow: 0 16px 42px #5641ab0c;
+        }
+        .zh-plane {width:13%;max-width:155px;flex:none;color:#7140e7}
+        .zh-note {flex:1;min-width:0;border-left:1px solid #bcb3fa;padding-left:clamp(18px,2.2vw,34px)}
+        .zh-note h2 {
+          margin:0;
+          font-size:clamp(24px,2.15vw,30px);
+          line-height:1.15;
+          font-weight:700;
+          letter-spacing:-.04em;
+          color:#141d40;
+        }
+        .zh-note em {font-family:Georgia,serif;color:#6931cc;letter-spacing:-.025em}
+        .zh-note p {margin:9px 0 0;line-height:1.65;font-size:clamp(14px,1.08vw,16px);color:#474e68;text-wrap:pretty}
+        .zh-connect .zh-socials {width:36%;margin:0;gap:10px}
+        .zh-connect .zh-social-link {cursor:pointer;font-weight:600;font-size:13px}
+        .zh-connect .zh-social-link[href^="mailto:"] {
+          background:linear-gradient(125deg,#5437dc,#3027a5);
+          border-color:transparent;color:white;
+          box-shadow:0 6px 15px #4433bc24;
+        }
+        @media(max-width:1099px) {
+          .zh-intro {gap:24px;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+          .zh-connect {display:grid;grid-template-columns:14% 1fr;gap:18px 24px}
+          .zh-plane {width:100%;grid-row:1/3}
+          .zh-note {padding:0;border:0}
+          .zh-connect .zh-socials {width:100%}
+          .zh-topics {grid-template-columns:1fr;gap:12px}
+          .zh-topics svg {width:21px;height:21px}
+        }
+        @media(max-width:767px) {
+          .zh-wrap {width:90%;padding:125px 0 36px}
+          .zh-intro {grid-template-columns:1fr;gap:48px;padding:0 4%}
+          .zh-connect {position:relative;display:block;margin-top:30px;padding:22px 16px;border-radius:22px}
+          .zh-plane {position:absolute;width:60px;right:16px;top:12px}
+          .zh-note h2 {font-size:23px;padding-right:58px}
+          .zh-note p {margin-top:14px}
+          .zh-connect .zh-socials {margin:18px auto 0;max-width:none;gap:6px}
+        }
+        @media(max-width:340px) {
+          .zh-plane {display:none}
+          .zh-note h2 {padding:0}
         }
 
         /* Responsive social buttons */
@@ -978,14 +948,12 @@ export function HeroSection() {
             padding-inline: 2px;
           }
 
-          .zh-socials .zh-social-arrow {
-            display: none;
-          }
+
         }
 
         /* Very small screens */
 
-        @container links (max-width: 299px) {
+        @container links (max-width: 335px) {
           .zh-socials .zh-social-link {
             flex-direction: column;
             gap: 3px;
@@ -996,9 +964,7 @@ export function HeroSection() {
         /* Fallback for older browsers */
 
         @supports not (container-type: inline-size) {
-          .zh-socials .zh-social-arrow {
-            display: none;
-          }
+
 
           .zh-socials .zh-social-link {
             gap: 4px;
@@ -1025,10 +991,6 @@ export function HeroSection() {
               scale(1.03);
           }
 
-          .zh-social-link:hover
-          .zh-social-arrow {
-            transform: translate(2px, -2px);
-          }
         }
 
         .zh-social-link:focus-visible {
@@ -1173,13 +1135,6 @@ export function HeroSection() {
             width: 1.5px;
           }
 
-          .zh-contact-section {
-            margin-top: 21px;
-          }
-
-          .zh-contact-divider {
-            margin-bottom: 14px;
-          }
         }
 
         /* Accessibility */
