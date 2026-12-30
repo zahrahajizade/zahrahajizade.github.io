@@ -13,9 +13,26 @@ import {
 
 const papers = [
   {
+    name: 'CLIP',
+    paperTitle: 'Learning Transferable Visual Models From Natural Language Supervision',
+    questionNo: '01',
+    topic: 'Image–text matching',
+    author: 'Radford et al. · 2021',
+    link: 'https://arxiv.org/abs/2103.00020',
+    question: 'Which caption best matches the image?',
+    architectureImage: '/images/clip-architecture.webp',
+    architectureAlt: 'CLIP architecture: separate image and text encoders map inputs into a shared embedding space, trained with contrastive learning.',
+    notes: [
+      'CLIP learns to align images and text in a shared embedding space, where semantically related images and descriptions are close to each other.',
+      'CLIP can perform zero-shot classification and image–text retrieval without additional task-specific training.',
+      'CLIP uses separate image and text encoders to generate embeddings. Through contrastive learning, it uses cosine similarity and symmetric cross-entropy loss to bring matching pairs closer and push non-matching pairs apart.',
+      'What I find interesting about CLIP is its flexibility to recognize new categories through natural language. However, it cannot generate captions on its own and relies on image–text similarity to select the best match.',
+    ],
+  },
+  {
     name: 'Flamingo',
     paperTitle: 'Flamingo: a Visual Language Model for Few-Shot Learning',
-    questionNo: 'Q2',
+    questionNo: '02',
     topic: 'Vision-language generation',
     author: 'Alayrac et al. · 2022',
     link: 'https://arxiv.org/abs/2204.14198',
@@ -30,20 +47,20 @@ const papers = [
     ],
   },
   {
-    name: 'CLIP',
-    paperTitle: 'Learning Transferable Visual Models From Natural Language Supervision',
-    questionNo: 'Q1',
-    topic: 'Image–text matching',
-    author: 'Radford et al. · 2021',
-    link: 'https://arxiv.org/abs/2103.00020',
-    question: 'Which caption best matches the image?',
-    architectureImage: '/images/clip-architecture.webp',
-    architectureAlt: 'CLIP architecture: separate image and text encoders map inputs into a shared embedding space, trained with contrastive learning.',
+    name: 'BLIP',
+    paperTitle: 'BLIP: Bootstrapping Language-Image Pre-training for Unified Vision-Language Understanding and Generation',
+    questionNo: '03',
+    topic: 'Vision-language understanding and generation',
+    author: 'Li et al. · 2022',
+    link: 'https://arxiv.org/abs/2201.12086',
+    question: 'Can a model describe this image?',
+    architectureImage: '/images/blip-architecture.webp',
+    architectureAlt: 'BLIP architecture: image and text processing, ITC, ITM and LM training objectives, and CapFilt data cleaning.',
     notes: [
-      'CLIP learns to align images and text in a shared embedding space, where semantically related images and descriptions are close to each other.',
-      'CLIP can perform zero-shot classification and image–text retrieval without additional task-specific training.',
-      'CLIP uses separate image and text encoders to generate embeddings. Through contrastive learning, it uses cosine similarity and symmetric cross-entropy loss to bring matching pairs closer and push non-matching pairs apart.',
-      'What I find interesting about CLIP is its flexibility to recognize new categories through natural language. However, it cannot generate captions on its own and relies on image–text similarity to select the best match.',
+      'BLIP is a unified vision-language model designed to understand images and text while also generating natural language descriptions and answers. It combines image-text understanding and text generation within a single framework.',
+      'BLIP supports image-text matching, image-text understanding, image captioning, and visual question answering. It also introduces CapFilt, a method that improves noisy web datasets by generating synthetic captions and filtering out irrelevant image-text pairs.',
+      'BLIP uses a Vision Transformer (ViT) as its image encoder and a multimodal mixture of encoder-decoder (MED) for text processing. ITC aligns image and text representations using contrastive learning, ITM uses cross-attention to determine whether an image and text match, and LM generates text by predicting the next token based on visual information.',
+      'What I find interesting about BLIP is that it combines image-text understanding and language generation in one framework. Unlike CLIP, which mainly matches images with existing text, BLIP can also generate captions and answer questions about images. I also find CapFilt particularly interesting because it improves training data quality by combining caption generation with filtering.',
     ],
   },
 ];
@@ -236,25 +253,32 @@ function Notebook() {
 
 /* Paper visual examples */
 
-function Example({ clip }: { clip: boolean }) {
-  const imageSrc = clip
+function Example({ paperName }: { paperName: string }) {
+  const isClip = paperName === 'CLIP';
+  const isFlamingo = paperName === 'Flamingo';
+
+  const imageSrc = isClip
     ? '/images/clip-dog.webp'
-    : '/images/flamingo-cartoon.webp';
+    : isFlamingo
+      ? '/images/flamingo-cartoon.webp'
+      : '/images/blip-landscape.webp';
+
+  const imageAlt = isClip
+    ? 'Golden retriever running through a grassy field'
+    : isFlamingo
+      ? 'Pink flamingo standing in shallow water'
+      : 'Cartoon illustration of a mountain lake surrounded by pine trees';
 
   return (
     <div className="rn-demo">
       <img
         src={imageSrc}
-        alt={
-          clip
-            ? 'Golden retriever running through a grassy field'
-            : 'Pink flamingo standing in shallow water'
-        }
+        alt={imageAlt}
         width={900}
         height={900}
-        loading={clip ? 'lazy' : 'eager'}
+        loading={isClip ? 'lazy' : 'eager'}
         decoding="async"
-        fetchPriority={clip ? 'auto' : 'high'}
+        fetchPriority={isClip ? 'auto' : 'high'}
       />
 
       <svg
@@ -272,7 +296,7 @@ function Example({ clip }: { clip: boolean }) {
       </svg>
 
       <div className="rn-options">
-        {clip ? (
+        {isClip ? (
           <>
             <div className="rn-highlight rn-match">
               <span>A dog running</span>
@@ -287,11 +311,15 @@ function Example({ clip }: { clip: boolean }) {
           <>
             <div>
               <small>Question</small>
-              What is the bird doing?
+              {isFlamingo
+                ? 'What is the bird doing?'
+                : 'What can you see in this image?'}
             </div>
             <div className="rn-highlight">
               <small>Answer</small>
-              Standing in shallow water.
+              {isFlamingo
+                ? 'Standing in shallow water.'
+                : 'A lake surrounded by mountains.'}
             </div>
           </>
         )}
@@ -574,7 +602,7 @@ export default function ResearchPage() {
 
                 {/* Visual illustration */}
 
-                <Example clip={paper.name === 'CLIP'} />
+                <Example paperName={paper.name} />
 
               </div>
 
