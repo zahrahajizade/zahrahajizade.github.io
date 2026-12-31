@@ -621,8 +621,7 @@ export function HeroSection() {
           </svg>
           <div className="zh-note zh-reveal" style={{ animationDelay: '1940ms' }}>
             <h2 id="zh-contact-title">Let’s <em>Connect</em></h2>
-            <p>I’m open to research collaborations and new opportunities in AI,
-              especially in vision-language models and multimodal learning.</p>
+            <p>I’m open to research collaborations and new opportunities in AI<span className="zh-long">, especially in vision-language models and multimodal learning</span>.</p>
           </div>
           <SocialButtons />
         </section>
@@ -877,14 +876,42 @@ export function HeroSection() {
           .zh-topics {grid-template-columns:1fr;gap:12px}
           .zh-topics svg {width:21px;height:21px}
         }
-        @media(max-width:767px) {
-          .zh-wrap {width:90%;padding:125px 0 36px}
-          .zh-intro {grid-template-columns:1fr;gap:48px;padding:0 4%}
-          .zh-connect {position:relative;display:block;margin-top:30px;padding:22px 16px;border-radius:22px}
-          .zh-plane {position:absolute;width:60px;right:16px;top:12px}
-          .zh-note h2 {font-size:23px;padding-right:58px}
-          .zh-note p {margin-top:14px}
-          .zh-connect .zh-socials {margin:18px auto 0;max-width:none;gap:6px}
+        @media (max-width: 767px) {
+          .zh-wrap {width:min(92%,520px);padding:94px 0 26px}
+          .zh-intro {grid-template-columns:minmax(0,1fr);gap:36px;padding:0 4px}
+          .zh-intro .order-1 > div {max-width:clamp(150px,45vw,175px)}
+          .zh-intro .order-1 > div > .absolute.-inset-5 {inset:-16px}
+          .zh-intro .order-2 {text-align:center}
+          .zh-intro .order-2 > div:first-child {
+            justify-content:center;gap:8px;margin-bottom:10px
+          }
+          .zh-university-line {width:20px}
+          .zh-intro .order-2 > div:first-child::after {
+            content:"";width:20px;height:2px;background:#6366f1;
+            border-radius:2px;animation:zhDrawLine .4s var(--zh-ease) 1.15s both
+          }
+          .zh-intro h1 {font-size:clamp(28px,8.9vw,40px)}
+          .zh-intro h2 {
+            margin-top:8px;font-size:clamp(14px,4vw,17px);
+            line-height:1.45;text-wrap:balance
+          }
+          .zh-intro .zh-divider {margin:16px auto;transform-origin:center}
+          .zh-intro .zh-topics {
+            width:fit-content;max-width:100%;margin:0 auto;
+            padding:0;gap:9px;text-align:left;grid-template-columns:minmax(0,1fr)
+          }
+          .zh-topics li {gap:10px;line-height:21px}
+          .zh-topics svg {width:19px;height:19px}
+          .zh-connect {
+            position:relative;display:block;margin-top:22px;
+            padding:16px clamp(12px,4vw,20px);border-radius:20px
+          }
+          .zh-plane {position:absolute;width:52px;right:14px;top:10px}
+          .zh-note h2 {font-size:21px;padding-right:54px}
+          .zh-note p {margin-top:8px;font-size:14px;line-height:1.5}
+          .zh-note .zh-long {display:none}
+          .zh-connect .zh-socials {margin:14px auto 0;max-width:none;gap:8px}
+          .zh-connect .zh-social-link {min-height:48px;font-size:12px}
         }
         @media(max-width:340px) {
           .zh-plane {display:none}
