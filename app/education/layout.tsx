@@ -1,11 +1,11 @@
+import site from '@/lib/site';
 
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-const title = 'Education — Zahra Hajizadeh';
+const title = site.seo.education.title;
 
-const description =
-  'Academic background of Zahra Hajizadeh, M.Sc. student in Artificial Intelligence at the University of Kashan and B.Sc. graduate in Computer Engineering from Yasouj University, with research interests in Vision-Language Models and Multimodal Learning.';
+const description = site.seo.education.description;
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     url: '/education/',
     images: [
       {
-        url: '/images/social-preview.png',
+        url: site.seo.education.image,
         alt: 'Zahra Hajizadeh — Academic Portfolio',
       },
     ],
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title,
     description,
-    images: ['/images/social-preview.png'],
+    images: [site.seo.education.image],
   },
 };
 

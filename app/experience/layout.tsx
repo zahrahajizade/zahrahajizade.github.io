@@ -1,11 +1,11 @@
+import site from '@/lib/site';
 
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-const title = 'Experience — Zahra Hajizadeh';
+const title = site.seo.experience.title;
 
-const description =
-  'Teaching and academic experience of Zahra Hajizadeh, including teaching assistant roles in Machine Learning and Pattern Recognition at the University of Kashan, Introduction to Programming at Yasouj University, and experience as a Python Instructor.';
+const description = site.seo.experience.description;
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     url: '/experience/',
     images: [
       {
-        url: '/images/social-preview.png',
+        url: site.seo.experience.image,
         alt: 'Zahra Hajizadeh — Academic Portfolio',
       },
     ],
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title,
     description,
-    images: ['/images/social-preview.png'],
+    images: [site.seo.experience.image],
   },
 };
 

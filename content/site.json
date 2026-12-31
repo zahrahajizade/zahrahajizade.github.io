@@ -1,0 +1,339 @@
+{
+  "home": {
+    "firstName": "Zahra",
+    "lastName": "Hajizadeh",
+    "university": "University of Kashan",
+    "role": "M.Sc. Student in Artificial Intelligence",
+    "photo": "/images/profile.webp",
+    "interests": [
+      "Vision-Language Models",
+      "Multimodal Learning",
+      "Computer Vision",
+      "Natural Language Processing"
+    ],
+    "intro": "I’m open to research collaborations and new opportunities in AI",
+    "more": ", especially in vision-language models and multimodal learning",
+    "cv": ""
+  },
+  "contact": {
+    "email": "zahra.hajizadeh79ce@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/zahra-hajizadeh-67b819274/",
+    "github": "https://github.com/zahrahajizade"
+  },
+  "research": [
+    {
+      "name": "BLIP",
+      "paperTitle": "BLIP: Bootstrapping Language-Image Pre-training for Unified Vision-Language Understanding and Generation",
+      "questionNo": "03",
+      "topic": "Vision-language understanding and generation",
+      "author": "Li et al. · 2022",
+      "link": "https://arxiv.org/abs/2201.12086",
+      "question": "Can a model describe this image?",
+      "architectureImage": "/images/blip_architecture.webp",
+      "architectureAlt": "BLIP architecture: image and text processing, ITC, ITM and LM training objectives, and CapFilt data cleaning.",
+      "notes": [
+        "BLIP is a unified vision-language model designed to understand images and text while also generating natural language descriptions and answers. It combines image-text understanding and text generation within a single framework.",
+        "BLIP supports image-text matching, image-text understanding, image captioning, and visual question answering. It also introduces CapFilt, a method that improves noisy web datasets by generating synthetic captions and filtering out irrelevant image-text pairs.",
+        "BLIP uses a Vision Transformer (ViT) as its image encoder and a multimodal mixture of encoder-decoder (MED) for text processing. ITC aligns image and text representations using contrastive learning, ITM uses cross-attention to determine whether an image and text match, and LM generates text by predicting the next token based on visual information.",
+        "What I find interesting about BLIP is that it combines image-text understanding and language generation in one framework. Unlike CLIP, which mainly matches images with existing text, BLIP can also generate captions and answer questions about images. I also find CapFilt particularly interesting because it improves training data quality by combining caption generation with filtering."
+      ],
+      "id": "blip",
+      "image": "/images/blip-landscape.webp",
+      "alt": "Mountain lake",
+      "prompt": "What can you see in this image?",
+      "answer": "A lake surrounded by mountains.",
+      "matching": false
+    },
+    {
+      "name": "Flamingo",
+      "paperTitle": "Flamingo: a Visual Language Model for Few-Shot Learning",
+      "questionNo": "02",
+      "topic": "Vision-language generation",
+      "author": "Alayrac et al. · 2022",
+      "link": "https://arxiv.org/abs/2204.14198",
+      "question": "Can a model generate an answer about this image?",
+      "architectureImage": "/images/flamingo-architecture.webp",
+      "architectureAlt": "Flamingo architecture: a vision encoder, Perceiver Resampler, gated cross-attention, and a language model.",
+      "notes": [
+        "Flamingo connects visual and language models to generate natural language descriptions and answers based on images and videos.",
+        "Flamingo can perform image captioning, visual question answering, and other multimodal tasks using few-shot in-context learning without updating its model weights at inference time.",
+        "A vision encoder extracts visual features, and a Perceiver Resampler converts them into 64 visual tokens. Gated cross-attention layers let a frozen language model use these tokens as it generates text through next-token prediction.",
+        "I find Flamingo interesting because it goes beyond matching images with existing text, allowing a model to generate its own descriptions and answers by combining visual information with language generation."
+      ],
+      "id": "flamingo",
+      "image": "/images/flamingo-cartoon.webp",
+      "alt": "Flamingo standing in water",
+      "prompt": "What is the bird doing?",
+      "answer": "Standing in shallow water.",
+      "matching": false
+    },
+    {
+      "name": "CLIP",
+      "paperTitle": "Learning Transferable Visual Models From Natural Language Supervision",
+      "questionNo": "01",
+      "topic": "Image–text matching",
+      "author": "Radford et al. · 2021",
+      "link": "https://arxiv.org/abs/2103.00020",
+      "question": "Which caption best matches the image?",
+      "architectureImage": "/images/clip-architecture.webp",
+      "architectureAlt": "CLIP architecture: separate image and text encoders map inputs into a shared embedding space, trained with contrastive learning.",
+      "notes": [
+        "CLIP learns to align images and text in a shared embedding space, where semantically related images and descriptions are close to each other.",
+        "CLIP can perform zero-shot classification and image–text retrieval without additional task-specific training.",
+        "CLIP uses separate image and text encoders to generate embeddings. Through contrastive learning, it uses cosine similarity and symmetric cross-entropy loss to bring matching pairs closer and push non-matching pairs apart.",
+        "What I find interesting about CLIP is its flexibility to recognize new categories through natural language. However, it cannot generate captions on its own and relies on image–text similarity to select the best match."
+      ],
+      "id": "clip",
+      "image": "/images/clip-dog.webp",
+      "alt": "A golden retriever running",
+      "prompt": "A dog running",
+      "answer": "A cat sleeping",
+      "matching": true
+    }
+  ],
+  "articles": [
+    {
+      "id": "mvip",
+      "title": "Effect of Random Camera Reduction on Accuracy and Overconfidence in Vision-Language Driving Models",
+      "category": "Conference paper",
+      "status": "Presented",
+      "authors": "Zahra Hajizadeh, Hossein Ebrahimpour-Komleh",
+      "venue": "MVIP 2026",
+      "location": "University of Kashan, Iran",
+      "date": "11–12 November 2026",
+      "doi": "",
+      "link": "",
+      "pdf": "",
+      "abstract": "",
+      "image": ""
+    }
+  ],
+  "projects": [
+    {
+      "id": "academic-portfolio",
+      "category": "Web Development & Academic Portfolio",
+      "title": "Personal Academic Portfolio Website",
+      "description": "A responsive academic portfolio website showcasing my research interests, education, scientific publications, technical projects, and professional experience. Built with modern web technologies, featuring interactive animations, optimized performance, SEO, accessibility, and automated deployment through GitHub Actions.",
+      "technologies": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "GitHub Actions",
+        "GitHub Pages"
+      ],
+      "github": "https://github.com/zahrahajizade/zahrahajizade.github.io",
+      "date": "Dec 2026 – Present",
+      "demo": "",
+      "image": ""
+    },
+    {
+      "id": "environmental-monitoring",
+      "category": "Machine Learning & IoT",
+      "title": "Environmental Monitoring and Temperature Forecasting",
+      "description": "An environmental monitoring system that collects temperature and humidity data using a DHT22 sensor and an Arduino board. The collected data is stored in a database and displayed through a web interface. An LSTM model forecasts the minimum and maximum temperatures for the following day.",
+      "technologies": [
+        "Python",
+        "Arduino",
+        "DHT22",
+        "LSTM"
+      ],
+      "github": "https://github.com/zahrahajizade/final_project",
+      "date": "Oct 2023 – Jan 2024",
+      "demo": "",
+      "image": ""
+    }
+  ],
+  "education": [
+    {
+      "id": "msc",
+      "title": "M.Sc. in Artificial Intelligence",
+      "status": "In progress",
+      "university": "University of Kashan",
+      "location": "Kashan, Iran",
+      "date": "2025 – Present",
+      "gpa": "19.23 / 20",
+      "focus": "Research interests",
+      "details": "Vision-language models and multimodal learning",
+      "link": ""
+    },
+    {
+      "id": "bsc",
+      "title": "B.Sc. in Computer Engineering",
+      "status": "Completed",
+      "university": "Yasouj University",
+      "location": "Yasouj, Iran",
+      "date": "2020 – 2024",
+      "gpa": "16.48 / 20",
+      "focus": "Bachelor’s final project",
+      "details": "IoT-Based Environmental Monitoring and Temperature Forecasting",
+      "link": "https://github.com/zahrahajizade/final_project"
+    }
+  ],
+  "experience": [
+    {
+      "course": "Machine Learning and Pattern Recognition",
+      "location": "Kashan, Iran",
+      "id": "machine-learning-ta",
+      "title": "Teaching Assistant",
+      "organization": "University of Kashan",
+      "type": "Part-time",
+      "date": "Nov 2026 – Present",
+      "current": true,
+      "description": ""
+    },
+    {
+      "course": "",
+      "location": "",
+      "id": "python-instructor",
+      "title": "Python Instructor",
+      "organization": "Cultural Center",
+      "type": "Part-time",
+      "date": "Jun 2025 – Oct 2025",
+      "current": false,
+      "description": ""
+    },
+    {
+      "course": "Introduction to Programming",
+      "location": "Yasuj, Iran",
+      "id": "programming-ta",
+      "title": "Teaching Assistant",
+      "organization": "Yasouj University",
+      "type": "Part-time",
+      "date": "Feb 2023 – Jul 2023",
+      "current": false,
+      "description": ""
+    }
+  ],
+  "skills": [
+    {
+      "id": "s0",
+      "title": "Machine Learning",
+      "icon": "Brain",
+      "lines": [
+        "Scikit-learn · Classification · Regression",
+        "Ensemble Learning"
+      ]
+    },
+    {
+      "id": "s1",
+      "title": "Deep Learning",
+      "icon": "Network",
+      "lines": [
+        "PyTorch · Transfer Learning",
+        "CNNs · RNNs · GRU · LSTM"
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Computer Vision",
+      "icon": "Eye",
+      "lines": [
+        "OpenCV · Image Processing",
+        "Object Detection · Image Classification"
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "NLP & LLMs",
+      "icon": "MessageSquareText",
+      "lines": [
+        "Retrieval-Augmented Generation (RAG)",
+        "FAISS · Sentence Transformers"
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Hugging Face Models",
+      "icon": "Layers3",
+      "lines": [
+        "Multilingual-E5-Base · BERT-fa-base-uncased",
+        "NLLB-200-Distilled-600M"
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Programming & Tools",
+      "icon": "Code2",
+      "lines": [
+        "Python · Jupyter",
+        "Git · GitHub"
+      ]
+    }
+  ],
+  "certificates": [
+    {
+      "id": "c0",
+      "title": "Advanced Learning Algorithms",
+      "institution": "Stanford University",
+      "date": "Sep 2025",
+      "href": "https://www.coursera.org/account/accomplishments/records/H8GOYSB4MKF1",
+      "image": "",
+      "pdf": ""
+    },
+    {
+      "id": "c1",
+      "title": "Mathematics for Machine Learning: Linear Algebra",
+      "institution": "Imperial College London",
+      "date": "Sep 2025",
+      "href": "https://www.coursera.org/account/accomplishments/records/74IW01RQ271Y",
+      "image": "",
+      "pdf": ""
+    },
+    {
+      "id": "c2",
+      "title": "An Intuitive Introduction to Probability",
+      "institution": "University of Zurich",
+      "date": "Aug 2025",
+      "href": "https://www.coursera.org/account/accomplishments/records/K2189Q89DQWX",
+      "image": "",
+      "pdf": ""
+    },
+    {
+      "id": "c3",
+      "title": "Supervised Machine Learning: Regression and Classification",
+      "institution": "Stanford University",
+      "date": "Jul 2025",
+      "href": "https://www.coursera.org/account/accomplishments/records/KC873DNXCYHU",
+      "image": "",
+      "pdf": ""
+    }
+  ],
+  "seo": {
+    "home": {
+      "title": "Zahra Hajizadeh — Artificial Intelligence",
+      "description": "Explore the academic portfolio of Zahra Hajizadeh, M.Sc. student in Artificial Intelligence at the University of Kashan, focusing on Vision-Language Models, Multimodal Learning, Computer Vision, and Large Language Models.",
+      "image": "/images/social-preview.png"
+    },
+    "education": {
+      "title": "Education — Zahra Hajizadeh",
+      "description": "Academic background of Zahra Hajizadeh, M.Sc. student in Artificial Intelligence at the University of Kashan and B.Sc. graduate in Computer Engineering from Yasouj University, with research interests in Vision-Language Models and Multimodal Learning.",
+      "image": "/images/social-preview.png"
+    },
+    "research": {
+      "title": "Research — Zahra Hajizadeh",
+      "description": "Research notes by Zahra Hajizadeh on Vision-Language Models, Multimodal Learning, Computer Vision, and Large Language Models, including studies of CLIP and Flamingo.",
+      "image": "/images/social-preview.png"
+    },
+    "articles": {
+      "title": "Articles — Zahra Hajizadeh",
+      "description": "Conference papers and academic contributions by Zahra Hajizadeh on Vision-Language Models, Artificial Intelligence, and model reliability, including research presented at MVIP 2026.",
+      "image": "/images/social-preview.png"
+    },
+    "projects": {
+      "title": "Projects — Zahra Hajizadeh",
+      "description": "Explore academic and technical projects by Zahra Hajizadeh in Artificial Intelligence, Machine Learning, and Computer Engineering, including IoT-based environmental monitoring and LSTM-based temperature forecasting.",
+      "image": "/images/social-preview.png"
+    },
+    "experience": {
+      "title": "Experience — Zahra Hajizadeh",
+      "description": "Teaching and academic experience of Zahra Hajizadeh, including teaching assistant roles in Machine Learning and Pattern Recognition at the University of Kashan, Introduction to Programming at Yasouj University, and experience as a Python Instructor.",
+      "image": "/images/social-preview.png"
+    },
+    "skills": {
+      "title": "Skills — Zahra Hajizadeh",
+      "description": "Technical skills and selected certifications of Zahra Hajizadeh in Machine Learning, Deep Learning, Computer Vision, NLP, Large Language Models, Python, PyTorch, and Retrieval-Augmented Generation (RAG).",
+      "image": "/images/social-preview.png"
+    }
+  }
+}

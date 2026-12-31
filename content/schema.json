@@ -1,0 +1,162 @@
+{
+  "home": {
+    "firstName": "Zahra",
+    "lastName": "Hajizadeh",
+    "university": "University of Kashan",
+    "role": "M.Sc. Student in Artificial Intelligence",
+    "photo": "/images/profile.webp",
+    "interests": [
+      "Vision-Language Models",
+      "Multimodal Learning",
+      "Computer Vision",
+      "Natural Language Processing"
+    ],
+    "intro": "I’m open to research collaborations and new opportunities in AI",
+    "more": ", especially in vision-language models and multimodal learning",
+    "cv": ""
+  },
+  "contact": {
+    "email": "zahra.hajizadeh79ce@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/zahra-hajizadeh-67b819274/",
+    "github": "https://github.com/zahrahajizade"
+  },
+  "research": [
+    {
+      "name": "",
+      "paperTitle": "",
+      "questionNo": "",
+      "topic": "",
+      "author": "",
+      "link": "",
+      "question": "",
+      "architectureImage": "",
+      "architectureAlt": "",
+      "notes": [
+        ""
+      ],
+      "id": "",
+      "image": "",
+      "alt": "",
+      "prompt": "",
+      "answer": "",
+      "matching": false
+    }
+  ],
+  "articles": [
+    {
+      "id": "",
+      "title": "",
+      "category": "",
+      "status": "",
+      "authors": "",
+      "venue": "",
+      "location": "",
+      "date": "",
+      "doi": "",
+      "link": "",
+      "pdf": "",
+      "abstract": "",
+      "image": ""
+    }
+  ],
+  "projects": [
+    {
+      "id": "",
+      "category": "",
+      "title": "",
+      "description": "",
+      "technologies": [
+        ""
+      ],
+      "github": "",
+      "date": "",
+      "demo": "",
+      "image": ""
+    }
+  ],
+  "education": [
+    {
+      "id": "",
+      "title": "",
+      "status": "",
+      "university": "",
+      "location": "",
+      "date": "",
+      "gpa": "",
+      "focus": "",
+      "details": "",
+      "link": ""
+    }
+  ],
+  "experience": [
+    {
+      "course": "",
+      "location": "",
+      "id": "",
+      "title": "",
+      "organization": "",
+      "type": "",
+      "date": "",
+      "current": false,
+      "description": ""
+    }
+  ],
+  "skills": [
+    {
+      "id": "",
+      "title": "",
+      "icon": "",
+      "lines": [
+        ""
+      ]
+    }
+  ],
+  "certificates": [
+    {
+      "id": "",
+      "title": "",
+      "institution": "",
+      "date": "",
+      "href": "",
+      "image": "",
+      "pdf": ""
+    }
+  ],
+  "seo": {
+    "home": {
+      "title": "Zahra Hajizadeh — Artificial Intelligence",
+      "description": "Explore the academic portfolio of Zahra Hajizadeh, M.Sc. student in Artificial Intelligence at the University of Kashan, focusing on Vision-Language Models, Multimodal Learning, Computer Vision, and Large Language Models.",
+      "image": "/images/social-preview.png"
+    },
+    "education": {
+      "title": "Education — Zahra Hajizadeh",
+      "description": "Academic background of Zahra Hajizadeh, M.Sc. student in Artificial Intelligence at the University of Kashan and B.Sc. graduate in Computer Engineering from Yasouj University, with research interests in Vision-Language Models and Multimodal Learning.",
+      "image": "/images/social-preview.png"
+    },
+    "research": {
+      "title": "Research — Zahra Hajizadeh",
+      "description": "Research notes by Zahra Hajizadeh on Vision-Language Models, Multimodal Learning, Computer Vision, and Large Language Models, including studies of CLIP and Flamingo.",
+      "image": "/images/social-preview.png"
+    },
+    "articles": {
+      "title": "Articles — Zahra Hajizadeh",
+      "description": "Conference papers and academic contributions by Zahra Hajizadeh on Vision-Language Models, Artificial Intelligence, and model reliability, including research presented at MVIP 2026.",
+      "image": "/images/social-preview.png"
+    },
+    "projects": {
+      "title": "Projects — Zahra Hajizadeh",
+      "description": "Explore academic and technical projects by Zahra Hajizadeh in Artificial Intelligence, Machine Learning, and Computer Engineering, including IoT-based environmental monitoring and LSTM-based temperature forecasting.",
+      "image": "/images/social-preview.png"
+    },
+    "experience": {
+      "title": "Experience — Zahra Hajizadeh",
+      "description": "Teaching and academic experience of Zahra Hajizadeh, including teaching assistant roles in Machine Learning and Pattern Recognition at the University of Kashan, Introduction to Programming at Yasouj University, and experience as a Python Instructor.",
+      "image": "/images/social-preview.png"
+    },
+    "skills": {
+      "title": "Skills — Zahra Hajizadeh",
+      "description": "Technical skills and selected certifications of Zahra Hajizadeh in Machine Learning, Deep Learning, Computer Vision, NLP, Large Language Models, Python, PyTorch, and Retrieval-Augmented Generation (RAG).",
+      "image": "/images/social-preview.png"
+    }
+  }
+}

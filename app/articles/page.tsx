@@ -1,3 +1,5 @@
+import Rich from '@/components/rich';
+import site from '@/lib/site';
 
 import Image from 'next/image';
 import type { Metadata } from 'next';
@@ -15,10 +17,9 @@ import {
    Page SEO
 ========================================= */
 
-const title = 'Articles — Zahra Hajizadeh';
+const title = site.seo.articles.title;
 
-const description =
-  'Conference papers and academic contributions by Zahra Hajizadeh on Vision-Language Models, Artificial Intelligence, and model reliability, including research presented at MVIP 2026.';
+const description = site.seo.articles.description;
 
 export const metadata: Metadata = {
   title: {
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
     url: '/articles/',
     images: [
       {
-        url: '/images/social-preview.png',
+        url: site.seo.articles.image,
         alt: 'Zahra Hajizadeh — Academic Portfolio',
       },
     ],
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title,
     description,
-    images: ['/images/social-preview.png'],
+    images: [site.seo.articles.image],
   },
 };
 
@@ -58,7 +59,7 @@ export const metadata: Metadata = {
    Paper URL
 ========================================= */
 
-const paperUrl = '';
+
 
 function PaperLink({ url }: { url: string }) {
   try {
@@ -213,58 +214,20 @@ export default function ArticlesPage() {
 
         {/* Conference paper */}
 
-        <article aria-labelledby="mvip-paper">
-
-          <div className="za-row">
-
-            <small>
-              <Mic size={20} aria-hidden="true" />
-              Conference paper
-            </small>
-
-            <span className="za-status">
-              Presented
-            </span>
-
-          </div>
-
-          {/* Paper title */}
-
-          <h2 id="mvip-paper">
-            Effect of Random Camera Reduction on Accuracy and Overconfidence in Vision-Language Driving Models
-          </h2>
-
-          {/* Authors */}
-
-          <p>
-            <strong>Zahra Hajizadeh</strong>,
-            {' '}Hossein Ebrahimpour-Komleh
-          </p>
-
-          {/* Conference details */}
-
+        {site.articles.map(p=><article key={p.id} style={{marginBottom:24}}>
+          <div className="za-row"><small><Mic size={20}/>{p.category}</small><span className="za-status">{p.status}</span></div>
+          <h2>{p.title}</h2><p><strong>{p.authors.split(',')[0]}</strong>{p.authors.slice(p.authors.split(',')[0].length)}</p>
+          {p.image && <img loading="lazy" className="studio-img" src={p.image} alt={p.title}/>}
+          <Rich text={p.abstract}/>
           <div className="za-details">
-
-            <span>
-              <Landmark aria-hidden="true" />
-              MVIP 2026
-            </span>
-
-            <span>
-              <MapPin aria-hidden="true" />
-              University of Kashan, Iran
-            </span>
-
-            <span>
-              <Calendar aria-hidden="true" />
-              11–12 November 2026
-            </span>
-
-            <PaperLink url={paperUrl} />
-
+            {p.venue && <span><Landmark/>{p.venue}</span>}
+            {p.location && <span><MapPin/>{p.location}</span>}
+            {p.date && <span><Calendar/>{p.date}</span>}
+            {p.doi && <a className="studio-link" href={'https://doi.org/'+p.doi}>{p.doi}</a>}
+            {p.pdf && <a href={p.pdf} className="za-link">PDF ↗</a>}
+            {(p.link || (!p.pdf && !p.doi)) && <PaperLink url={p.link}/>}
           </div>
-
-        </article>
+        </article>)}
 
       </div>
 

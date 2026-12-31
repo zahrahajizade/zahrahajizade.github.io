@@ -1,6 +1,8 @@
 
 'use client';
 
+import site from '@/lib/site';
+import Rich from '@/components/rich';
 import { useEffect, useRef, useState } from 'react';
 
 import {
@@ -12,59 +14,7 @@ import {
 
 /* Research papers */
 
-const papers = [
-  {
-    name: 'BLIP',
-    paperTitle: 'BLIP: Bootstrapping Language-Image Pre-training for Unified Vision-Language Understanding and Generation',
-    questionNo: '03',
-    topic: 'Vision-language understanding and generation',
-    author: 'Li et al. · 2022',
-    link: 'https://arxiv.org/abs/2201.12086',
-    question: 'Can a model describe this image?',
-    architectureImage: '/images/blip_architecture.webp',
-    architectureAlt: 'BLIP architecture: image and text processing, ITC, ITM and LM training objectives, and CapFilt data cleaning.',
-    notes: [
-      'BLIP is a unified vision-language model designed to understand images and text while also generating natural language descriptions and answers. It combines image-text understanding and text generation within a single framework.',
-      'BLIP supports image-text matching, image-text understanding, image captioning, and visual question answering. It also introduces CapFilt, a method that improves noisy web datasets by generating synthetic captions and filtering out irrelevant image-text pairs.',
-      'BLIP uses a Vision Transformer (ViT) as its image encoder and a multimodal mixture of encoder-decoder (MED) for text processing. ITC aligns image and text representations using contrastive learning, ITM uses cross-attention to determine whether an image and text match, and LM generates text by predicting the next token based on visual information.',
-      'What I find interesting about BLIP is that it combines image-text understanding and language generation in one framework. Unlike CLIP, which mainly matches images with existing text, BLIP can also generate captions and answer questions about images. I also find CapFilt particularly interesting because it improves training data quality by combining caption generation with filtering.',
-    ],
-  },
-  {
-    name: 'Flamingo',
-    paperTitle: 'Flamingo: a Visual Language Model for Few-Shot Learning',
-    questionNo: '02',
-    topic: 'Vision-language generation',
-    author: 'Alayrac et al. · 2022',
-    link: 'https://arxiv.org/abs/2204.14198',
-    question: 'Can a model generate an answer about this image?',
-    architectureImage: '/images/flamingo-architecture.webp',
-    architectureAlt: 'Flamingo architecture: a vision encoder, Perceiver Resampler, gated cross-attention, and a language model.',
-    notes: [
-      'Flamingo connects visual and language models to generate natural language descriptions and answers based on images and videos.',
-      'Flamingo can perform image captioning, visual question answering, and other multimodal tasks using few-shot in-context learning without updating its model weights at inference time.',
-      'A vision encoder extracts visual features, and a Perceiver Resampler converts them into 64 visual tokens. Gated cross-attention layers let a frozen language model use these tokens as it generates text through next-token prediction.',
-      'I find Flamingo interesting because it goes beyond matching images with existing text, allowing a model to generate its own descriptions and answers by combining visual information with language generation.',
-    ],
-  },
-  {
-    name: 'CLIP',
-    paperTitle: 'Learning Transferable Visual Models From Natural Language Supervision',
-    questionNo: '01',
-    topic: 'Image–text matching',
-    author: 'Radford et al. · 2021',
-    link: 'https://arxiv.org/abs/2103.00020',
-    question: 'Which caption best matches the image?',
-    architectureImage: '/images/clip-architecture.webp',
-    architectureAlt: 'CLIP architecture: separate image and text encoders map inputs into a shared embedding space, trained with contrastive learning.',
-    notes: [
-      'CLIP learns to align images and text in a shared embedding space, where semantically related images and descriptions are close to each other.',
-      'CLIP can perform zero-shot classification and image–text retrieval without additional task-specific training.',
-      'CLIP uses separate image and text encoders to generate embeddings. Through contrastive learning, it uses cosine similarity and symmetric cross-entropy loss to bring matching pairs closer and push non-matching pairs apart.',
-      'What I find interesting about CLIP is its flexibility to recognize new categories through natural language. However, it cannot generate captions on its own and relies on image–text similarity to select the best match.',
-    ],
-  },
-];
+const papers = site.research;
 
 const headings = [
   'Main Idea',
@@ -254,22 +204,10 @@ function Notebook() {
 
 /* Paper visual examples */
 
-function Example({ paperName }: { paperName: string }) {
-  const isClip = paperName === 'CLIP';
-  const isFlamingo = paperName === 'Flamingo';
-
-  const imageSrc = isClip
-    ? '/images/clip-dog.webp'
-    : isFlamingo
-      ? '/images/flamingo-cartoon.webp'
-      : '/images/blip-landscape.webp';
-
-  const imageAlt = isClip
-    ? 'Golden retriever running through a grassy field'
-    : isFlamingo
-      ? 'Pink flamingo standing in shallow water'
-      : 'Cartoon illustration of a mountain lake surrounded by pine trees';
-
+function Example({paper}:{paper:(typeof papers)[number]}) {
+  const {matching:isClip,image:imageSrc,alt:imageAlt}=paper;
+  if (!imageSrc) return null;
+  if (!paper.prompt) return <img className="studio-img" src={imageSrc} alt={imageAlt} />;
   return (
     <div className="rn-demo">
       <img
@@ -300,10 +238,10 @@ function Example({ paperName }: { paperName: string }) {
         {isClip ? (
           <>
             <div className="rn-highlight rn-match">
-              <span>A dog running</span>
+              <span>{paper.prompt}</span>
               <Check size={17} aria-hidden="true" />
             </div>
-            <div>A cat sleeping</div>
+            <div>{paper.answer}</div>
             <span className="rn-result" aria-hidden="true">
               Correct match
             </span>
@@ -312,15 +250,11 @@ function Example({ paperName }: { paperName: string }) {
           <>
             <div>
               <small>Question</small>
-              {isFlamingo
-                ? 'What is the bird doing?'
-                : 'What can you see in this image?'}
+              {paper.prompt}
             </div>
             <div className="rn-highlight">
               <small>Answer</small>
-              {isFlamingo
-                ? 'Standing in shallow water.'
-                : 'A lake surrounded by mountains.'}
+              {paper.answer}
             </div>
           </>
         )}
@@ -522,14 +456,14 @@ export default function ResearchPage() {
         <h2>Paper notes</h2>
 
         {papers.map((paper) => {
-          const active = open === paper.name;
+          const active = open === paper.id;
 
           const Arrow = active
             ? ArrowUp
             : ArrowDown;
 
           return (
-            <article key={paper.name}>
+            <article key={paper.id}>
 
               <div className="rn-grid">
 
@@ -562,7 +496,7 @@ export default function ResearchPage() {
                     <button
                       type="button"
                       aria-expanded={active}
-                      aria-controls={paper.name}
+                      aria-controls={paper.id}
                       aria-label={`${
                         active
                           ? 'Close notes'
@@ -570,7 +504,7 @@ export default function ResearchPage() {
                       } for ${paper.name}`}
                       onClick={() =>
                         setOpen(
-                          active ? null : paper.name
+                          active ? null : paper.id
                         )
                       }
                     >
@@ -603,14 +537,14 @@ export default function ResearchPage() {
 
                 {/* Visual illustration */}
 
-                <Example paperName={paper.name} />
+                <Example paper={paper} />
 
               </div>
 
               {/* Expandable research notes */}
 
               <div
-                id={paper.name}
+                id={paper.id}
                 aria-hidden={!active}
                 className="rn-panel"
               >
@@ -621,7 +555,7 @@ export default function ResearchPage() {
                       (note, index) => (
                         <div key={index}>
                           <h4>{headings[index]}</h4>
-                          <p>{note}</p>
+                          <Rich text={note} />
                         </div>
                       )
                     )}
@@ -630,7 +564,7 @@ export default function ResearchPage() {
 
                   {/* Architecture image */}
 
-                  <section
+                  {paper.architectureImage && <section
                     className="rn-architecture"
                     aria-label={`${paper.name} model architecture`}
                   >
@@ -641,7 +575,7 @@ export default function ResearchPage() {
                     </p>
 
                     <ArchitectureDiagram paper={paper} active={active} />
-                  </section>
+                  </section>}
 
                 </div>
               </div>

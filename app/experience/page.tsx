@@ -1,5 +1,7 @@
 'use client';
 
+import site from '@/lib/site';
+import Rich from '@/components/rich';
 import { useEffect, useRef } from 'react';
 
 import {
@@ -9,62 +11,7 @@ import {
 
 /* Experience information */
 
-const experiences = [
-  {
-    id: 'machine-learning-ta',
-
-    title: 'Teaching Assistant',
-
-    course:
-      'Machine Learning and Pattern Recognition',
-
-    organization: 'University of Kashan',
-
-    type: 'Part-time',
-
-    location: 'Kashan, Iran',
-
-    date: 'Nov 2026 – Present',
-
-    current: true,
-  },
-
-  {
-    id: 'python-instructor',
-
-    title: 'Python Instructor',
-
-    course: '',
-
-    organization: 'Cultural Center',
-
-    type: 'Part-time',
-
-    location: '',
-
-    date: 'Jun 2025 – Oct 2025',
-
-    current: false,
-  },
-
-  {
-    id: 'programming-ta',
-
-    title: 'Teaching Assistant',
-
-    course: 'Introduction to Programming',
-
-    organization: 'Yasouj University',
-
-    type: 'Part-time',
-
-    location: 'Yasuj, Iran',
-
-    date: 'Feb 2023 – Jul 2023',
-
-    current: false,
-  },
-];
+const experiences = site.experience;
 
 /* Machine learning classification points */
 
@@ -1095,7 +1042,7 @@ export default function ExperiencePage() {
 
                       <h2>
                         {item.title}
-                      </h2>
+                      </h2><Rich text={item.description}/>
 
                       {item.current && (
                         <span className="ze-badge">

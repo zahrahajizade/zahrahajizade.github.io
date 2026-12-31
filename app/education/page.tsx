@@ -1,5 +1,7 @@
 'use client';
 
+import site from '@/lib/site';
+import Rich from '@/components/rich';
 import { useEffect, useRef } from 'react';
 import {
   GraduationCap,
@@ -596,9 +598,7 @@ export default function EducationPage() {
           md:pb-24 md:pt-10"
         >
 
-          {/* Master's degree */}
-
-          <article
+{site.education.map((degree,i)=><div key={degree.id}>{i>0 && <div className="edu-separator my-9 h-px bg-indigo-100"/>}          <article
             className="edu-reveal
             group relative
             flex items-start
@@ -646,7 +646,7 @@ export default function EducationPage() {
                   sm:text-[21px]
                   lg:text-[23px]"
                 >
-                  M.Sc. in Artificial Intelligence
+                  {degree.title}
                 </h2>
 
                 <span
@@ -666,7 +666,7 @@ export default function EducationPage() {
                     bg-indigo-500"
                   />
 
-                  In progress
+                  {degree.status}
                 </span>
               </div>
 
@@ -690,7 +690,7 @@ export default function EducationPage() {
                     aria-hidden="true"
                   />
 
-                  University of Kashan
+                  {degree.university}
                 </div>
 
                 <span
@@ -701,13 +701,13 @@ export default function EducationPage() {
                 />
 
                 <span className="text-slate-500">
-                  Kashan, Iran
+                  {degree.location}
                 </span>
               </div>
 
               <p className="mt-2 flex flex-wrap items-center gap-1.5 text-[13px] text-slate-600 sm:text-sm">
                 <CalendarDays size={15} strokeWidth={1.7} aria-hidden="true" className="text-indigo-600" />
-                <span><time dateTime="2025">2025</time> – Present</span>
+                <span>{degree.date}</span>
               </p>
 
               <div className="relative mt-5 space-y-4 pl-4 sm:pl-5">
@@ -719,193 +719,22 @@ export default function EducationPage() {
                   className="edu-reveal flex flex-wrap items-center gap-2 text-[13px] text-slate-600 sm:text-sm"
                 >
                   <Award size={18} strokeWidth={1.6} className="text-indigo-600" aria-hidden="true" />
-                  Current GPA
-                  <strong className="font-semibold tabular-nums text-indigo-700">19.23 / 20</strong>
+                  {degree.gpa && 'GPA'}
+                  <strong className="font-semibold tabular-nums text-indigo-700">{degree.gpa}</strong>
                 </p>
                 <div
                   className="edu-reveal flex flex-col items-start gap-3 md:flex-row md:items-center md:justify-between md:gap-6"
                 >
                   <div className="min-w-0">
                     <h3 className="text-[13px] font-semibold text-slate-800 sm:text-sm">
-                      Research interests
+                      {degree.focus}
                     </h3>
-                    <p className="mt-1 text-[13px] leading-6 text-slate-600 sm:text-sm">
-                      Vision-language models and multimodal learning
-                    </p>
+                    <Rich text={degree.details}/>{degree.link && <a className="studio-link" href={degree.link}>Project ↗</a>}
                   </div>
                 </div>
               </div>
             </div>
-          </article>
-
-          {/* Elegant separator */}
-
-          <div
-            aria-hidden="true"
-            className="edu-separator
-            my-9 h-px w-full
-            bg-gradient-to-r
-            from-indigo-200
-            via-indigo-300/70
-            to-indigo-100
-            sm:my-11"
-          />
-
-          {/* Bachelor's degree */}
-
-          <article
-            className="edu-reveal
-            group relative flex
-            items-start gap-4
-            sm:gap-6 md:gap-7"
-          >
-            {/* Degree icon */}
-
-            <div
-              className="edu-degree-icon
-              flex h-12 w-12
-              shrink-0 items-center
-              justify-center
-              rounded-[16px]
-              bg-indigo-50 text-indigo-600
-              sm:h-[60px] sm:w-[60px]
-              sm:rounded-[19px]"
-            >
-              <GraduationCap
-                aria-hidden="true"
-                strokeWidth={1.45}
-                className="h-6 w-6
-                sm:h-[30px] sm:w-[30px]"
-              />
-            </div>
-
-            <div className="min-w-0 flex-1">
-
-              {/* Degree and status */}
-
-              <div
-                className="flex flex-col
-                items-start gap-2
-                sm:flex-row
-                sm:items-center
-                sm:justify-between
-                sm:gap-5"
-              >
-                <h2
-                  className="text-[18px]
-                  font-semibold
-                  leading-snug
-                  tracking-[-0.035em]
-                  text-[#17213d]
-                  sm:text-[21px]
-                  lg:text-[23px]"
-                >
-                  B.Sc. in Computer Engineering
-                </h2>
-
-                <span
-                  className="inline-flex
-                  shrink-0 items-center
-                  gap-1.5 rounded-full
-                  border border-indigo-100
-                  bg-indigo-50/90
-                  px-3 py-1.5
-                  text-[11px] font-medium
-                  text-indigo-700"
-                >
-                  <Check
-                    size={13}
-                    strokeWidth={1.9}
-                    aria-hidden="true"
-                  />
-
-                  Completed
-                </span>
-              </div>
-
-              {/* University */}
-
-              <div
-                className="mt-2 flex
-                flex-wrap items-center
-                gap-x-3 gap-y-1
-                text-[13px]
-                sm:text-[14px]"
-              >
-                <div
-                  className="inline-flex
-                  items-center gap-1.5
-                  font-medium text-indigo-600"
-                >
-                  <MapPin
-                    size={15}
-                    strokeWidth={1.7}
-                    aria-hidden="true"
-                  />
-
-                  Yasouj University
-                </div>
-
-                <span
-                  aria-hidden="true"
-                  className="hidden h-3.5
-                  w-px bg-indigo-200
-                  sm:block"
-                />
-
-                <span className="text-slate-500">
-                  Yasouj, Iran
-                </span>
-              </div>
-
-              <p className="mt-2 flex flex-wrap items-center gap-1.5 text-[13px] text-slate-600 sm:text-sm">
-                <CalendarDays size={15} strokeWidth={1.7} aria-hidden="true" className="text-indigo-600" />
-                <span><time dateTime="2020">2020</time> – <time dateTime="2024">2024</time></span>
-              </p>
-
-              <div className="relative mt-5 space-y-4 pl-4 sm:pl-5">
-                <div
-                  aria-hidden="true"
-                  className="edu-timeline absolute inset-y-1 left-0 w-px bg-indigo-200"
-                />
-                <p
-                  className="edu-reveal flex flex-wrap items-center gap-2 text-[13px] text-slate-600 sm:text-sm"
-                >
-                  <Award size={18} strokeWidth={1.6} className="text-indigo-600" aria-hidden="true" />
-                  GPA
-                  <strong className="font-semibold tabular-nums text-indigo-700">16.48 / 20</strong>
-                </p>
-                <div
-                  className="edu-reveal flex flex-col items-start gap-3 md:flex-row md:items-center md:justify-between md:gap-6"
-                >
-                  <div className="min-w-0">
-                    <h3 className="text-[13px] font-semibold text-slate-800 sm:text-sm">
-                      Bachelor’s final project
-                    </h3>
-                    <p className="mt-1 text-[13px] leading-6 text-slate-600 sm:text-sm">
-                      IoT-Based Environmental Monitoring and Temperature Forecasting
-                    </p>
-                  </div>
-                  <a
-                    href="https://github.com/zahrahajizade/final_project"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="View the bachelor’s project on GitHub (opens in a new tab)"
-                    className="inline-flex min-h-[44px] shrink-0 items-center gap-2
-                      rounded-xl border border-indigo-200 bg-white px-4 py-2
-                      text-[13px] font-medium text-indigo-700 shadow-sm
-                      transition duration-300 hover:border-indigo-400 hover:shadow-md
-                      motion-safe:hover:-translate-y-0.5 focus-visible:ring-2
-                      focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
-                  >
-                    <Github size={17} strokeWidth={1.7} aria-hidden="true" />
-                    GitHub
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
+          </article></div>)}
 
         </section>
       </div>

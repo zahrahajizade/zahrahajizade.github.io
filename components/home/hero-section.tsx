@@ -1,5 +1,6 @@
 'use client';
 
+import site from '@/lib/site';
 import ContactLink from '../contact-link';
 import { useState } from 'react';
 import Image from 'next/image';
@@ -16,36 +17,31 @@ import {
 const socialLinks = [
   {
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/zahra-hajizadeh-67b819274/',
+    href: site.contact.linkedin,
     icon: Linkedin,
   },
   {
     label: 'GitHub',
-    href: 'https://github.com/zahrahajizade',
+    href: site.contact.github,
     icon: Github,
   },
   {
     label: 'Email',
-    href: 'mailto:zahra.hajizadeh79ce@gmail.com',
+    href: 'mailto:'+site.contact.email,
     icon: Mail,
   },
 ];
 
 /* Research interests */
 
-const researchInterests = [
-  'Vision-Language Models',
-  'Multimodal Learning',
-  'Computer Vision',
-  'Natural Language Processing',
-];
+const researchInterests = site.home.interests;
 
 /* Personal information */
 
 const interestIcons = [Layers, Network, Camera, MessageCircle];
 
-const firstName = 'Zahra';
-const lastName = 'Hajizadeh';
+const {firstName,lastName}=site.home;
+
 
 const lastNameColors = [
   '#4338ca',
@@ -64,7 +60,7 @@ const lastNameColors = [
 function AnimatedName() {
   return (
     <h1
-      aria-label="Zahra Hajizadeh"
+      aria-label={firstName+' '+lastName}
       className="text-[36px] font-bold
       leading-[1.08] tracking-tight
       text-[#17213d]
@@ -267,7 +263,7 @@ function SocialButtons() {
               }
               aria-label={
                 item.label === 'Email'
-                  ? 'Send an email to Zahra Hajizadeh'
+                  ? 'Send an email to '+site.home.firstName+' '+site.home.lastName
                   : `${item.label} (opens in a new tab)`
               }
               title={item.label}
@@ -467,8 +463,8 @@ function ProfilePhotograph() {
             >
               {!imageError ? (
                 <Image
-                  src="/images/profile.webp"
-                  alt="Zahra Hajizadeh"
+                  src={site.home.photo}
+                  alt={firstName+' '+lastName}
                   fill
                   priority
                   unoptimized
@@ -482,7 +478,7 @@ function ProfilePhotograph() {
               ) : (
                 <div
                   role="img"
-                  aria-label="Zahra Hajizadeh"
+                  aria-label={firstName+' '+lastName}
                   className="flex h-full w-full
                   items-center justify-center"
                 >
@@ -559,7 +555,7 @@ export function HeroSection() {
                   animationDelay: '1.22s',
                 }}
               >
-                University of Kashan
+                {site.home.university}
               </span>
             </div>
 
@@ -579,7 +575,7 @@ export function HeroSection() {
                 animationDelay: '1.33s',
               }}
             >
-              M.Sc. Student in Artificial Intelligence
+              {site.home.role}
             </h2>
 
             {/* Animated divider */}
@@ -603,7 +599,7 @@ export function HeroSection() {
                   </li>
                 );
               })}
-            </ul>
+            </ul>{site.home.cv && <a className="studio-link inline-block mt-4" href={site.home.cv}>Download CV ↓</a>}
           </div>
           <ProfilePhotograph />
         </div>
@@ -621,7 +617,7 @@ export function HeroSection() {
           </svg>
           <div className="zh-note zh-reveal" style={{ animationDelay: '1940ms' }}>
             <h2 id="zh-contact-title">Let’s <em>Connect</em></h2>
-            <p>I’m open to research collaborations and new opportunities in AI<span className="zh-long">, especially in vision-language models and multimodal learning</span>.</p>
+            <p>{site.home.intro}<span className="zh-long">{site.home.more}</span>.</p>
           </div>
           <SocialButtons />
         </section>

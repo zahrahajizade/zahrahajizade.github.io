@@ -1,11 +1,11 @@
+import site from '@/lib/site';
 
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-const title = 'Projects — Zahra Hajizadeh';
+const title = site.seo.projects.title;
 
-const description =
-  'Explore academic and technical projects by Zahra Hajizadeh in Artificial Intelligence, Machine Learning, and Computer Engineering, including IoT-based environmental monitoring and LSTM-based temperature forecasting.';
+const description = site.seo.projects.description;
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     url: '/projects/',
     images: [
       {
-        url: '/images/social-preview.png',
+        url: site.seo.projects.image,
         alt: 'Zahra Hajizadeh — Academic Portfolio',
       },
     ],
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title,
     description,
-    images: ['/images/social-preview.png'],
+    images: [site.seo.projects.image],
   },
 };
 

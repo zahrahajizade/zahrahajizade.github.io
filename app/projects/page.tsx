@@ -1,3 +1,5 @@
+import site from '@/lib/site';
+import Rich from '@/components/rich';
 import {
   Github,
   ArrowUpRight,
@@ -6,56 +8,7 @@ import {
 
 /* Project information */
 
-const projects = [
-  {
-    id: 'academic-portfolio',
-
-    category: 'Web Development & Academic Portfolio',
-
-    title: 'Personal Academic Portfolio Website',
-
-    description:
-      'A responsive academic portfolio website showcasing my research interests, education, scientific publications, technical projects, and professional experience. Built with modern web technologies, featuring interactive animations, optimized performance, SEO, accessibility, and automated deployment through GitHub Actions.',
-
-    technologies: [
-      'Next.js',
-      'React',
-      'TypeScript',
-      'Tailwind CSS',
-      'GitHub Actions',
-      'GitHub Pages',
-    ],
-
-    github:
-      'https://github.com/zahrahajizade/zahrahajizade.github.io',
-
-    date: 'Dec 2026 – Present',
-  },
-
-  {
-    id: 'environmental-monitoring',
-
-    category: 'Machine Learning & IoT',
-
-    title:
-      'Environmental Monitoring and Temperature Forecasting',
-
-    description:
-      'An environmental monitoring system that collects temperature and humidity data using a DHT22 sensor and an Arduino board. The collected data is stored in a database and displayed through a web interface. An LSTM model forecasts the minimum and maximum temperatures for the following day.',
-
-    technologies: [
-      'Python',
-      'Arduino',
-      'DHT22',
-      'LSTM',
-    ],
-
-    github:
-      'https://github.com/zahrahajizade/final_project',
-
-    date: 'Oct 2023 – Jan 2024',
-  },
-];
+const projects = site.projects;
 
 /* Illustrative Python code */
 
@@ -816,10 +769,9 @@ export default function ProjectsPage() {
                   {project.date}
                 </div>
 
-                <p>
-                  {project.description}
-                </p>
-
+                <Rich text={project.description}/>
+                {project.image && <img loading="lazy" className="studio-img" src={project.image} alt={project.title}/>}
+                {project.demo && <a className="studio-link" href={project.demo}>Live demo ↗</a>}
               </div>
 
               {/* Technologies and GitHub */}
@@ -842,7 +794,7 @@ export default function ProjectsPage() {
                   )}
                 </ul>
 
-                <a
+                {project.github && <a
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -863,7 +815,7 @@ export default function ProjectsPage() {
                     aria-hidden="true"
                     className="zp-arrow"
                   />
-                </a>
+                </a>}
 
               </div>
             </article>

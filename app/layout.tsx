@@ -1,29 +1,23 @@
+import 'katex/dist/katex.min.css';
+import site from '@/lib/site';
 import './globals.css';
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import '@fontsource-variable/inter';
 
 import { ThemeProvider } from '@/components/theme-provider';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 
-const inter = Inter({
-  subsets: ['latin'],
-  display: 'swap',
-});
+
 
 /* =========================================
    Website information
 ========================================= */
 
 const siteUrl = 'https://zahrahajizadeh.cv';
-const siteName = 'Zahra Hajizadeh';
+const siteName = site.home.firstName+' '+site.home.lastName;
 
-const siteDescription =
-  'Academic portfolio of Zahra Hajizadeh, M.Sc. student in Artificial Intelligence at the University of Kashan, with research interests in Vision-Language Models, Multimodal Learning, Computer Vision, and Large Language Models.';
-
-/* =========================================
-   Favicon
-========================================= */
+const siteDescription = site.seo.home.description;
 
 const favicon = `data:image/svg+xml,${encodeURIComponent(`
   <svg
@@ -131,7 +125,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     siteName,
 
-    title: 'Zahra Hajizadeh — Artificial Intelligence',
+    title: site.seo.home.title,
 
     description: siteDescription,
 
@@ -148,7 +142,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
 
-    title: 'Zahra Hajizadeh — Artificial Intelligence',
+    title: site.seo.home.title,
 
     description: siteDescription,
 
@@ -180,15 +174,15 @@ const personSchema = {
 
   url: `${siteUrl}/`,
 
-  image: `${siteUrl}/images/profile.webp`,
+  image: `${siteUrl}${site.home.photo}`,
 
   description: siteDescription,
 
-  jobTitle: 'M.Sc. Student in Artificial Intelligence',
+  jobTitle: site.home.role,
 
   affiliation: {
     '@type': 'CollegeOrUniversity',
-    name: 'University of Kashan',
+    name: site.home.university,
   },
 
   alumniOf: {
@@ -196,20 +190,10 @@ const personSchema = {
     name: 'Yasouj University',
   },
 
-  knowsAbout: [
-    'Artificial Intelligence',
-    'Vision-Language Models',
-    'Multimodal Learning',
-    'Computer Vision',
-    'Large Language Models',
-    'Natural Language Processing',
-    'Deep Learning',
-    'Machine Learning',
-  ],
-
+  knowsAbout: site.home.interests,
   sameAs: [
-    'https://github.com/zahrahajizade',
-    'https://www.linkedin.com/in/zahra-hajizadeh-67b819274/',
+    site.contact.github,
+    site.contact.linkedin,
   ],
 };
 
@@ -248,7 +232,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.className} bg-[#fafbff]`}>
+      <body className={`inter-local bg-[#fafbff]`}>
 
         {/* Person structured data */}
 

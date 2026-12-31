@@ -1,10 +1,10 @@
+import site from '@/lib/site';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-const title = 'Research — Zahra Hajizadeh';
+const title = site.seo.research.title;
 
-const description =
-  'Research notes by Zahra Hajizadeh on Vision-Language Models, Multimodal Learning, Computer Vision, and Large Language Models, including studies of CLIP and Flamingo.';
+const description = site.seo.research.description;
 
 export const metadata: Metadata = {
   title: {
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     url: '/research/',
     images: [
       {
-        url: '/images/social-preview.png',
+        url: site.seo.research.image,
         alt: 'Zahra Hajizadeh — Academic Portfolio',
       },
     ],
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title,
     description,
-    images: ['/images/social-preview.png'],
+    images: [site.seo.research.image],
   },
 };
 

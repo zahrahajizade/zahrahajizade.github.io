@@ -1,9 +1,9 @@
+import site from '@/lib/site';
 import type { Metadata } from 'next';
 
-const title = 'Skills — Zahra Hajizadeh';
+const title = site.seo.skills.title;
 
-const description =
-  'Technical skills and selected certifications of Zahra Hajizadeh in Machine Learning, Deep Learning, Computer Vision, NLP, Large Language Models, Python, PyTorch, and Retrieval-Augmented Generation (RAG).';
+const description = site.seo.skills.description;
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     url: '/skills/',
     images: [
       {
-        url: '/images/social-preview.png',
+        url: site.seo.skills.image,
         alt: 'Zahra Hajizadeh — Academic Portfolio',
       },
     ],
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title,
     description,
-    images: ['/images/social-preview.png'],
+    images: [site.seo.skills.image],
   },
 };
 
@@ -44,85 +44,9 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 
-const skills = [
-  {
-    title: 'Machine Learning',
-    icon: Brain,
-    lines: [
-      'Scikit-learn · Classification · Regression',
-      'Ensemble Learning',
-    ],
-  },
-  {
-    title: 'Deep Learning',
-    icon: Network,
-    lines: [
-      'PyTorch · Transfer Learning',
-      'CNNs · RNNs · GRU · LSTM',
-    ],
-  },
-  {
-    title: 'Computer Vision',
-    icon: Eye,
-    lines: [
-      'OpenCV · Image Processing',
-      'Object Detection · Image Classification',
-    ],
-  },
-  {
-    title: 'NLP & LLMs',
-    icon: MessageSquareText,
-    lines: [
-      'Retrieval-Augmented Generation (RAG)',
-      'FAISS · Sentence Transformers',
-    ],
-  },
-  {
-    title: 'Hugging Face Models',
-    icon: Layers3,
-    lines: [
-      'Multilingual-E5-Base · BERT-fa-base-uncased',
-      'NLLB-200-Distilled-600M',
-    ],
-  },
-  {
-    title: 'Programming & Tools',
-    icon: Code2,
-    lines: [
-      'Python · Jupyter',
-      'Git · GitHub',
-    ],
-  },
-];
+const skills = site.skills;
 
-const certifications = [
-  {
-    title: 'Advanced Learning Algorithms',
-    institution: 'Stanford University',
-    date: 'Sep 2025',
-    href: 'https://www.coursera.org/account/accomplishments/records/H8GOYSB4MKF1',
-  },
-  {
-    title:
-      'Mathematics for Machine Learning: Linear Algebra',
-    institution: 'Imperial College London',
-    date: 'Sep 2025',
-    href: 'https://www.coursera.org/account/accomplishments/records/74IW01RQ271Y',
-  },
-  {
-    title: 'An Intuitive Introduction to Probability',
-    institution: 'University of Zurich',
-    date: 'Aug 2025',
-    href: 'https://www.coursera.org/account/accomplishments/records/K2189Q89DQWX',
-  },
-  {
-    title:
-      'Supervised Machine Learning: Regression and Classification',
-    institution: 'Stanford University',
-    date: 'Jul 2025',
-    href: 'https://www.coursera.org/account/accomplishments/records/KC873DNXCYHU',
-  },
-];
+const certifications = site.certificates;
 
 /* Skills illustration */
 
@@ -533,11 +457,11 @@ export default function SkillsPage() {
           aria-label="Technical skills"
         >
           {skills.map((skill) => {
-            const Icon = skill.icon;
+            const Icon = new Map(Object.entries({Brain,Network,Eye,MessageSquareText,Layers3,Code2})).get(skill.icon) ?? Brain;
 
             return (
               <article
-                key={skill.title}
+                key={skill.id}
                 className="sk-item"
               >
                 <div className="sk-icon">
@@ -580,7 +504,7 @@ export default function SkillsPage() {
             {certifications.map(
               (certificate) => (
                 <article
-                  key={certificate.title}
+                  key={certificate.id}
                   className="sk-cert-row"
               >
                   {/* Certificate icon */}
@@ -598,6 +522,8 @@ export default function SkillsPage() {
                   <div className="sk-cert-info">
                     <h3>{certificate.title}</h3>
                     <p>{certificate.institution}</p>
+                    {certificate.image && <a className="studio-link" href={certificate.image}>View image</a>}
+                    {certificate.pdf && <a className="studio-link ml-2" href={certificate.pdf}>PDF</a>}
                   </div>
 
                   {/* Date */}
@@ -608,7 +534,7 @@ export default function SkillsPage() {
 
                   {/* Credential link */}
 
-                  <a
+                  {certificate.href && <a
                     className="sk-link"
                     href={certificate.href}
                     target="_blank"
@@ -622,7 +548,7 @@ export default function SkillsPage() {
                       strokeWidth={1.7}
                       aria-hidden="true"
                     />
-                  </a>
+                  </a>}
 
                 </article>
               )

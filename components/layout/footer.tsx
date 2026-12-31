@@ -1,6 +1,7 @@
+import site from '@/lib/site';
 import ContactLink from '../contact-link';
 import Link from 'next/link';
-import { Caveat } from 'next/font/google';
+import '@fontsource/caveat/latin-600.css';
 
 import {
   Linkedin,
@@ -10,26 +11,22 @@ import {
   Sparkles,
 } from 'lucide-react';
 
-const signatureFont = Caveat({
-  weight: '600',
-  subsets: ['latin'],
-  display: 'swap',
-});
+
 
 const socialLinks = [
   {
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/zahra-hajizadeh-67b819274/',
+    href: site.contact.linkedin,
     icon: Linkedin,
   },
   {
     label: 'GitHub',
-    href: 'https://github.com/zahrahajizade',
+    href: site.contact.github,
     icon: Github,
   },
   {
     label: 'Email',
-    href: 'mailto:zahra.hajizadeh79ce@gmail.com',
+    href: 'mailto:'+site.contact.email,
     icon: Mail,
   },
 ];
@@ -148,7 +145,7 @@ export function Footer() {
 
           <Link
             href="/"
-            aria-label="Zahra Hajizadeh — Home"
+            aria-label={site.home.firstName+' '+site.home.lastName+' — Home'}
             className="group inline-flex
             flex-col items-center
             rounded-md
@@ -159,7 +156,7 @@ export function Footer() {
             md:items-start"
           >
             <span
-              className={`${signatureFont.className}
+              className={`signatureFont-local
               block text-center
               text-[30px] leading-[1.12]
               text-[#19234d]
@@ -167,7 +164,7 @@ export function Footer() {
               group-hover:text-indigo-700
               sm:text-[33px]`}
             >
-              Zahra Hajizadeh
+              {site.home.firstName} {site.home.lastName}
             </span>
 
             {/* Academic field */}
@@ -203,7 +200,7 @@ export function Footer() {
                   rel={item.label === 'Email' ? undefined : 'noopener noreferrer'}
                   aria-label={
                     item.label === 'Email'
-                      ? 'Send an email to Zahra Hajizadeh'
+                      ? 'Send an email to '+site.home.firstName+' '+site.home.lastName
                       : `${item.label} (opens in a new tab)`
                   }
                   title={item.label}

@@ -1,10 +1,10 @@
+import site from '@/lib/site';
 import type { Metadata } from 'next';
 import HomeContent from './home-content';
 
-const title = 'Zahra Hajizadeh — Artificial Intelligence';
+const title = site.seo.home.title;
 
-const description =
-  'Explore the academic portfolio of Zahra Hajizadeh, M.Sc. student in Artificial Intelligence at the University of Kashan, focusing on Vision-Language Models, Multimodal Learning, Computer Vision, and Large Language Models.';
+const description = site.seo.home.description;
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     url: '/',
     images: [
       {
-        url: '/images/social-preview.png',
+        url: site.seo.home.image,
         alt: 'Zahra Hajizadeh — Academic Portfolio',
       },
     ],
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title,
     description,
-    images: ['/images/social-preview.png'],
+    images: [site.seo.home.image],
   },
 };
 
