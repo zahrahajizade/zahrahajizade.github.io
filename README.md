@@ -1,249 +1,159 @@
-<div align="center">
+# Zahra Hajizadeh | Personal Academic Portfolio
 
-# 🚀 Engineering Student Portfolio
+<p align="center">
+  <img src="public/images/social-preview.png" alt="Zahra Hajizadeh — Academic Portfolio" width="100%" />
+</p>
 
-### *Next-Generation Portfolio Template for Tomorrow's Engineers*
+<h3 align="center">
+  M.Sc. Student in Artificial Intelligence
+</h3>
 
-[![GitHub stars](https://img.shields.io/github/stars/niladri-1/Engineering_Student_Portfolio?style=for-the-badge&logo=github&color=yellow)](https://github.com/niladri-1/Engineering_Student_Portfolio/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/niladri-1/Engineering_Student_Portfolio?style=for-the-badge&logo=github&color=blue)](https://github.com/niladri-1/Engineering_Student_Portfolio/network)
-[![GitHub issues](https://img.shields.io/github/issues/niladri-1/Engineering_Student_Portfolio?style=for-the-badge&logo=github&color=red)](https://github.com/niladri-1/Engineering_Student_Portfolio/issues)
-[![License](https://img.shields.io/github/license/niladri-1/Engineering_Student_Portfolio?style=for-the-badge&logo=mit&color=green)](LICENSE)
+<p align="center">
+  Exploring the intersection of Vision, Language, and Multimodal Intelligence.
+</p>
 
-<br>
-
-*A sleek, responsive, and futuristic portfolio template crafted for engineering students to showcase their innovation, technical prowess, and groundbreaking projects. Built with cutting-edge web technologies for the digital age.*
-
-<br>
-
-[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-Click_Here-ff69b4?style=for-the-badge)](https://your-portfolio-demo.vercel.app)
-[![Documentation](https://img.shields.io/badge/📚_Documentation-Read_Now-blue?style=for-the-badge)](https://github.com/niladri-1/Engineering_Student_Portfolio/wiki)
-
-</div>
-
----
-
-## ✨ **Core Features**
-
-<div align="center">
-
-| 🎯 **Feature** | 🔧 **Technology** | 📊 **Status** |
-|:---|:---|:---:|
-| **Responsive Design** | CSS Grid + Flexbox | ✅ Active |
-| **Modern Architecture** | Next.js 14 + App Router | ✅ Active |
-| **Type Safety** | TypeScript 5.0+ | ✅ Active |
-| **Styling Framework** | Tailwind CSS 3.0+ | ✅ Active |
-| **Component Library** | Custom React Components | ✅ Active |
-| **Performance Optimization** | Next.js Image + SSG | ✅ Active |
-| **Contact Integration** | Form Handling + API Routes | ✅ Active |
-| **SEO Optimized** | Meta Tags + Structured Data | ✅ Active |
-
-</div>
+<p align="center">
+  <a href="https://zahrahajizadeh.cv">Portfolio Website</a> ·
+  <a href="https://www.linkedin.com/in/zahra-hajizadeh-67b819274/">LinkedIn</a> ·
+  <a href="https://github.com/zahrahajizade">GitHub</a> ·
+  <a href="mailto:zahra.hajizadeh79ce@gmail.com">Email</a>
+</p>
 
 ---
 
-## 🛠️ **Technology Stack**
+## About
 
-<div align="center">
+Welcome to my personal academic portfolio!
 
-### **Frontend Technologies**
-![Next.js](https://img.shields.io/badge/Next.js-14.0+-black?style=for-the-badge&logo=next.js&logoColor=white)
-![React](https://img.shields.io/badge/React-18.0+-61DAFB?style=for-the-badge&logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.0+-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+I am **Zahra Hajizadeh**, an M.Sc. student in Artificial Intelligence at the **University of Kashan, Iran**.
 
-### **Development Tools**
-![ESLint](https://img.shields.io/badge/ESLint-8.0+-4B32C3?style=for-the-badge&logo=eslint&logoColor=white)
-![PostCSS](https://img.shields.io/badge/PostCSS-8.0+-DD3A0A?style=for-the-badge&logo=postcss&logoColor=white)
-![Git](https://img.shields.io/badge/Git-2.40+-F05032?style=for-the-badge&logo=git&logoColor=white)
-![VS Code](https://img.shields.io/badge/VS_Code-Recommended-007ACC?style=for-the-badge&logo=visual-studio-code&logoColor=white)
+My academic interests focus on understanding how machines perceive, interpret, and reason about visual and textual information.
 
-</div>
+I am particularly interested in exploring the intersection of computer vision and natural language processing, with an emphasis on developing intelligent multimodal systems.
 
----
+My long-term goal is to contribute to research in Vision-Language Models and Multimodal Artificial Intelligence through innovative research and scientific publications.
 
-## 📁 **Project Architecture**
+## Research Interests
 
+- **Vision-Language Models (VLMs):** Learning meaningful representations and connections between visual and textual information.
+- **Multimodal Learning:** Integrating information from multiple modalities to develop more capable intelligent systems.
+- **Computer Vision:** Visual representation learning, image understanding, and scene interpretation.
+- **Natural Language Processing:** Language representation, semantic understanding, and language-based reasoning.
 
-```
-engineer_portfolio/
-├─ app/
-│  ├─ about/
-│  ├─ blog/
-│  ├─ certificates/
-│  ├─ contact/
-│  ├─ education/
-│  ├─ experience/
-│  ├─ projects/
-│  ├─ skills/
-│  ├─ globals.css
-│  ├─ layout.tsx
-│  └─ page.tsx
-├─ components/
-│  ├─ home/
-│  │  ├─ about-preview.tsx
-│  │  ├─ contact-preview.tsx
-│  │  ├─ hero-section.tsx
-│  │  ├─ projects-preview.tsx
-│  │  └─ skills-preview.tsx
-│  ├─ layout/
-│  │  ├─ footer.tsx
-│  │  └─ navbar.tsx
-│  ├─ ui/               # Reusable UI elements
-│  │  ├─ [~50+ custom components like accordion, button, card, toast, etc.]
-│  └─ theme-provider.tsx
-├─ hooks/
-│  └─ use-toast.ts
-├─ lib/
-│  ├─ constants.ts
-│  ├─ motion.ts
-│  └─ utils.ts
-├─ .eslintrc.json
-├─ .gitignore
-├─ components.json
-├─ next-env.d.ts
-├─ next.config.js
-├─ package-lock.json
-├─ package.json
-├─ postcss.config.js
-├─ tailwind.config.ts
-├─ tsconfig.json
-└─ README.md
+## Website Overview
 
-```
+This portfolio is designed to present my academic background, technical skills, research interests, and ongoing work.
 
+| Section | Description |
+|---|---|
+| Home | Personal introduction and research interests |
+| Education | Academic background and education |
+| Research | Research interests and scientific paper notes |
+| Articles | Selected articles and research-related content |
+| Projects | Practical projects and technical implementations |
+| Experience | Academic and professional experience |
+| Skills | Technical skills and areas of expertise |
 
----
+## Featured Research
 
-## 🚀 **Quick Start Guide**
+I use the research section to document my learning journey in Vision-Language Models and multimodal AI.
 
-<div align="center">
+Some of the foundational papers I have been studying include:
 
-### **Prerequisites**
-![Node.js](https://img.shields.io/badge/Node.js-18.0+-339933?style=flat-square&logo=node.js&logoColor=white)
-![npm](https://img.shields.io/badge/npm-9.0+-CB3837?style=flat-square&logo=npm&logoColor=white)
-![Git](https://img.shields.io/badge/Git-Latest-F05032?style=flat-square&logo=git&logoColor=white)
+1. **CLIP (2021)** — Learning Transferable Visual Models From Natural Language Supervision.
+2. **Flamingo (2022)** — A Visual Language Model for Few-Shot Learning.
+3. **BLIP (2022)** — Bootstrapping Language-Image Pre-training for Unified Vision-Language Understanding and Generation.
 
-</div>
+These works provide valuable foundations for understanding image-text alignment, multimodal architectures, and visual-language generation.
 
-### **Installation Steps**
+## Technology Stack
+
+The portfolio is built using modern web technologies:
+
+| Technology | Purpose |
+|---|---|
+| Next.js | React framework and application architecture |
+| React | Component-based user interface |
+| TypeScript | Type-safe development |
+| Tailwind CSS | Responsive styling |
+| Lucide React | Interface icons |
+| CSS Animations | Interactive visual effects |
+| GitHub Actions | Automated deployment workflow |
+| GitHub Pages | Website hosting |
+
+## Design & Features
+
+- Minimal, modern, and academic-inspired design.
+- Fully responsive layouts for desktop, tablet, and mobile.
+- Animated introduction and profile presentation.
+- Interactive contact card and social links.
+- Dedicated research and academic sections.
+- Optimized image assets using WebP.
+- Accessible navigation and interactive components.
+- Responsive typography and carefully designed layouts.
+- Reduced-motion support for accessibility.
+
+## Getting Started
+
+To run the project locally:
+
+**1. Clone the repository**
 
 ```bash
-# 1️⃣ Clone the repository
-git clone https://github.com/niladri-1/Engineering_Student_Portfolio.git
-
-# 2️⃣ Navigate to project directory
-cd Engineering_Student_Portfolio
-
-# 3️⃣ Install dependencies
-npm install
-
-# 4️⃣ Start development server
-npm run dev
-
-# 5️⃣ Open in browser
-# Navigate to http://localhost:3000
+git clone https://github.com/zahrahajizade/zahrahajizade.github.io.git
 ```
 
----
+**2. Navigate to the project directory**
 
-## 🎨 **Customization Guide**
+```bash
+cd zahrahajizade.github.io
+```
 
-<div align="center">
+**3. Install dependencies**
 
-| 🔧 **Component** | 📍 **Location** | 🎯 **Purpose** |
-|:---|:---|:---|
-| **Personal Info** | `app/page.tsx` | Update your details and bio |
-| **Project Gallery** | `components/Projects.tsx` | Showcase your engineering projects |
-| **Styling Theme** | `tailwind.config.ts` | Customize colors and design |
-| **Static Assets** | `public/` | Replace with your images/icons |
-| **Contact Form** | `components/Contact.tsx` | Configure contact information |
+```bash
+npm install
+```
 
-</div>
+**4. Start the development server**
 
----
+```bash
+npm run dev
+```
 
-## 📊 **Performance Metrics**
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-<div align="center">
+**5. Create a production build**
 
-| 📈 **Metric** | 🎯 **Score** | 🏆 **Status** |
-|:---|:---:|:---:|
-| **Lighthouse Performance** | 98/100 | 🟢 Excellent |
-| **Accessibility** | 100/100 | 🟢 Perfect |
-| **Best Practices** | 100/100 | 🟢 Perfect |
-| **SEO** | 100/100 | 🟢 Perfect |
-| **First Contentful Paint** | < 1.2s | 🟢 Fast |
-| **Largest Contentful Paint** | < 2.5s | 🟢 Fast |
+```bash
+npm run build
+```
 
-</div>
+## Deployment
 
----
+The website is hosted using GitHub Pages and deployed through GitHub Actions.
 
-## 📦 **Available Scripts**
+Updates pushed to the `main` branch trigger the configured deployment workflow.
 
-<div align="center">
+**Live Website:** [https://zahrahajizadeh.cv](https://zahrahajizadeh.cv)
 
-| 🖥️ **Command** | 🎯 **Description** |
-|:---|:---|
-| `npm run dev` | Start development server |
-| `npm run build` | Build for production |
-| `npm run start` | Start production server |
-| `npm run lint` | Run ESLint checks |
-| `npm run type-check` | Run TypeScript checks |
+## Contact
 
-</div>
+I am interested in academic collaborations, research opportunities, and connecting with researchers working on Vision-Language Models and Multimodal Artificial Intelligence.
+
+Feel free to reach out!
+
+- **Website:** https://zahrahajizadeh.cv
+- **LinkedIn:** https://www.linkedin.com/in/zahra-hajizadeh-67b819274/
+- **GitHub:** https://github.com/zahrahajizade
+- **Email:** zahra.hajizadeh79ce@gmail.com
 
 ---
 
-## 🤝 **Contributing**
+<p align="center">
+  <i>Learning, researching, and building at the intersection of vision and language.</i>
+</p>
 
-<div align="center">
-
-We welcome contributions from the engineering community!
-
-[![Contributors](https://img.shields.io/github/contributors/niladri-1/Engineering_Student_Portfolio?style=for-the-badge&logo=github)](https://github.com/niladri-1/Engineering_Student_Portfolio/graphs/contributors)
-[![Pull Requests](https://img.shields.io/github/issues-pr/niladri-1/Engineering_Student_Portfolio?style=for-the-badge&logo=github)](https://github.com/niladri-1/Engineering_Student_Portfolio/pulls)
-
-[📋 Contributing Guidelines](CONTRIBUTING.md) • [🐛 Report Bug](https://github.com/niladri-1/Engineering_Student_Portfolio/issues/new?assignees=&labels=bug&template=bug_report.md) • [💡 Request Feature](https://github.com/niladri-1/Engineering_Student_Portfolio/issues/new?assignees=&labels=enhancement&template=feature_request.md)
-
-</div>
-
----
-
-## 📄 **License**
-
-<div align="center">
-
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-
-</div>
-
----
-
-## 📞 **Contact & Connect**
-
-<div align="center">
-
-### **Niladri Chatterjee**
-*Full Stack Developer & Engineering Student*
-
-<br>
-
-[![Email](https://img.shields.io/badge/📧_Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:code.niladri@gmail.com)
-[![LinkedIn](https://img.shields.io/badge/💼_LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/niladri1)
-[![Portfolio](https://img.shields.io/badge/🌐_Portfolio-FF5722?style=for-the-badge&logo=google-chrome&logoColor=white)](https://niladri1.vercel.app)
-[![GitHub](https://img.shields.io/badge/🐱_GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/niladri-1)
-
-<br>
-
-*"Building the future, one line of code at a time"*
-
----
-
-⭐ **If this project helped you, please consider giving it a star!** ⭐
-
-[![Star this repo](https://img.shields.io/github/stars/niladri-1/Engineering_Student_Portfolio?style=social)](https://github.com/niladri-1/Engineering_Student_Portfolio)
-
-</div>
+<p align="center">
+  © 2026 Zahra Hajizadeh. All rights reserved.
+</p>
