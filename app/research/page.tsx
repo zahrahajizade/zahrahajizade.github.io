@@ -21,7 +21,7 @@ const papers = [
     author: 'Li et al. · 2022',
     link: 'https://arxiv.org/abs/2201.12086',
     question: 'Can a model describe this image?',
-    architectureImage: '/images/blip-architecture.webp',
+    architectureImage: '/images/blip_architecture.webp',
     architectureAlt: 'BLIP architecture: image and text processing, ITC, ITM and LM training objectives, and CapFilt data cleaning.',
     notes: [
       'BLIP is a unified vision-language model designed to understand images and text while also generating natural language descriptions and answers. It combines image-text understanding and text generation within a single framework.',
