@@ -8,6 +8,31 @@ import {
 
 const projects = [
   {
+    id: 'academic-portfolio',
+
+    category: 'Web Development & Academic Portfolio',
+
+    title: 'Personal Academic Portfolio Website',
+
+    description:
+      'A responsive academic portfolio website showcasing my research interests, education, scientific publications, technical projects, and professional experience. Built with modern web technologies, featuring interactive animations, optimized performance, SEO, accessibility, and automated deployment through GitHub Actions.',
+
+    technologies: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'GitHub Actions',
+      'GitHub Pages',
+    ],
+
+    github:
+      'https://github.com/zahrahajizade/zahrahajizade.github.io',
+
+    date: 'Dec 2026 – Present',
+  },
+
+  {
     id: 'environmental-monitoring',
 
     category: 'Machine Learning & IoT',
