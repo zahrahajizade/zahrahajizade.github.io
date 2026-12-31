@@ -14,7 +14,39 @@ import {
 
 /* Research papers */
 
-const papers = site.research;
+const blip2: (typeof site.research)[number] = {
+  id: 'blip-2',
+  questionNo: '04',
+  name: 'BLIP-2',
+  topic: 'Connecting vision and language',
+  paperTitle: 'BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models',
+  author: 'Li et al. · 2023 · ICML',
+  link: 'https://arxiv.org/abs/2301.12597',
+  question: 'How can a language model answer questions about an image if we keep both the image encoder and the language model frozen?',
+  image: '/images/blip2-cat.webp',
+  architectureImage: '/images/BLIP-2_Architecture.webp',
+  architectureAlt: 'BLIP-2 uses 32 learnable queries and a linear projection to connect a frozen image encoder to a frozen language model.',
+  alt: 'A cat in a red scarf sitting by a window and watching the rain.',
+  prompt: 'What’s the weather like outside the window?',
+  answer: 'It’s raining outside.',
+  matching: false,
+  notes: [
+    'We already have a model that can extract features from an image and another that can write text. So how do we get them to work together? BLIP-2 trains a small bridge between them called the **Q-Former**. Both large models keep their original weights.',
+
+    'I remember the two training stages this way.\n\n**Stage 1** — What should the Q-Former pick up from the image? It learns by matching images with text and generating captions.\n\n**Stage 2** — How can it pass that information to the language model? The Q-Former and a linear layer learn together to turn visual features into inputs the language model can use.',
+
+    'Take the cat by the window. The image encoder turns the picture into many feature vectors. The Q-Former uses **32 learnable queries** to attend to those features through cross-attention. Each query produces one vector.\n\nA linear layer maps those 32 vectors into the language model’s input space. The model gets them along with our question about the weather and generates the answer, “It’s raining outside.”',
+
+    'The first thing I noticed was the cat. But if you ask me about the weather, I look at the raindrops on the window. That made me wonder how much detail those 32 vectors keep. Would the model also get the color of the cat’s scarf right?',
+  ],
+};
+
+// Prefer the editable entry once BLIP-2 is added through the site editor.
+const papers = site.research.some(
+  (paper) => paper.link.includes('2301.12597') ||
+    paper.name.toLowerCase().replace(/[-\s]/g, '') === 'blip2'
+) ? site.research : [blip2, ...site.research];
+
 
 const headings = [
   'Main Idea',
@@ -213,8 +245,9 @@ function Example({paper}:{paper:(typeof papers)[number]}) {
       <img
         src={imageSrc}
         alt={imageAlt}
-        width={900}
-        height={900}
+        width={imageSrc === blip2.image ? 1536 : 900}
+        height={imageSrc === blip2.image ? 1024 : 900}
+        style={imageSrc === blip2.image ? { aspectRatio: '3 / 2', objectFit: 'contain' } : undefined}
         loading={isClip ? 'lazy' : 'eager'}
         decoding="async"
         fetchPriority={isClip ? 'auto' : 'high'}
