@@ -877,7 +877,7 @@ export function HeroSection() {
           .zh-topics svg {width:21px;height:21px}
         }
         @media (max-width: 767px) {
-          .zh-wrap {width:min(92%,520px);padding:59px 0 26px}
+          .zh-wrap {width:min(92%,520px);padding:49px 0 26px}
           .zh-intro {grid-template-columns:minmax(0,1fr);gap:36px;padding:0 4px}
           .zh-intro .order-1 > div {max-width:clamp(150px,45vw,175px)}
           .zh-intro .order-1 > div > .absolute.-inset-5 {inset:-16px}
