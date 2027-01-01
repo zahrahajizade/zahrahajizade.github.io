@@ -13,7 +13,7 @@ const ragtruth = {
   category: 'Large Language Models · Mechanistic Interpretability',
   title: 'Tracing Hallucinations in Qwen with RAGTruth',
   date: 'January 2027',
-  description: 'Fine-tuned Qwen2.5-1.5B-Instruct using LoRA to investigate four hallucination types in retrieval-augmented generation. Analyzed 28 transformer layers and 336 attention heads using direct logit attribution and controlled ablation experiments, identifying layers 23–25 as key candidates for further investigation.'
+  description: 'Fine-tuned Qwen2.5-1.5B-Instruct using LoRA to investigate four hallucination types in retrieval-augmented generation. Analyzed 28 transformer layers and 336 attention heads using direct logit attribution and controlled ablation experiments, identifying layers 23–25 as key candidates for further investigation.',
   technologies: ['PyTorch', 'Transformers', 'LoRA', 'Qwen2.5', 'RAGTruth'],
   github: 'https://github.com/zahrahajizade/ragtruth-qwen-localization',
   image: '',
