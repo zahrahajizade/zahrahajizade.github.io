@@ -8,7 +8,73 @@ import {
 
 /* Project information */
 
-const projects = site.projects;
+const ragtruth = {
+  id: 'ragtruth-qwen-localization',
+  category: 'Large Language Models · Mechanistic Interpretability',
+  title: 'Tracing Hallucinations in Qwen with RAGTruth',
+  date: 'January 2027',
+  description: 'I fine-tuned Qwen2.5-1.5B-Instruct with LoRA and studied four types of hallucination across 28 layers and 336 attention heads. I then tested how removing selected components changed the probability of an erroneous token. The results did not establish a distinct mechanism for each error type.',
+  technologies: ['PyTorch', 'Transformers', 'LoRA', 'Qwen2.5', 'RAGTruth'],
+  github: 'https://github.com/zahrahajizade/ragtruth-qwen-localization',
+  image: '',
+  demo: '',
+};
+
+const projects = [
+  ragtruth,
+  ...site.projects.filter((project) =>
+    String(project.id) !== ragtruth.id &&
+    (project.github || '').replace(/(?:[.]git)?\/?$/i, '').toLowerCase() !== ragtruth.github
+  ),
+];
+
+// Signed standardized direct logit contributions from results/discovery_map.csv.
+const discoveryLayers = [
+  { code: 'EC', scores: [-0.1138, 0.1779, 0.088, -0.0553, -0.1801, 0.2466, 0.0269, 0.0021, -0.2464, 0.0855, 0.0568, -0.2255, -0.0484, 0.1595, -0.0073, 0.0997, 0.1243, 0.1463, 0.0046, -0.1872, -0.0808, -0.2607, -0.3326, -0.3809, -0.1683, -0.1835, -0.1127, 0.0373] },
+  { code: 'SC', scores: [-0.4313, 0.0497, 0.0335, 0.0831, -0.0539, -0.0987, -0.1529, 0.0335, -0.374, -0.0021, -0.0575, 0.0078, 0.0094, 0.0804, -0.1912, -0.1539, 0.1199, -0.0574, -0.1034, -0.3594, -0.1055, -0.1539, -0.481, -0.3112, -0.4244, 0.0175, -0.1555, 0.3305] },
+  { code: 'EBI', scores: [-0.1007, 0.1105, 0.1437, 0.0323, -0.0063, 0.1777, 0.0116, -0.0889, -0.08, 0.0954, 0.1538, -0.0938, 0.1913, 0.2444, -0.119, 0.0831, 0.0944, 0.1506, 0.0539, 0.0291, 0.0644, -0.1557, -0.3962, -0.5536, -0.5001, -0.0775, -0.1722, -0.0014] },
+  { code: 'SBI', scores: [-0.0565, 0.0839, 0.0548, -0.1268, -0.1049, -0.067, -0.0598, 0.0675, -0.0215, 0.1518, 0.1074, -0.0607, 0.2682, 0.1223, -0.1083, 0.0017, 0.0504, 0.1977, 0.0186, -0.068, 0.0648, 0.2086, -0.1919, -0.3623, -0.3838, 0.0705, -0.2643, -0.0708] },
+];
+
+function LayerMap() {
+  return (
+    <figure className="zp-layer-map">
+      <figcaption>
+        <strong>Layer contributions</strong>
+        <span>Discovery · 652 token pairs</span>
+      </figcaption>
+      <svg viewBox="0 0 386 88" role="img"
+        aria-label="Largest absolute discovery scores by error type. Evident conflict, layer 24. Subtle conflict, layer 23. Evident baseless information, layer 24. Subtle baseless information, layer 25.">
+        {discoveryLayers.map(({ code, scores }, row) => {
+          const peak = Math.max(...scores.map(Math.abs));
+          return (
+            <g key={code} transform={`translate(0 ${row * 17 + 2})`}>
+              <text y="10" fontSize="10" fontWeight="600" fill="#454268">{code}</text>
+              {scores.map((score, i) => {
+                const selected = Math.abs(score) === peak;
+                return (
+                  <g key={i} transform={`translate(${33 + i * 12.6} 0)`}>
+                    <title>{`${code} · Layer ${i + 1} · ${score}`}</title>
+                    <rect width="11" height="13" rx="2" fill={score < 0 ? '#5842cf' : '#0a8e8b'}
+                      fillOpacity={0.08 + 0.92 * Math.min(1, Math.abs(score) / 0.56)}
+                      stroke={selected ? '#171a40' : 'none'} strokeWidth="1.25" />
+                  </g>
+                );
+              })}
+            </g>
+          );
+        })}
+        {[1, 4, 8, 12, 16, 20, 24, 28].map(layer => (
+          <text key={layer} textAnchor="middle" x={38.5 + (layer - 1) * 12.6}
+            y="82" fontSize="9" fill="#56597c">{layer}</text>
+        ))}
+      </svg>
+      <div className="zp-layer-key">
+        <span>Negative</span><span>Positive</span><span>Selected layer</span>
+      </div>
+    </figure>
+  );
+}
 
 /* Illustrative Python code */
 
@@ -770,6 +836,7 @@ export default function ProjectsPage() {
                 </div>
 
                 <Rich text={project.description}/>
+                {project === ragtruth && <LayerMap />}
                 {project.image && <img loading="lazy" className="studio-img" src={project.image} alt={project.title}/>}
                 {project.demo && <a className="studio-link" href={project.demo}>Live demo ↗</a>}
               </div>
@@ -1201,6 +1268,41 @@ export default function ProjectsPage() {
           line-height: 1.85;
 
           color: #525972;
+        }
+
+        .zp-layer-map {
+          margin: 18px 0 0;
+          padding: 14px 16px;
+          max-width: 590px;
+          border: 1px solid #e6e5f7;
+          border-radius: 14px;
+          background: #fafaff;
+          color: #525972;
+          font-size: 12px;
+        }
+        .zp-layer-map figcaption, .zp-layer-key {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 4px 12px;
+          flex-wrap: wrap;
+        }
+        .zp-layer-map strong { color: #24254d; font-size: 14px; }
+        .zp-layer-map svg { width: 100%; height: auto; display: block; margin: 12px 0 9px; }
+        .zp-layer-key { justify-content: flex-start; font-size: 11px; }
+        .zp-layer-key span::before {
+          content: '';
+          display: inline-block;
+          width: 8px;
+          height: 8px;
+          border-radius: 2px;
+          margin-right: 5px;
+          background: #5842cf;
+        }
+        .zp-layer-key span:nth-child(2)::before { background: #0a8e8b; }
+        .zp-layer-key span:last-child::before {
+          background: transparent;
+          box-shadow: inset 0 0 0 1.4px #171a40;
         }
 
         /* Technologies and repository */
